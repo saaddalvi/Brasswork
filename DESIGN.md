@@ -1,7 +1,5 @@
 # Design
 
-Parts marked *(planned)* are decided but not built yet.
-
 ## How it works
 
 1. **Read.** Each line of `applications.jsonl` is parsed on its own, so one bad line never stops the
@@ -30,11 +28,14 @@ Parts marked *(planned)* are decided but not built yet.
    tag precision and recall, exact matches, `needs_review` against the staff flag, wrong cases,
    changes between runs and draft time. A fallback is counted and listed, never scored as the model's.
 6. **Review.** A web app on the staff member's computer lists the current applications, filtered by
-   text, requested area, *needs review* and failed or unclear checks, and shows one with its rule
-   results and its draft, marked DRAFT. It reads the pipeline's output and changes none of it.
-   Applicant text is shown as plain text. It listens on 127.0.0.1 only and refuses requests made under
-   another host name, so a web page elsewhere cannot read it. Recording the decision *(planned)*:
-   history will be append-only and stored apart from the output, so a rerun never changes it.
+   text, requested area, decision state, *needs review* and failed or unclear checks, and shows one
+   with its rule results and its draft, marked DRAFT. It reads the pipeline's output and changes none
+   of it. Applicant text is shown as plain text. It listens on 127.0.0.1 only and refuses requests
+   made under another host name, so a web page elsewhere cannot read it.
+7. **Decide.** The API, not just the form, requires a reviewer name, a reason to decline and, to
+   book over a failed check, the failures sent back as shown and a note. It accepts only JSON, which
+   a page elsewhere cannot post here. History is appended to SQLite in `state/`, apart from the
+   output. A current application shows its superseded ones' history but takes no decision from it.
 
 ## What is sent to the model, and why
 
@@ -62,7 +63,7 @@ poorer summaries and a flag that is not left to the model's judgement. See
 
 - Every decision: book an induction, ask for more information, or decline with a reason.
 - Every unclear rule result.
-- Whether to book despite a failed check *(planned: allowed, after showing it and requiring a note)*.
+- Whether to book despite a failed check. It is allowed, after showing it and requiring a note.
 - Reading the original wherever a draft says *needs review*: empty or junk text, health, money,
   criminal record, instructions to the tool, non-English text or contradictory data (a stated age that
   does not match the date of birth, or an induction dated in the future or before birth). Code finds
@@ -96,8 +97,9 @@ poorer summaries and a flag that is not left to the model's judgement. See
   addresses and phone numbers are masked. An address spelled out ("name at example dot com") or a
   number written in words, or broken up by other characters or long gaps, is missed. Other long
   numbers, such as a full date or "2015 - 2019", are masked as if they were phone numbers.
-- Sign-in. Anyone who can use the computer, including another account on it, can open the review app
-  while it runs.
+- Sign-in. Anyone or any program on the computer can open the review app while it runs and record
+  decisions under any name. Whoever can edit the database file can rewrite history.
+- The same application id in unrelated data. History is kept by id, so use another `state` folder.
 - Whether a model's summary is true. Quotes are checked against the text; the summary and tags are not.
 - An endpoint that is down or very slow is not given up on: every application is still tried.
 - Measuring much. The labelled sample is 30 short texts that repeat sentences, none labelled

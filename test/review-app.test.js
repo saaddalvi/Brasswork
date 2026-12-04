@@ -4,30 +4,19 @@ import { request } from 'node:http';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { startServer } from '../src/server.js';
-import { application, draftWith, jsonLines, pipelineFolders, reply as modelReply } from './helpers.js';
-
-/** The app serving an output folder. Returns a function that gets a path and returns the reply. */
-async function serving(t, outputDir, options = {}) {
-  const server = await startServer({ outputDir, port: 0, ...options });
-  t.after(() => server.close());
-  const base = `http://127.0.0.1:${server.address().port}`;
-  return async (path) => {
-    const response = await fetch(base + path);
-    const type = response.headers.get('content-type') ?? '';
-    const body = type.includes('json') ? await response.json() : await response.text();
-    return { status: response.status, body };
-  };
-}
+import {
+  draftWith,
+  jsonLines,
+  person,
+  pipelineFolders,
+  reply as modelReply,
+  serving,
+  stateDirFor,
+} from './helpers.js';
 
 /** The app on the output of an offline run over the given input lines. */
 async function appFor(t, lines) {
   return serving(t, pipelineFolders(t, lines).outputDir);
-}
-
-/** An application by an applicant of their own; pass fields to override. */
-function person(id, name, fields = {}) {
-  const applicant = { name, email: `${id}@example.com`, phone: '', date_of_birth: '1990-01-01' };
-  return application(id, { ...fields, applicant: { ...applicant, ...fields.applicant } });
 }
 
 const ids = (reply) => reply.body.applications.map((listed) => listed.application_id);
@@ -247,7 +236,7 @@ test('using the app changes no file of the input or the output', async (t) => {
 
 test('the app listens to this computer only, and answers only to its local names', async (t) => {
   const { outputDir } = pipelineFolders(t, [person('A1', 'Asha Rao')]);
-  const server = await startServer({ outputDir, port: 0 });
+  const server = await startServer({ outputDir, stateDir: stateDirFor(outputDir), port: 0 });
   t.after(() => server.close());
   const { address, port } = server.address();
   assert.equal(address, '127.0.0.1');
@@ -273,7 +262,7 @@ test('the built web app is served from the same process, with scripts limited to
   const webDir = join(inputDir, 'web');
   mkdirSync(webDir);
   writeFileSync(join(webDir, 'index.html'), '<!doctype html><title>Intake</title>');
-  const server = await startServer({ outputDir, webDir, port: 0 });
+  const server = await startServer({ outputDir, stateDir: stateDirFor(outputDir), webDir, port: 0 });
   t.after(() => server.close());
 
   const response = await fetch(`http://127.0.0.1:${server.address().port}/`);
@@ -285,10 +274,10 @@ test('the built web app is served from the same process, with scripts limited to
 
 test('a port already in use is an error, not a silent second server', async (t) => {
   const { outputDir } = pipelineFolders(t, [person('A1', 'Asha Rao')]);
-  const server = await startServer({ outputDir, port: 0 });
+  const server = await startServer({ outputDir, stateDir: stateDirFor(outputDir), port: 0 });
   t.after(() => server.close());
 
-  await assert.rejects(startServer({ outputDir, port: server.address().port }), /EADDRINUSE/);
+  await assert.rejects(startServer({ outputDir, stateDir: stateDirFor(outputDir), port: server.address().port }), /EADDRINUSE/);
 });
 
 test('ids that the output files cannot tell apart do not mix two applicants', async (t) => {

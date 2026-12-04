@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { jsonLines } from '../src/json-lines.js';
 import { runPipeline, runPipelineWithModel } from '../src/pipeline.js';
+import { startServer } from '../src/server.js';
 
 export const AREAS = JSON.parse(readFileSync(new URL('../data/areas.json', import.meta.url), 'utf8'));
 
@@ -118,4 +119,46 @@ export function application(id, { applicant, ...fields } = {}) {
     requested_areas: ['WOOD'],
     ...fields,
   };
+}
+
+/** An application by an applicant of their own; pass fields to override. */
+export function person(id, name, fields = {}) {
+  const applicant = { name, email: `${id}@example.com`, phone: '', date_of_birth: '1990-01-01' };
+  return application(id, { ...fields, applicant: { ...applicant, ...fields.applicant } });
+}
+
+/** Where a test's app keeps its decisions: beside the output folder, in the temporary folder. */
+export const stateDirFor = (outputDir) => `${outputDir}-state`;
+
+/**
+ * The app serving an output folder. Returns a function that gets a path and returns the reply; its
+ * `post` sends a body as JSON, and its `close` stops the app.
+ */
+export async function serving(t, outputDir) {
+  const server = await startServer({ outputDir, stateDir: stateDirFor(outputDir), port: 0 });
+  const close = () => new Promise((resolve) => server.close(resolve));
+  t.after(close);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const send = async (path, options) => {
+    const response = await fetch(base + path, options);
+    const type = response.headers.get('content-type') ?? '';
+    const body = type.includes('json') ? await response.json() : await response.text();
+    return { status: response.status, headers: response.headers, body };
+  };
+  const get = (path) => send(path);
+  get.post = (path, body, type = 'application/json') =>
+    send(path, {
+      method: 'POST',
+      headers: { 'content-type': type },
+      body: typeof body === 'string' ? body : JSON.stringify(body),
+    });
+  get.close = close;
+  return get;
+}
+
+/** Runs the offline pipeline again into the same output folder, over new input lines. */
+export function rerun({ inputDir, outputDir }, lines) {
+  const text = lines.map((line) => `${JSON.stringify(line)}\n`).join('');
+  writeFileSync(join(inputDir, 'applications.jsonl'), text);
+  runPipeline({ inputDir, outputDir });
 }

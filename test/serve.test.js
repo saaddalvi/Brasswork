@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { application, pipelineFolders } from './helpers.js';
@@ -40,4 +42,22 @@ test('the command refuses a port that is not a port number', async (t) => {
 
   await assert.rejects(serve(t, inputDir, ['--port', 'eighty']), /--port/);
   await assert.rejects(serve(t, inputDir, ['--output=']), /--output/);
+});
+
+test('the command keeps decisions in state/ where it runs, unless told otherwise', async (t) => {
+  const { inputDir } = pipelineFolders(t, [application('A1')]);
+  const decide = async (url) =>
+    fetch(`${url}/api/decisions`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ application_id: 'A1', decision: 'ask_for_information', reviewer: 'P' }),
+    });
+
+  await decide((await serve(t, inputDir, ['--output', 'out'])).url);
+  assert.ok(existsSync(join(inputDir, 'state', 'decisions.db')));
+
+  await decide((await serve(t, inputDir, ['--output', 'out', '--state', 'elsewhere'])).url);
+  assert.ok(existsSync(join(inputDir, 'elsewhere', 'decisions.db')));
+
+  await assert.rejects(serve(t, inputDir, ['--state=']), /--state/);
 });
