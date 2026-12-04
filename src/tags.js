@@ -39,7 +39,7 @@ const KEYWORDS = {
   ],
 };
 
-const TAGS = Object.keys(KEYWORDS);
+export const TAGS = Object.keys(KEYWORDS);
 
 const PATTERNS = TAGS.map((tag) => [tag, wholeWords(KEYWORDS[tag])]);
 

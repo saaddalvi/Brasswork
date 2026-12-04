@@ -57,3 +57,13 @@ don't want to weld, solder or sew") and did not flag "I have cancer". All the te
 time. **Noticed by:** a second AI review that tried sentences of its own. **Changed to:** narrower
 instruction patterns, refusals that cover a list, and more health and custody wording, with tests.
 
+### 8. Model output and contact details trusted too far
+
+The first model drafter let an odd reply through: evidence sent as one object instead of a list was
+ignored, so an invented quote did not raise *needs review*, and a very long list of review reasons
+crashed the whole run. Its masking sent the start of an address such as "o'brien@..." and missed a
+phone number typed with double spaces around a dash. A key containing a line break was printed in the
+error message. All the tests passed at the time. **Noticed by:** an AI review that sent its own
+replies from a fake endpoint. **Changed to:** every shape of reply is checked, wider masking, and the
+key is removed from error messages, with tests.
+

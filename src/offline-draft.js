@@ -1,4 +1,5 @@
 import { textOf } from './free-text.js';
+import { closedAreaQuestion } from './questions.js';
 import { reviewReasons } from './review-flags.js';
 import { requestedAreas } from './rules.js';
 import { findTags, tagsIn } from './tags.js';
@@ -19,11 +20,7 @@ function fittingAreas(tags, areas) {
     if (area.status === 'open') {
       suggested.push({ area_id: area.area_id, reason: `the text mentions ${joinWithAnd(shared)}` });
     } else {
-      const until = area.closed_until ? ` until ${area.closed_until}` : '';
-      questions.push(
-        `The text suggests ${area.name} (${area.area_id}), which is ${area.status}${until}. ` +
-          'Should the applicant be told?',
-      );
+      questions.push(closedAreaQuestion('The text suggests', area));
     }
   }
   return { suggested, questions };

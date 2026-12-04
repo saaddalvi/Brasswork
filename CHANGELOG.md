@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### Added
+
+- Model drafting through any OpenAI-compatible chat completions API, set by `LLM_BASE_URL`,
+  `LLM_MODEL` and `LLM_API_KEY`. Email addresses and phone numbers are masked before sending.
+- Checks on every model reply: unknown tags, unfound quotes and closed or unknown areas are dropped,
+  and code's review flags always stand.
+- A 60 second timeout, two retries, waiting when rate-limited, and the offline draft as a fallback
+  marked for review.
+- `output/` from a run with a local model, `qwen2.5:3b`.
+
+### Changed
+
+- Without `--offline`, the command now drafts with the model instead of stopping.
+
 ## 0.1.0 - 2026-12-04
 
 The pipeline works end to end in offline mode.

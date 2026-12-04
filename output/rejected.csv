@@ -1,0 +1,5 @@
+line_number,application_id,reason
+38,APP-99744,missing email and phone
+70,APP-41327,application_id already used on line 32 (identical content)
+116,APP-99745,missing requested areas
+156,,not valid JSON
