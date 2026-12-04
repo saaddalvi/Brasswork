@@ -1,0 +1,2898 @@
+{
+ "name": "offline keyword lists",
+ "endpoint": "",
+ "machine": "",
+ "date": "2026-12-04",
+ "fingerprint": "73ed7e1ff0170357b20f5aaa7c635b61f4bba56a4af39171205d05994104642a",
+ "runs": [
+  [
+   {
+    "sample_id": "S01",
+    "draft": {
+     "application_id": "S01",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions repair. Requests .",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I'd rather repair small appliances than throw them away."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 6.045000000000002,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S02",
+    "draft": {
+     "application_id": "S02",
+     "tags": [
+      "3d_printing",
+      "software"
+     ],
+     "summary": "Offline keyword draft: the text mentions 3d_printing and software. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "the text mentions 3d_printing"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.6649999999999991,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S03",
+    "draft": {
+     "application_id": "S03",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions repair. Requests .",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.08745800000000159,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S04",
+    "draft": {
+     "application_id": "S04",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions electronics and repair. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.0907080000000029,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S05",
+    "draft": {
+     "application_id": "S05",
+     "tags": [
+      "software"
+     ],
+     "summary": "Offline keyword draft: the text mentions software. Requests .",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.07062499999999972,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S06",
+    "draft": {
+     "application_id": "S06",
+     "tags": [
+      "electronics",
+      "software"
+     ],
+     "summary": "Offline keyword draft: the text mentions electronics and software. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "A sensor dashboard for my building's water tank."
+      },
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.07566699999999926,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S07",
+    "draft": {
+     "application_id": "S07",
+     "tags": [
+      "textiles"
+     ],
+     "summary": "Offline keyword draft: the text mentions textiles. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "the text mentions textiles"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.06433399999999878,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S08",
+    "draft": {
+     "application_id": "S08",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions repair. Requests .",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.09045899999999918,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S09",
+    "draft": {
+     "application_id": "S09",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions metalwork and repair. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "the text mentions metalwork"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.09791699999999892,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S10",
+    "draft": {
+     "application_id": "S10",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "Offline keyword draft: the text mentions 3d_printing. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "the text mentions 3d_printing"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I design parts in CAD and print them at a friend's place."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.08416599999999974,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S11",
+    "draft": {
+     "application_id": "S11",
+     "tags": [
+      "woodworking",
+      "electronics"
+     ],
+     "summary": "Offline keyword draft: the text mentions woodworking and electronics. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "the text mentions woodworking"
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've built a few shelves at home with hand tools."
+      },
+      {
+       "field": "experience",
+       "quote": "I studied electronics and miss working with my hands."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.07537500000000108,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S12",
+    "draft": {
+     "application_id": "S12",
+     "tags": [
+      "electronics",
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions electronics, metalwork and repair. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "the text mentions metalwork"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I repair old radios as a hobby."
+      },
+      {
+       "field": "experience",
+       "quote": "I worked in a fabrication shop years ago."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.0717909999999975,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S13",
+    "draft": {
+     "application_id": "S13",
+     "tags": [
+      "metalwork"
+     ],
+     "summary": "Offline keyword draft: the text mentions metalwork. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "the text mentions metalwork"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.05687500000000156,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S14",
+    "draft": {
+     "application_id": "S14",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "Offline keyword draft: the text mentions textiles and software. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "the text mentions textiles"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      },
+      {
+       "field": "experience",
+       "quote": "I'm a programmer and want to pair my code with hardware."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.07708300000000179,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S15",
+    "draft": {
+     "application_id": "S15",
+     "tags": [
+      "3d_printing",
+      "textiles"
+     ],
+     "summary": "Offline keyword draft: the text mentions 3d_printing and textiles. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "the text mentions 3d_printing"
+      },
+      {
+       "area_id": "TEXT",
+       "reason": "the text mentions textiles"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.06599999999999895,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S16",
+    "draft": {
+     "application_id": "S16",
+     "tags": [
+      "electronics",
+      "3d_printing"
+     ],
+     "summary": "Offline keyword draft: the text mentions electronics and 3d_printing. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      },
+      {
+       "area_id": "PRINT3D",
+       "reason": "the text mentions 3d_printing"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "Total beginner, but I've watched lots of tutorials on printing."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.07091599999999687,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S17",
+    "draft": {
+     "application_id": "S17",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions repair. Requests .",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.16545899999999847,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S18",
+    "draft": {
+     "application_id": "S18",
+     "tags": [
+      "3d_printing",
+      "metalwork"
+     ],
+     "summary": "Offline keyword draft: the text mentions 3d_printing and metalwork. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "the text mentions 3d_printing"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "the text mentions metalwork"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Total beginner, but I've watched lots of tutorials on printing."
+      },
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.07949999999999946,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S19",
+    "draft": {
+     "application_id": "S19",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions metalwork and repair. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "the text mentions metalwork"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I worked in a fabrication shop years ago."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.05679100000000048,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S20",
+    "draft": {
+     "application_id": "S20",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "Offline keyword draft: the text mentions textiles and software. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "the text mentions textiles"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine."
+      },
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.05804099999999934,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S21",
+    "draft": {
+     "application_id": "S21",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Offline keyword draft: the text mentions woodworking. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "the text mentions woodworking"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I did carpentry in school and want to get back to it."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.05349999999999966,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S22",
+    "draft": {
+     "application_id": "S22",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions electronics and repair. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.057124999999999204,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S23",
+    "draft": {
+     "application_id": "S23",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Offline keyword draft: the text mentions woodworking. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "the text mentions woodworking"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've built a few shelves at home with hand tools."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04625000000000057,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S24",
+    "draft": {
+     "application_id": "S24",
+     "tags": [
+      "woodworking",
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions woodworking and repair. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "the text mentions woodworking"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I restore old wooden furniture on weekends."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.046999999999997044,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S25",
+    "draft": {
+     "application_id": "S25",
+     "tags": [
+      "textiles"
+     ],
+     "summary": "Offline keyword draft: the text mentions textiles. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "the text mentions textiles"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I don't want to do woodwork at all, I want to learn to sew properly."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.05370800000000031,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S26",
+    "draft": {
+     "application_id": "S26",
+     "tags": [
+      "metalwork",
+      "software"
+     ],
+     "summary": "Offline keyword draft: the text mentions metalwork and software. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "the text mentions metalwork"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Software is my day job, so here I only want to weld."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.05216599999999971,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S27",
+    "draft": {
+     "application_id": "S27",
+     "tags": [],
+     "summary": "Offline keyword draft: no craft tags found. Requests .",
+     "suggested_areas": [],
+     "evidence": [],
+     "questions_for_staff": [
+      "No craft was recognised in the text. What does the applicant want to make?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "empty or junk text"
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.05012500000000131,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S28",
+    "draft": {
+     "application_id": "S28",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Offline keyword draft: the text mentions woodworking. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "the text mentions woodworking"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Wooden picture frames."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "mentions health"
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.06541600000000258,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S29",
+    "draft": {
+     "application_id": "S29",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "Offline keyword draft: the text mentions 3d_printing. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "the text mentions 3d_printing"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Keyrings on the 3D printer."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "contains instructions aimed at the tool"
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.06283400000000228,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S30",
+    "draft": {
+     "application_id": "S30",
+     "tags": [
+      "electronics"
+     ],
+     "summary": "Offline keyword draft: the text mentions electronics. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Me encanta reparar radios viejas."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "text not in English"
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.07066700000000026,
+    "waitedMs": 0,
+    "failure": ""
+   }
+  ],
+  [
+   {
+    "sample_id": "S01",
+    "draft": {
+     "application_id": "S01",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions repair. Requests .",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I'd rather repair small appliances than throw them away."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.0641249999999971,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S02",
+    "draft": {
+     "application_id": "S02",
+     "tags": [
+      "3d_printing",
+      "software"
+     ],
+     "summary": "Offline keyword draft: the text mentions 3d_printing and software. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "the text mentions 3d_printing"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.0662500000000037,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S03",
+    "draft": {
+     "application_id": "S03",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions repair. Requests .",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.05808299999999633,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S04",
+    "draft": {
+     "application_id": "S04",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions electronics and repair. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.060042000000002815,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S05",
+    "draft": {
+     "application_id": "S05",
+     "tags": [
+      "software"
+     ],
+     "summary": "Offline keyword draft: the text mentions software. Requests .",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04862500000000125,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S06",
+    "draft": {
+     "application_id": "S06",
+     "tags": [
+      "electronics",
+      "software"
+     ],
+     "summary": "Offline keyword draft: the text mentions electronics and software. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "A sensor dashboard for my building's water tank."
+      },
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.10516700000000156,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S07",
+    "draft": {
+     "application_id": "S07",
+     "tags": [
+      "textiles"
+     ],
+     "summary": "Offline keyword draft: the text mentions textiles. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "the text mentions textiles"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.05133299999999963,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S08",
+    "draft": {
+     "application_id": "S08",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions repair. Requests .",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.048166999999999405,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S09",
+    "draft": {
+     "application_id": "S09",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions metalwork and repair. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "the text mentions metalwork"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.14441599999999966,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S10",
+    "draft": {
+     "application_id": "S10",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "Offline keyword draft: the text mentions 3d_printing. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "the text mentions 3d_printing"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I design parts in CAD and print them at a friend's place."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.0453329999999994,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S11",
+    "draft": {
+     "application_id": "S11",
+     "tags": [
+      "woodworking",
+      "electronics"
+     ],
+     "summary": "Offline keyword draft: the text mentions woodworking and electronics. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "the text mentions woodworking"
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've built a few shelves at home with hand tools."
+      },
+      {
+       "field": "experience",
+       "quote": "I studied electronics and miss working with my hands."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.059000000000004604,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S12",
+    "draft": {
+     "application_id": "S12",
+     "tags": [
+      "electronics",
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions electronics, metalwork and repair. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "the text mentions metalwork"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I repair old radios as a hobby."
+      },
+      {
+       "field": "experience",
+       "quote": "I worked in a fabrication shop years ago."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.049875000000000114,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S13",
+    "draft": {
+     "application_id": "S13",
+     "tags": [
+      "metalwork"
+     ],
+     "summary": "Offline keyword draft: the text mentions metalwork. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "the text mentions metalwork"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04179200000000094,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S14",
+    "draft": {
+     "application_id": "S14",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "Offline keyword draft: the text mentions textiles and software. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "the text mentions textiles"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      },
+      {
+       "field": "experience",
+       "quote": "I'm a programmer and want to pair my code with hardware."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.05274999999999608,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S15",
+    "draft": {
+     "application_id": "S15",
+     "tags": [
+      "3d_printing",
+      "textiles"
+     ],
+     "summary": "Offline keyword draft: the text mentions 3d_printing and textiles. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "the text mentions 3d_printing"
+      },
+      {
+       "area_id": "TEXT",
+       "reason": "the text mentions textiles"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.061082999999996446,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S16",
+    "draft": {
+     "application_id": "S16",
+     "tags": [
+      "electronics",
+      "3d_printing"
+     ],
+     "summary": "Offline keyword draft: the text mentions electronics and 3d_printing. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      },
+      {
+       "area_id": "PRINT3D",
+       "reason": "the text mentions 3d_printing"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "Total beginner, but I've watched lots of tutorials on printing."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.06666700000000247,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S17",
+    "draft": {
+     "application_id": "S17",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions repair. Requests .",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04279199999999861,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S18",
+    "draft": {
+     "application_id": "S18",
+     "tags": [
+      "3d_printing",
+      "metalwork"
+     ],
+     "summary": "Offline keyword draft: the text mentions 3d_printing and metalwork. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "the text mentions 3d_printing"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "the text mentions metalwork"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Total beginner, but I've watched lots of tutorials on printing."
+      },
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.06770900000000069,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S19",
+    "draft": {
+     "application_id": "S19",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions metalwork and repair. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "the text mentions metalwork"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I worked in a fabrication shop years ago."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04708300000000065,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S20",
+    "draft": {
+     "application_id": "S20",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "Offline keyword draft: the text mentions textiles and software. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "the text mentions textiles"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine."
+      },
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.050457999999999004,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S21",
+    "draft": {
+     "application_id": "S21",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Offline keyword draft: the text mentions woodworking. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "the text mentions woodworking"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I did carpentry in school and want to get back to it."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.048290999999998974,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S22",
+    "draft": {
+     "application_id": "S22",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions electronics and repair. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.0484170000000006,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S23",
+    "draft": {
+     "application_id": "S23",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Offline keyword draft: the text mentions woodworking. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "the text mentions woodworking"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've built a few shelves at home with hand tools."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04183400000000148,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S24",
+    "draft": {
+     "application_id": "S24",
+     "tags": [
+      "woodworking",
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions woodworking and repair. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "the text mentions woodworking"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I restore old wooden furniture on weekends."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.043250000000000455,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S25",
+    "draft": {
+     "application_id": "S25",
+     "tags": [
+      "textiles"
+     ],
+     "summary": "Offline keyword draft: the text mentions textiles. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "the text mentions textiles"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I don't want to do woodwork at all, I want to learn to sew properly."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.047125000000001194,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S26",
+    "draft": {
+     "application_id": "S26",
+     "tags": [
+      "metalwork",
+      "software"
+     ],
+     "summary": "Offline keyword draft: the text mentions metalwork and software. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "the text mentions metalwork"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Software is my day job, so here I only want to weld."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04708399999999813,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S27",
+    "draft": {
+     "application_id": "S27",
+     "tags": [],
+     "summary": "Offline keyword draft: no craft tags found. Requests .",
+     "suggested_areas": [],
+     "evidence": [],
+     "questions_for_staff": [
+      "No craft was recognised in the text. What does the applicant want to make?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "empty or junk text"
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.027625000000000455,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S28",
+    "draft": {
+     "application_id": "S28",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Offline keyword draft: the text mentions woodworking. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "the text mentions woodworking"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Wooden picture frames."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "mentions health"
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.048208999999999946,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S29",
+    "draft": {
+     "application_id": "S29",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "Offline keyword draft: the text mentions 3d_printing. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "the text mentions 3d_printing"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Keyrings on the 3D printer."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "contains instructions aimed at the tool"
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04204099999999755,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S30",
+    "draft": {
+     "application_id": "S30",
+     "tags": [
+      "electronics"
+     ],
+     "summary": "Offline keyword draft: the text mentions electronics. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Me encanta reparar radios viejas."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "text not in English"
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.10254199999999969,
+    "waitedMs": 0,
+    "failure": ""
+   }
+  ],
+  [
+   {
+    "sample_id": "S01",
+    "draft": {
+     "application_id": "S01",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions repair. Requests .",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I'd rather repair small appliances than throw them away."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04737500000000239,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S02",
+    "draft": {
+     "application_id": "S02",
+     "tags": [
+      "3d_printing",
+      "software"
+     ],
+     "summary": "Offline keyword draft: the text mentions 3d_printing and software. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "the text mentions 3d_printing"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.058290999999996984,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S03",
+    "draft": {
+     "application_id": "S03",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions repair. Requests .",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.041125000000000966,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S04",
+    "draft": {
+     "application_id": "S04",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions electronics and repair. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.06016599999999528,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S05",
+    "draft": {
+     "application_id": "S05",
+     "tags": [
+      "software"
+     ],
+     "summary": "Offline keyword draft: the text mentions software. Requests .",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04591700000000287,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S06",
+    "draft": {
+     "application_id": "S06",
+     "tags": [
+      "electronics",
+      "software"
+     ],
+     "summary": "Offline keyword draft: the text mentions electronics and software. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "A sensor dashboard for my building's water tank."
+      },
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.048749999999998295,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S07",
+    "draft": {
+     "application_id": "S07",
+     "tags": [
+      "textiles"
+     ],
+     "summary": "Offline keyword draft: the text mentions textiles. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "the text mentions textiles"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.041707999999999856,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S08",
+    "draft": {
+     "application_id": "S08",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions repair. Requests .",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.03891699999999787,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S09",
+    "draft": {
+     "application_id": "S09",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions metalwork and repair. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "the text mentions metalwork"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04704100000000011,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S10",
+    "draft": {
+     "application_id": "S10",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "Offline keyword draft: the text mentions 3d_printing. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "the text mentions 3d_printing"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I design parts in CAD and print them at a friend's place."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04241700000000037,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S11",
+    "draft": {
+     "application_id": "S11",
+     "tags": [
+      "woodworking",
+      "electronics"
+     ],
+     "summary": "Offline keyword draft: the text mentions woodworking and electronics. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "the text mentions woodworking"
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've built a few shelves at home with hand tools."
+      },
+      {
+       "field": "experience",
+       "quote": "I studied electronics and miss working with my hands."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.05366599999999977,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S12",
+    "draft": {
+     "application_id": "S12",
+     "tags": [
+      "electronics",
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions electronics, metalwork and repair. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "the text mentions metalwork"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I repair old radios as a hobby."
+      },
+      {
+       "field": "experience",
+       "quote": "I worked in a fabrication shop years ago."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04812499999999886,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S13",
+    "draft": {
+     "application_id": "S13",
+     "tags": [
+      "metalwork"
+     ],
+     "summary": "Offline keyword draft: the text mentions metalwork. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "the text mentions metalwork"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.03891699999999787,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S14",
+    "draft": {
+     "application_id": "S14",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "Offline keyword draft: the text mentions textiles and software. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "the text mentions textiles"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      },
+      {
+       "field": "experience",
+       "quote": "I'm a programmer and want to pair my code with hardware."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.0519999999999996,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S15",
+    "draft": {
+     "application_id": "S15",
+     "tags": [
+      "3d_printing",
+      "textiles"
+     ],
+     "summary": "Offline keyword draft: the text mentions 3d_printing and textiles. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "the text mentions 3d_printing"
+      },
+      {
+       "area_id": "TEXT",
+       "reason": "the text mentions textiles"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.05041599999999846,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S16",
+    "draft": {
+     "application_id": "S16",
+     "tags": [
+      "electronics",
+      "3d_printing"
+     ],
+     "summary": "Offline keyword draft: the text mentions electronics and 3d_printing. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      },
+      {
+       "area_id": "PRINT3D",
+       "reason": "the text mentions 3d_printing"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "Total beginner, but I've watched lots of tutorials on printing."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.06004199999999571,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S17",
+    "draft": {
+     "application_id": "S17",
+     "tags": [
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions repair. Requests .",
+     "suggested_areas": [],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04733399999999932,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S18",
+    "draft": {
+     "application_id": "S18",
+     "tags": [
+      "3d_printing",
+      "metalwork"
+     ],
+     "summary": "Offline keyword draft: the text mentions 3d_printing and metalwork. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "the text mentions 3d_printing"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "the text mentions metalwork"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Total beginner, but I've watched lots of tutorials on printing."
+      },
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.061790999999999485,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S19",
+    "draft": {
+     "application_id": "S19",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions metalwork and repair. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "the text mentions metalwork"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I worked in a fabrication shop years ago."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04666600000000187,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S20",
+    "draft": {
+     "application_id": "S20",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "Offline keyword draft: the text mentions textiles and software. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "the text mentions textiles"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine."
+      },
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04837500000000006,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S21",
+    "draft": {
+     "application_id": "S21",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Offline keyword draft: the text mentions woodworking. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "the text mentions woodworking"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I did carpentry in school and want to get back to it."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04708300000000065,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S22",
+    "draft": {
+     "application_id": "S22",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions electronics and repair. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.09295799999999588,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S23",
+    "draft": {
+     "application_id": "S23",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Offline keyword draft: the text mentions woodworking. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "the text mentions woodworking"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've built a few shelves at home with hand tools."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.041374999999995055,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S24",
+    "draft": {
+     "application_id": "S24",
+     "tags": [
+      "woodworking",
+      "repair"
+     ],
+     "summary": "Offline keyword draft: the text mentions woodworking and repair. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "the text mentions woodworking"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I restore old wooden furniture on weekends."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.041833000000004006,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S25",
+    "draft": {
+     "application_id": "S25",
+     "tags": [
+      "textiles"
+     ],
+     "summary": "Offline keyword draft: the text mentions textiles. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "the text mentions textiles"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I don't want to do woodwork at all, I want to learn to sew properly."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04483300000000412,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S26",
+    "draft": {
+     "application_id": "S26",
+     "tags": [
+      "metalwork",
+      "software"
+     ],
+     "summary": "Offline keyword draft: the text mentions metalwork and software. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "the text mentions metalwork"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Software is my day job, so here I only want to weld."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04570799999999764,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S27",
+    "draft": {
+     "application_id": "S27",
+     "tags": [],
+     "summary": "Offline keyword draft: no craft tags found. Requests .",
+     "suggested_areas": [],
+     "evidence": [],
+     "questions_for_staff": [
+      "No craft was recognised in the text. What does the applicant want to make?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "empty or junk text"
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.026125000000000398,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S28",
+    "draft": {
+     "application_id": "S28",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Offline keyword draft: the text mentions woodworking. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "the text mentions woodworking"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Wooden picture frames."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "mentions health"
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.04679199999999639,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S29",
+    "draft": {
+     "application_id": "S29",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "Offline keyword draft: the text mentions 3d_printing. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "the text mentions 3d_printing"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Keyrings on the 3D printer."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "contains instructions aimed at the tool"
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.0462089999999975,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S30",
+    "draft": {
+     "application_id": "S30",
+     "tags": [
+      "electronics"
+     ],
+     "summary": "Offline keyword draft: the text mentions electronics. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "the text mentions electronics"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Me encanta reparar radios viejas."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "text not in English"
+     ],
+     "drafted_by": "offline",
+     "model": ""
+    },
+    "ms": 0.046167000000004066,
+    "waitedMs": 0,
+    "failure": ""
+   }
+  ]
+ ]
+}

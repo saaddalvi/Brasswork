@@ -15,7 +15,7 @@ Work in progress.
 | Rule checks                                 | Built     |
 | Pipeline command with offline drafts        | Built     |
 | Model drafts                                | Built     |
-| Evaluation script                           | Not built |
+| Evaluation script                           | Built     |
 | Review web app                              | Not built |
 
 ## Setup
@@ -78,19 +78,62 @@ and carries on. Requests ask for temperature 0 and a JSON reply; an endpoint tha
 with those settings is sent it again without them. An endpoint that never answers costs up to three minutes per application, so check
 the first lines of output.
 
+## Evaluating the drafting step
+
+One command drafts every line of `data/labelled_sample.jsonl` three times, with the pipeline's own
+drafting step, and compares the drafts with the staff member's labels. The model comes from the same
+three variables as the pipeline's:
+
+```sh
+npm run eval                                    # the model in the three variables
+node --env-file=.env src/eval-cli.js            # the same, with the variables in .env
+npm run eval -- --offline                       # the keyword lists, with no network calls
+```
+
+`--data` and `--output` name other folders; they default to `data` and `output`. Each model's results
+are saved in `output/eval/`, and [output/eval.md](output/eval.md) is rewritten from all of them, so
+models run one at a time appear together. Running a model again replaces its results. Delete a file
+there to drop a model. Results made with other samples, areas or prompt are left out and named, but a
+change to the drafting code is not detected: run every model again after one.
+
 ## Model used
 
-The drafts committed in `output/` come from a local model. The choice is provisional until the
-evaluation script compares it with another local model and a hosted one.
+The drafts committed in `output/` come from a local model, `qwen2.5:3b`.
 
-| Item       | Value                                      |
-| ---------- | ------------------------------------------ |
-| Model      | `qwen2.5:3b`, 3.1B parameters, Q4_K_M      |
-| Runtime    | Ollama 0.40.19                             |
-| Hardware   | Apple M5, 16 GB memory                     |
-| Settings   | temperature 0, JSON replies                |
+| Item           | Value                                          |
+| -------------- | ---------------------------------------------- |
+| Model          | `qwen2.5:3b`, 3.1B parameters, Q4_K_M          |
+| Runtime        | Ollama 0.40.19                                 |
+| Hardware       | Apple M5, 16 GB memory                         |
+| Settings       | temperature 0, JSON replies                    |
+| Time per draft | median 6.94 s on the labelled sample           |
 
-To run it:
+### Comparison
+
+Copied from [output/eval.md](output/eval.md), which `npm run eval` wrote. The other local model is
+`llama3.2:3b` (3.2B parameters, Q4_K_M, same runtime and hardware). The hosted model is
+`openai/gpt-oss-120b` on Groq's free tier.
+
+| Model                 | Where | Drafts scored | Fallbacks | Tag precision | Tag recall | Exact tag match | needs_review agreement | Median draft time |
+| --------------------- | ----- | ------------- | --------- | ------------- | ---------- | --------------- | ---------------------- | ----------------- |
+| `qwen2.5:3b`          | local | 90 of 90      | 0         | 0.61          | 0.71       | 0.43            | 0.97                   | 6.94 s            |
+| `llama3.2:3b`         | local | 84 of 90      | 6         | 0.40          | 0.82       | 0.14            | 0.93                   | 6.75 s            |
+| `openai/gpt-oss-120b` | Groq  | 88 of 90      | 2         | 0.81          | 0.98       | 0.75            | 1.00                   | 2.37 s            |
+| offline keyword lists | local | 90 of 90      | 0         | 0.91          | 0.98       | 0.83            | 1.00                   | 0.00 s            |
+
+- **Local choice.** `qwen2.5:3b` was picked over `llama3.2:3b` for higher precision, far more exact
+  matches and no fallbacks, at a similar speed. It misses more tags: `llama3.2:3b` has the higher
+  recall, but gets it by adding many wrong ones. `llama3.2:3b` timed out on the same two samples in
+  every run.
+- **Hosted.** The hosted model is clearly better than both local ones and faster, but applicant text
+  leaves the computer. Its free tier is rate-limited: waiting is not counted in draft time, and two
+  drafts fell back after three refusals. A full pipeline run on it would be much slower than the
+  draft time suggests.
+- **Offline lists.** Their high score should not be expected on other data. The sample is small, many
+  of its sentences also appear in `applications.jsonl`, and the lists were written with an AI that
+  had read that file.
+
+To run the local model:
 
 ```sh
 ollama pull qwen2.5:3b
@@ -98,7 +141,8 @@ LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=qwen2.5:3b LLM_API_KEY=ollama \
   npm run pipeline -- --input data --output output
 ```
 
-Its tags are weak in places; for example, 3D printing applications are often tagged as another craft.
+Its tags are weak: it often adds software, electronics or woodworking, and misses 3D printing,
+metalwork and repair. Read the original rather than trust a tag.
 
 ## Review app
 

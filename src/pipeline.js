@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { splitSuperseded } from './applicants.js';
 import { toCsv } from './csv.js';
 import { modelClient } from './model-client.js';
-import { modelDraft } from './model-draft.js';
+import { isFallbackDraft, modelDraft } from './model-draft.js';
 import { offlineDraft } from './offline-draft.js';
 import { readApplications } from './read.js';
 import { checkRules } from './rules.js';
@@ -30,7 +30,7 @@ function writeOutput(outputDir, { rejected, superseded, current, lineOf, ruleChe
   // For the review app. The lines are copied rather than rebuilt from the parsed values, so the app
   // sees what was typed, and a deeply nested value cannot overflow the stack.
   writeLines('current_applications.jsonl', current.map((application) => lineOf.get(application)));
-  const fallbacks = drafts.filter((draft) => draft.drafted_by === 'offline-fallback').length;
+  const fallbacks = drafts.filter(isFallbackDraft).length;
   return {
     rejected: rejected.length,
     superseded: superseded.length,

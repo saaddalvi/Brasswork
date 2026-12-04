@@ -14,12 +14,12 @@ const DATA = fileURLToPath(new URL('../data', import.meta.url));
  * Runs the command in a fresh folder, with no model settings in the environment unless given. It
  * does not block, so that a fake endpoint in this process can answer it.
  */
-async function cli(t, args, env = {}) {
+async function cli(t, args, env = {}, command = CLI) {
   const cwd = mkdtempSync(join(tmpdir(), 'intake-cli-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const options = { cwd, env: { PATH: process.env.PATH, ...env }, encoding: 'utf8' };
   const done = await new Promise((resolve) => {
-    execFile(process.execPath, [CLI, ...args], options, (error, stdout, stderr) =>
+    execFile(process.execPath, [command, ...args], options, (error, stdout, stderr) =>
       resolve({ status: error ? error.code : 0, stdout, stderr }),
     );
   });
@@ -100,4 +100,30 @@ test('bad arguments or an unreadable input folder give a message, not a stack tr
     assert.match(done.stderr, message);
     assert.doesNotMatch(done.stderr, /\n\s+at /);
   }
+});
+
+const EVAL = fileURLToPath(new URL('../src/eval-cli.js', import.meta.url));
+
+test('the evaluation command measures the offline drafter on the supplied sample', async (t) => {
+  const done = await cli(t, ['--data', DATA, '--output', 'out', '--offline'], {}, EVAL);
+
+  assert.equal(done.status, 0, done.stderr);
+  assert.deepEqual(readdirSync(done.out).sort(), ['eval', 'eval.md']);
+  assert.match(done.stdout, /Wrote .*eval\.md/);
+});
+
+test('the evaluation command names missing model settings and writes nothing', async (t) => {
+  const done = await cli(t, ['--output', 'out'], { LLM_BASE_URL: 'http://localhost:1/v1' }, EVAL);
+
+  assert.equal(done.status, 1);
+  assert.match(done.stderr, /Set LLM_MODEL and LLM_API_KEY, or run with --offline/);
+  assert.ok(!existsSync(done.out));
+});
+
+test('the evaluation command uses the model in the settings and says when drafts fell back', async (t) => {
+  const endpoint = await fakeEndpoint(t, () => ({ status: 500, headers: { 'retry-after': '0' } }));
+  const done = await cli(t, ['--data', DATA, '--output', 'out'], settingsFor(endpoint), EVAL);
+
+  assert.equal(done.status, 0, done.stderr);
+  assert.match(done.stdout, /90 of 90 drafts were offline fallbacks/);
 });
