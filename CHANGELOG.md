@@ -4,6 +4,6 @@
 
 ### Added
 
-- Supplied data files, glossary and decision records.
+- Supplied data files, glossary and first decision record.
 - Node package setup with `npm test`.
 - `.env.example` listing the model settings.
