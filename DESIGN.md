@@ -21,8 +21,8 @@ Parts marked *(planned)* are decided but not built yet.
    areas whose names fit a tag are suggested; a closed one that fits becomes a question for staff. The
    summary is a template that repeats no applicant text. *(planned)* Otherwise a model writes the
    draft, and its output is validated: unknown tags are dropped, and an evidence quote must be an exact
-   substring of the field it names. If the model keeps failing, the offline draft is used and flagged
-   for review.
+   substring of the field it names. If the model keeps failing, the offline draft is used, marked
+   *needs review*.
 5. **Review** *(planned)*. A web app on the staff member's computer shows the application, the rule
    results and the draft, and records the decision. Decision history is append-only and stored apart
    from the pipeline's output, so a rerun never changes it.
@@ -49,10 +49,10 @@ poorer summaries and a flag that is not left to the model's judgement. See
 - Every decision: book an induction, ask for more information, or decline with a reason.
 - Every unclear rule result.
 - Whether to book despite a failed check *(planned: allowed, after showing it and requiring a note)*.
-- Reading the original wherever a draft is flagged *needs review*: empty or junk text, health, money,
+- Reading the original wherever a draft says *needs review*: empty or junk text, health, money,
   criminal record, instructions to the tool, non-English text or contradictory data (a stated age that
-  does not match the date of birth, or an induction dated in the future or before birth). Code raises
-  these with word lists; *(planned)* a model may add to them.
+  does not match the date of birth, or an induction dated in the future or before birth). Code finds
+  these with word lists and simple tests on the text and dates; *(planned)* a model may add to them.
 
 ## What it does not handle
 
@@ -60,8 +60,11 @@ poorer summaries and a flag that is not left to the model's judgement. See
   another sense is counted, and only simple refusals are understood ("software is my day job, so here
   I only want to weld" is still tagged software).
 - Offline tagging of text that is not in English. Languages in other scripts, and common Western
-  European ones or Hindi typed in Latin letters, are flagged for a person; other languages, or very
+  European ones or Hindi typed in Latin letters, are marked *needs review*; other languages, or very
   short phrases, may not be.
+- Instructions to the tool, or health, money and criminal matters, put in wording the lists do not
+  cover. Random keyboard mashing is not recognised as junk either.
+- More than the first 100,000 characters of a free-text field. Such a text is marked *needs review*.
 - Offline suggestions for areas whose names mention no craft keyword, and for software or repair,
   which no supplied area is named after.
 - Area capacity. It is not treated as a rule.

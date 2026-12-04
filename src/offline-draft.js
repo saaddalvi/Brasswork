@@ -1,14 +1,10 @@
+import { textOf } from './free-text.js';
 import { reviewReasons } from './review-flags.js';
 import { requestedAreas } from './rules.js';
 import { findTags, tagsIn } from './tags.js';
 
-/** A field's text, or '' if the value is not text. */
-function textOf(value) {
-  return typeof value === 'string' ? value : '';
-}
-
 /** "a", "a and b" or "a, b and c". */
-function list(items) {
+function joinWithAnd(items) {
   if (items.length < 2) return items.join('');
   return `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
 }
@@ -21,7 +17,7 @@ function fittingAreas(tags, areas) {
     const shared = tagsIn(area.name).filter((tag) => tags.includes(tag));
     if (shared.length === 0) continue;
     if (area.status === 'open') {
-      suggested.push({ area_id: area.area_id, reason: `the text mentions ${list(shared)}` });
+      suggested.push({ area_id: area.area_id, reason: `the text mentions ${joinWithAnd(shared)}` });
     } else {
       const until = area.closed_until ? ` until ${area.closed_until}` : '';
       questions.push(
@@ -39,8 +35,8 @@ function summarise(tags, application, areas) {
   const names = requested.flatMap((id) => areas.find((area) => area.area_id === id)?.name ?? []);
   const unknown = requested.length - names.length;
   if (unknown > 0) names.push(`${unknown} unknown area${unknown > 1 ? 's' : ''}`);
-  const mentioned = tags.length > 0 ? `the text mentions ${list(tags)}` : 'no craft tags found';
-  return `Offline keyword draft: ${mentioned}. Requests ${list(names)}.`;
+  const mentioned = tags.length > 0 ? `the text mentions ${joinWithAnd(tags)}` : 'no craft tags found';
+  return `Offline keyword draft: ${mentioned}. Requests ${joinWithAnd(names)}.`;
 }
 
 /** The draft for one current application, written without a model or the network. `config` is areas.json. */

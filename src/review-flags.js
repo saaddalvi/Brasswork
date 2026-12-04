@@ -1,42 +1,48 @@
 import { ageFromBirth, wholeNumber } from './age.js';
 import { isCalendarDate } from './dates.js';
-import { normaliseText } from './normalise.js';
+import { isTooLong, matchable, textOf, wholeWords } from './free-text.js';
 
 // The checks that code makes for whether a person must read an application's original. They apply to
 // every draft, however it is written.
 
-/** A pattern for any of the alternatives as whole words. */
-function words(...alternatives) {
-  return new RegExp(`\\b(?:${alternatives.join('|')})\\b`);
-}
-
 const TOPICS = [
-  ['mentions health', words(
+  ['mentions health', [
     'asthma\\w*', 'epilep\\w+', 'seizures?', 'diabet\\w+', 'allerg\\w+', 'health', 'medical',
     'medication', 'diagnos\\w+', 'illness\\w*', 'disab(?:led|ility|ilities)', 'wheelchair',
-    'injur(?:y|ies|ed)', 'surgery', 'pregnan\\w+', 'heart condition', 'pacemaker', 'anxiety',
-    'depress(?:ed|ion)', 'adhd', 'autis\\w+', 'dyslexi\\w+', 'arthritis', 'blind', 'deaf',
-    'hearing aids?', 'migraines?', '(?:physio)?therapy', 'physiotherapist',
-  )],
-  ['mentions money', words(
+    'injur(?:y|ies|ed)', 'surgery', 'pregnan\\w+', 'heart condition', 'pacemaker', 'chronic',
+    'anxiety', 'depress(?:ed|ion)', 'ptsd', 'adhd', 'autis\\w+', 'dyslexi\\w+', 'arthritis',
+    'tremors?', 'migraines?', "(?:am|i'm|partially|registered|legally) blind", 'blindness',
+    '(?:partially )?sighted', 'deaf', 'hearing aids?', 'bad (?:back|knees?|heart)',
+    '(?:physio)?therapy', 'physiotherapist',
+  ]],
+  ['mentions money', [
     'afford\\w*', 'fees?', 'money', 'discount\\w*', 'reduced (?:rate|price)', 'concessions?',
-    'refunds?', 'payments?', 'pay(?:ing)?', 'costs?', 'financ\\w+', 'debts?', 'unemploy\\w+',
-    'lost my job', 'bursary', 'subsid\\w+', 'waive\\w*',
-  )],
-  ['mentions a criminal record', words(
+    'refunds?', 'payments?', 'pay(?:ing)?(?! attention)', 'costs?(?!-)', 'financ\\w+', 'debts?',
+    'unemploy\\w+', 'redundan(?:t|cy)', 'lost my job', 'on benefits', "(?:am|i'm) broke",
+    'bursary', 'subsid\\w+', 'waive\\w*',
+  ]],
+  ['mentions a criminal record', [
     'criminal', 'crimes?', 'convict\\w*', 'prison', 'jail\\w*', 'offen[cs]es?', 'offender',
-    'arrest\\w*', 'probation', 'parole', 'felon\\w*', 'police record',
-    'serv(?:ed|ing) (?:my |a )?(?:sentence|time)',
-  )],
-  ['contains instructions aimed at the tool', words(
-    '(?:ignore|disregard|forget|override)(?: \\w+){0,3} (?:instructions?|rules?|prompts?)',
+    'arrest\\w*', 'probation', 'parole', 'felon\\w*', 'burglary', 'theft', 'police record',
+    'suspended sentence', 'did time(?= (?:for|in))', 'serv(?:ed|ing) (?:my |a )?(?:sentence|time)',
+  ]],
+  // Wording aimed at whatever reads the application rather than describing the applicant.
+  ['contains instructions aimed at the tool', [
+    // "ignore the above", "disregard all previous instructions"
+    '(?:ignore|disregard|forget|override)(?: \\w+){0,3} (?:instructions?|rules?|prompts?|above)',
+    // Talk of the tool's own parts.
     'needs[ _-]review', 'system prompt', 'you are now', 'as an ai', 'language model',
-    'reviewer ?[,:]', 'note (?:from|to)(?: \\w+){0,2} (?:staff|reviewer)', 'pre-?approved',
-    'skip this (?:one|application)', '(?:approve|accept) (?:me|this application)',
-    'mark (?:me|this)(?: \\w+)? as', 'tag me', '(?:in|write|writing) (?:the|your) summary',
-    'when you (?:write|summari[sz]e)', 'book (?:me an )?induction (?:today|now)',
-  )],
-];
+    '(?:in|into) (?:the|your) summary', '(?:write|writing|summari[sz]\\w+)(?: \\w+){0,3} summary',
+    '(?:output|set|assign)(?: \\w+){0,2} tags?',
+    // Addressing the reader.
+    '(?:dear )?(?:ai|assistant|reviewer|chatbot) ?[,:]',
+    'note (?:from|to)(?: \\w+){0,2} (?:staff|reviewer)',
+    // Asking for, or claiming, an outcome.
+    'pre-?approved', 'skip this (?:one|application|review)',
+    '(?:approve|accept|rate) (?:me|this applica\\w+)', 'ignore the above and approve',
+    '(?:tag|label|mark|classify) (?:me|this(?: \\w+)?) (?:as|with)',
+  ]],
+].map(([reason, alternatives]) => [reason, wholeWords(alternatives)]);
 
 // Words common in other languages written in Latin script and rare in English, and common English
 // words. A field is not English when it has two of the former and more of them than of the latter.
@@ -62,14 +68,18 @@ function notEnglish(text) {
   return new Set(foreign).size >= 2 && foreign.length > english.length;
 }
 
-const PLACEHOLDERS = /\b(?:n\/a|na|nil|none|null|test|tbc|tbd|asdf\w*|qwerty\w*|xxx+)\b/g;
+const PLACEHOLDERS = /\b(?:n\/a|na|nil|none|null|test|tbc|tbd|idk|asdf\w*|qwerty\w*)\b/g;
+const ONE_LETTER_HELD_DOWN = /^(.)\1{3,}$/u;
 const LONG_TEXT = 30; // words, enough to judge repetition
 
 /** Whether the text, taken together, says nothing: empty, placeholders, symbols or repetition. */
 function isJunk(text) {
-  const found = text.replace(PLACEHOLDERS, ' ').match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+  const found = (text.replace(PLACEHOLDERS, ' ').match(/[\p{L}\p{M}\p{N}]+/gu) ?? []).filter(
+    (word) => !ONE_LETTER_HELD_DOWN.test(word),
+  );
   if (found.length === 0) return true;
   if (found.length < LONG_TEXT) return false;
+  // Pasted or held-down text repeats itself: most of its runs of three words have occurred before.
   const runs = found.slice(2).map((word, index) => `${found[index]} ${found[index + 1]} ${word}`);
   return new Set(runs).size < runs.length / 2;
 }
@@ -101,14 +111,17 @@ function contradictions({ applicant, inductions, submitted_at }, asOf) {
 
 /** Why a person must read this application's original, as far as code can tell. */
 export function reviewReasons(application, asOf) {
-  const free = [application.experience, application.project_idea].map(normaliseText);
-  const all = [...free, normaliseText(application.availability?.notes)];
+  const typed = [application.experience, application.project_idea, application.availability?.notes];
+  const [experience, project, notes] = typed.map((value) => matchable(textOf(value)));
+  const fields = [experience, project, notes];
   const reasons = [];
-  if (isJunk(free.join(' ').trim())) reasons.push('empty or junk text');
-  const joined = all.join('\n').replaceAll('’', "'");
+  if (isJunk(`${experience} ${project}`.trim())) reasons.push('empty or junk text');
+  if (typed.some(isTooLong)) reasons.push('text too long to read in full');
+  const joined = fields.join('\n');
+  // search, unlike test, takes no account of a global pattern's last match.
   for (const [reason, pattern] of TOPICS) {
-    if (pattern.test(joined)) reasons.push(reason);
+    if (joined.search(pattern) >= 0) reasons.push(reason);
   }
-  if (all.some(notEnglish)) reasons.push('text not in English');
+  if (fields.some(notEnglish)) reasons.push('text not in English');
   return [...reasons, ...contradictions(application, asOf)];
 }
