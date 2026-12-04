@@ -20,26 +20,29 @@ function fits(window, slots) {
 
 export function checkAvailability({ availability }, area, config) {
   const given = availability ?? {};
-  if (typeof given !== 'object') return result('unclear', 'availability cannot be read');
+  if (typeof given !== 'object' || Array.isArray(given)) return result('unclear', 'availability cannot be read');
   const windows = given.windows ?? [];
   if (!Array.isArray(windows)) return result('unclear', 'the windows list cannot be read');
   if (windows.length === 0) {
-    return normaliseText(given.notes) === ''
+    const notes = given.notes ?? '';
+    // Notes that are not text still say something, so a person has to read them.
+    const noNote = typeof notes === 'string' && normaliseText(notes) === '';
+    return noNote
       ? result('fail', 'no availability given')
       : result('unclear', 'no windows; only a note to read');
   }
-  const clock = zoneClock(given.timezone);
-  if (!clock) return result('unclear', 'time zone is missing or unknown');
+  const applicantClock = zoneClock(given.timezone);
+  if (!applicantClock) return result('unclear', 'time zone is missing or unknown');
 
   const slotClock = zoneClock(config.slot_timezone);
   const monday = mondayOf(config.as_of);
   const slots = area.open_slots.map(([day, from, to]) => parseWindow({ day, from, to }));
   const parsed = windows.map(parseWindow);
-  const passing = parsed.findIndex(
-    (window) => window && fits(convertWindow(window, monday, clock, slotClock), slots),
+  const passingIndex = parsed.findIndex(
+    (window) => window && fits(convertWindow(window, monday, applicantClock, slotClock), slots),
   );
-  if (passing >= 0) {
-    const { day, from, to } = windows[passing];
+  if (passingIndex >= 0) {
+    const { day, from, to } = windows[passingIndex];
     const shown = `${day.trim()} ${from.trim()}-${to.trim()}`;
     return result('pass', `window ${shown} overlaps an open slot by at least ${NEEDED} minutes`);
   }

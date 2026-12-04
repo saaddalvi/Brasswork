@@ -15,7 +15,13 @@ export function checkInduction({ inductions }, area, asOf) {
   const dates = list
     .filter((entry) => typeof entry?.induction === 'string' && entry.induction.trim() === needed)
     .map((entry) => entry.completed_on);
-  if (dates.length === 0) return result('fail', `no ${needed} on record`);
+  // An entry such as a bare string may be the needed induction, so it cannot be counted as missing.
+  const unreadable = list.some((entry) => entry !== null && typeof entry !== 'object');
+  if (dates.length === 0) {
+    return unreadable
+      ? result('unclear', 'the inductions list cannot be read')
+      : result('fail', `no ${needed} on record`);
+  }
 
   const past = dates.filter((date) => isCalendarDate(date) && date <= asOf).sort();
   const latest = past.at(-1);

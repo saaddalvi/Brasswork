@@ -38,11 +38,14 @@ export function parseWindow(window) {
 
 /** A formatter for the IANA time zone, or null if the value does not name one. */
 export function zoneClock(timeZone) {
-  // Newer Node versions also accept bare offsets such as "+05:30", which are not zone names.
-  if (typeof timeZone !== 'string' || !/^[A-Za-z]/.test(timeZone.trim())) return null;
+  if (typeof timeZone !== 'string') return null;
+  const name = timeZone.trim();
+  // Intl also accepts offsets and ambiguous abbreviations ("BST" is read as Dhaka time), so insist
+  // on the Area/Location form of an IANA name, or UTC.
+  if (name !== 'UTC' && !/^[A-Za-z]+\//.test(name)) return null;
   try {
     return new Intl.DateTimeFormat('en-US', {
-      timeZone: timeZone.trim(),
+      timeZone: name,
       hourCycle: 'h23',
       year: 'numeric',
       month: 'numeric',
@@ -66,6 +69,7 @@ function wallTime(instant, clock) {
 function instantOf(wall, clock) {
   const offsetAt = (instant) => wallTime(instant, clock) - instant;
   // The first guess can fall on the wrong side of a clock change, so correct the offset once.
+  // A reading that a clock change skips or repeats still gives one of the instants around it.
   return wall - offsetAt(wall - offsetAt(wall));
 }
 

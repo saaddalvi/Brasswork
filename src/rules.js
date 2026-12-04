@@ -10,10 +10,16 @@ function areaOpen(area) {
   return result('fail', `area is ${area.status}${until}`);
 }
 
-/** The area ids an application asks for, trimmed, each once. */
+function areaIdText(id) {
+  if (typeof id === 'string') return id.trim();
+  if (id === null) return '';
+  // Lists and objects are not converted: a deeply nested one would overflow the stack.
+  return typeof id === 'object' ? '(not text)' : String(id);
+}
+
+/** The area ids an application asks for, as text, each once. */
 function requestedAreas({ requested_areas }) {
-  const ids = requested_areas.filter((id) => typeof id === 'string').map((id) => id.trim());
-  return [...new Set(ids.filter((id) => id !== ''))];
+  return [...new Set(requested_areas.map(areaIdText).filter((id) => id !== ''))];
 }
 
 /** The rule check rows for each area an application requests. `config` is areas.json. */
@@ -27,11 +33,11 @@ export function checkRules(application, config) {
       checks.induction = checkInduction(application, area, config.as_of);
       checks.availability = checkAvailability(application, area, config);
     }
-    return Object.entries(checks).map(([check, outcome]) => ({
+    return Object.entries(checks).map(([check, checked]) => ({
       application_id: application.application_id,
       area_id: areaId,
       check,
-      ...outcome,
+      ...checked,
     }));
   });
 }

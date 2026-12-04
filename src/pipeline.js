@@ -10,8 +10,8 @@ export function runPipeline({ inputDir, outputDir }) {
   const text = readFileSync(join(inputDir, 'applications.jsonl'), 'utf8');
   const { applications, rejected } = readApplications(text);
   const { current, superseded } = splitSuperseded(applications);
-  const areas = JSON.parse(readFileSync(join(inputDir, 'areas.json'), 'utf8'));
-  const ruleChecks = current.flatMap((application) => checkRules(application, areas));
+  const config = JSON.parse(readFileSync(join(inputDir, 'areas.json'), 'utf8'));
+  const ruleChecks = current.flatMap((application) => checkRules(application, config));
 
   mkdirSync(outputDir, { recursive: true });
   const write = (file, columns, rows) => writeFileSync(join(outputDir, file), toCsv(columns, rows));

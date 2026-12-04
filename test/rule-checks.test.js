@@ -20,9 +20,21 @@ test('a closed or unknown area fails area_open and gets no other rows', (t) => {
 });
 
 test('an open area passes area_open, once however often it is requested', (t) => {
-  const readOutput = run(t, [application('APP-1', { requested_areas: ['WOOD', ' WOOD ', '', 7] })]);
+  const readOutput = run(t, [application('APP-1', { requested_areas: ['WOOD', ' WOOD ', '', null] })]);
 
   assert.deepEqual(rows(readOutput, 'area_open'), ['APP-1,WOOD,area_open,pass,area is open']);
+});
+
+test('a requested area that is not text is still reported, as unknown', (t) => {
+  const deep = '['.repeat(100000) + ']'.repeat(100000);
+  const line = JSON.stringify(application('APP-1', { requested_areas: ['WOOD', 7, 'DEEP'] }));
+  const readOutput = run(t, [line.replace('"DEEP"', deep)]);
+
+  assert.deepEqual(rows(readOutput, 'area_open'), [
+    'APP-1,WOOD,area_open,pass,area is open',
+    'APP-1,7,area_open,fail,unknown area',
+    'APP-1,(not text),area_open,fail,unknown area',
+  ]);
 });
 
 test('only current applications are checked, in line order', (t) => {
@@ -74,7 +86,7 @@ test('someone born on 29 February has their birthday on 1 March in other years',
 
 test('a missing or invalid date of birth makes age unclear', (t) => {
   const expected = 'unclear,date of birth is missing or invalid';
-  for (const dob of [undefined, '', 'soon', '01/02/2000', '2001-02-29', '2027-01-01', 2000]) {
+  for (const dob of [undefined, '', 'soon', '01/02/2000', '2001-02-29', '2027-01-01', '1899-01-01', 2000]) {
     assert.equal(checkWood(t, 'age', born(dob, 30)), expected, String(dob));
   }
 });
@@ -94,9 +106,19 @@ test('a disagreeing stated age matters only if it changes the result', (t) => {
   );
 });
 
-test('a stated age that agrees or is not a number changes nothing', (t) => {
-  for (const stated of [30, '30', undefined, null, '', 'thirty', -4]) {
+test('a stated age that agrees or is absent changes nothing', (t) => {
+  for (const stated of [30, '30', undefined, null, '']) {
     assert.equal(checkWood(t, 'age', born('1996-01-01', stated)), 'pass,age 30', String(stated));
+  }
+});
+
+test('a stated age that cannot be read is pointed out without changing the result', (t) => {
+  for (const stated of ['thirty', '15 years', 15.5, -4, {}]) {
+    assert.equal(
+      checkWood(t, 'age', born('1996-01-01', stated)),
+      'pass,age 30; stated age cannot be read',
+      JSON.stringify(stated),
+    );
   }
 });
 
@@ -129,7 +151,9 @@ test('an induction with an unreadable or future date is unclear', (t) => {
   for (const date of [undefined, 'last May', '2026-02-30']) {
     assert.equal(checkWood(t, 'induction', done(date)), 'unclear,IND-WOOD completion date cannot be read', String(date));
   }
-  assert.equal(checkWood(t, 'induction', { inductions: 'woodshop, last May' }), 'unclear,the inductions list cannot be read');
+  for (const inductions of ['woodshop, last May', ['IND-WOOD']]) {
+    assert.equal(checkWood(t, 'induction', { inductions }), 'unclear,the inductions list cannot be read');
+  }
 });
 
 test('any one valid induction passes, and an unclear date outweighs an expired one', (t) => {
@@ -191,7 +215,8 @@ test('a window may cross midnight, including from the end of the week to its sta
 
 test('availability with a missing or unknown time zone, or only a note, is unclear', (t) => {
   const windows = [slot('Sat', '10:00', '16:00')];
-  for (const timezone of [null, '', 'Mars/Olympus', '+05:30', 5]) {
+  // Abbreviations are ambiguous: Node reads "BST" as Dhaka time and "IST" is used for three zones.
+  for (const timezone of [null, '', 'Mars/Olympus', '+05:30', 'BST', 'IST', 5]) {
     assert.equal(
       checkWood(t, 'availability', available(windows, timezone)),
       'unclear,time zone is missing or unknown',
@@ -227,10 +252,17 @@ test('a malformed window makes availability unclear unless another window passes
     );
     assert.match(checkWood(t, 'availability', available([window, slot('Sat', '10:00', '12:00')])), /^pass,/);
   }
-  assert.match(checkWood(t, 'availability', { availability: 'weekends' }), /^unclear,/);
+  for (const availability of ['weekends', [slot('Sat', '10:00', '12:00')], { notes: ['Saturdays'] }, { notes: 6 }]) {
+    assert.match(checkWood(t, 'availability', { availability }), /^unclear,/, JSON.stringify(availability));
+  }
   assert.match(checkWood(t, 'availability', available('Sat 10-12')), /^unclear,/);
 });
 
 test('days and times are read despite spacing, case and a full day name', (t) => {
   assert.match(checkWood(t, 'availability', available([slot(' saturday ', '9:00', ' 11:00')])), /^pass,/);
+});
+
+test('UTC is accepted as a time zone', (t) => {
+  // Sat 05:00-06:00 UTC is 10:30-11:30 in Kolkata.
+  assert.match(checkWood(t, 'availability', available([slot('Sat', '05:00', '06:00')], 'UTC')), /^pass,/);
 });
