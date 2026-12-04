@@ -2,6 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { jsonLines } from '../src/json-lines.js';
 import { runPipeline, runPipelineWithModel } from '../src/pipeline.js';
 
 export const AREAS = JSON.parse(readFileSync(new URL('../data/areas.json', import.meta.url), 'utf8'));
@@ -47,10 +48,14 @@ export function run(t, lines, areas = {}) {
   return read;
 }
 
-/** The objects on the lines of a .jsonl file's text. */
-export function jsonLines(text) {
-  return text.split('\n').filter(Boolean).map((line) => JSON.parse(line));
+/** Runs the offline pipeline on the given input lines and returns the input and output folders. */
+export function pipelineFolders(t, lines, areas = {}) {
+  const made = folders(t, lines, areas);
+  runPipeline(made);
+  return made;
 }
+
+export { jsonLines };
 
 /**
  * A stand-in for a chat completions endpoint on this machine. `respond` is given the request number,
@@ -103,7 +108,7 @@ export async function draftWith(t, respond, lines, { areas, settings } = {}) {
   const onFailure = (applicationId, reason) => failures.push({ applicationId, reason });
   const counts = await runPipelineWithModel({ inputDir, outputDir, model, onFailure });
   const drafts = jsonLines(read('drafts.jsonl'));
-  return { drafts, requests: endpoint.requests, waits, failures, counts, read };
+  return { drafts, requests: endpoint.requests, waits, failures, counts, read, outputDir };
 }
 
 /** A usable application; pass fields to override. */

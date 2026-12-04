@@ -29,9 +29,12 @@ Parts marked *(planned)* are decided but not built yet.
    three times per model, and writes `output/eval.md` from the saved results of every model run:
    tag precision and recall, exact matches, `needs_review` against the staff flag, wrong cases,
    changes between runs and draft time. A fallback is counted and listed, never scored as the model's.
-6. **Review** *(planned)*. A web app on the staff member's computer shows the application, the rule
-   results and the draft, and records the decision. Decision history is append-only and stored apart
-   from the pipeline's output, so a rerun never changes it.
+6. **Review.** A web app on the staff member's computer lists the current applications, filtered by
+   text, requested area, *needs review* and failed or unclear checks, and shows one with its rule
+   results and its draft, marked DRAFT. It reads the pipeline's output and changes none of it.
+   Applicant text is shown as plain text. It listens on 127.0.0.1 only and refuses requests made under
+   another host name, so a web page elsewhere cannot read it. Recording the decision *(planned)*:
+   history will be append-only and stored apart from the output, so a rerun never changes it.
 
 ## What is sent to the model, and why
 
@@ -93,6 +96,8 @@ poorer summaries and a flag that is not left to the model's judgement. See
   addresses and phone numbers are masked. An address spelled out ("name at example dot com") or a
   number written in words, or broken up by other characters or long gaps, is missed. Other long
   numbers, such as a full date or "2015 - 2019", are masked as if they were phone numbers.
+- Sign-in. Anyone who can use the computer, including another account on it, can open the review app
+  while it runs.
 - Whether a model's summary is true. Quotes are checked against the text; the summary and tags are not.
 - An endpoint that is down or very slow is not given up on: every application is still tried.
 - Measuring much. The labelled sample is 30 short texts that repeat sentences, none labelled

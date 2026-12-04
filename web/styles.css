@@ -1,0 +1,186 @@
+:root {
+  color-scheme: light dark;
+  --line: light-dark(#d8d4cc, #3d3a35);
+  --soft: light-dark(#6b665d, #a8a298);
+  --panel: light-dark(#f7f5f0, #24221f);
+  --draft: light-dark(#8a5a00, #e3ac45);
+  font: 15px/1.5 system-ui, sans-serif;
+}
+
+body {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 4rem;
+}
+
+header {
+  border-bottom: 1px solid var(--line);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+header p,
+.note,
+.blank,
+small {
+  color: var(--soft);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: end;
+  margin-top: 1rem;
+}
+
+.filters label:has([type='search']),
+.filters label:has(select) {
+  display: grid;
+}
+
+.filters [type='search'] {
+  width: 20rem;
+  max-width: 100%;
+}
+
+.filters input,
+.filters select {
+  font: inherit;
+}
+
+.filters [type='checkbox'] {
+  margin-right: 0.4rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+small {
+  display: block;
+}
+
+/* Typed and drafted text: keeps its line breaks, wraps long runs, and cannot reorder its neighbours. */
+.typed {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  unicode-bidi: isolate;
+}
+
+/* A short value in a table cell keeps to one line; a very long one cannot push the other columns away. */
+.cell {
+  width: max-content;
+  max-width: 16rem;
+}
+
+.table {
+  overflow-x: auto;
+}
+
+.blank {
+  font-style: italic;
+}
+
+.badge {
+  display: inline-block;
+  margin-right: 0.3rem;
+  padding: 0 0.45rem;
+  border: 1px solid currentcolor;
+  border-radius: 0.3rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.pass {
+  color: light-dark(#1d6b32, #74c98a);
+}
+
+.fail {
+  color: light-dark(#a3231b, #ff8f85);
+}
+
+.unclear,
+.review {
+  color: var(--draft);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+
+.columns > * {
+  min-width: 0;
+}
+
+dl {
+  margin: 0;
+}
+
+/* A value that has too little room beside its label goes below it. */
+dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  padding: 0.25rem 0;
+}
+
+dt {
+  width: 9rem;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+dd {
+  flex: 1 1 11rem;
+  min-width: 0;
+  margin: 0;
+}
+
+dd dt {
+  width: 7rem;
+}
+
+dd ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.draft {
+  margin-top: 2rem;
+  padding: 0 1.25rem 0.5rem;
+  border: 2px dashed var(--draft);
+  border-radius: 0.5rem;
+  background: var(--panel);
+}
+
+.stamp {
+  margin-right: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  background: var(--draft);
+  color: Canvas;
+  letter-spacing: 0.1em;
+}
+
+.error {
+  padding: 1rem;
+  border: 1px solid currentcolor;
+  border-radius: 0.5rem;
+  overflow-wrap: anywhere;
+  color: light-dark(#a3231b, #ff8f85);
+}

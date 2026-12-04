@@ -16,15 +16,17 @@ Work in progress.
 | Pipeline command with offline drafts        | Built     |
 | Model drafts                                | Built     |
 | Evaluation script                           | Built     |
-| Review web app                              | Not built |
+| Review web app: browsing applications       | Built     |
+| Review web app: recording decisions         | Not built |
 
 ## Setup
 
-Requires Node 22 or later. There are no dependencies to install yet.
+Requires Node 22.12 or later.
 
 ```sh
 git clone https://github.com/saaddalvi/Brasswork.git
 cd Brasswork
+npm install
 npm test
 ```
 
@@ -151,7 +153,31 @@ metalwork and repair. Read the original rather than trust a tag.
 
 ## Review app
 
-Not built yet.
+After a pipeline run, offline or with a model:
+
+```sh
+npm start
+```
+
+This builds the web app and serves it with its API from one process at
+<http://127.0.0.1:3000>. It listens to this computer only, because the output holds applicants'
+personal details. Ctrl+C stops it.
+
+It reads the `output` folder. To read another folder, or use another port:
+
+```sh
+npm start -- --output other-folder --port 3001
+```
+
+The list shows every current application and filters by text (name, id, email, phone, experience,
+project idea, availability notes, and the draft's summary and tags), requested area, *needs review*,
+and any fail or unclear rule result. Opening one shows the application as typed, its rule results and
+its draft, marked **DRAFT**. Applicant text is shown as plain text.
+
+If the folder lacks a file the app needs (`current_applications.jsonl`, `drafts.jsonl` or
+`rule_checks.csv`), the page says which and what to run. The files are read afresh on each request, so
+after a rerun reload the page; there is no need to restart. The app changes no file of the input or
+the output. Recording decisions is not built yet.
 
 ## More
 
