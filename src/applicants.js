@@ -1,3 +1,4 @@
+import { isCalendarDate } from './dates.js';
 import { normalisePhone, normaliseText } from './normalise.js';
 
 const SHORTEST_PHONE = 7; // digits
@@ -42,12 +43,6 @@ function groupByApplicant(applications) {
 // A date and time with an explicit offset. Without the offset the value names no instant.
 const WITH_OFFSET = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$/;
 
-function isCalendarDate(day) {
-  const midnight = new Date(`${day}T00:00:00Z`);
-  // Date rolls 31 November over to 1 December, so check that the day survives the round trip.
-  return !Number.isNaN(midnight.getTime()) && midnight.toISOString().startsWith(day);
-}
-
 /** Milliseconds since the epoch, or -Infinity so that an unreadable time counts as earliest. */
 function submittedInstant({ submitted_at }) {
   const readable =
@@ -60,16 +55,16 @@ function submittedInstant({ submitted_at }) {
 
 /**
  * Splits applications (in line order) into each applicant's current application and the
- * superseded ones, which are also returned in line order.
+ * superseded ones. Both are returned in line order.
  */
 export function splitSuperseded(applications) {
   const replacedBy = new Map();
-  const current = [];
+  const current = new Set();
   for (const group of groupByApplicant(applications)) {
     const latest = group.reduce((best, next) =>
       submittedInstant(next) >= submittedInstant(best) ? next : best,
     );
-    current.push(latest);
+    current.add(latest);
     for (const application of group) {
       if (application !== latest) replacedBy.set(application, latest.application_id);
     }
@@ -80,5 +75,5 @@ export function splitSuperseded(applications) {
       application_id: application.application_id,
       replaced_by: replacedBy.get(application),
     }));
-  return { current, superseded };
+  return { current: applications.filter((application) => current.has(application)), superseded };
 }

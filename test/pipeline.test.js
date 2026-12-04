@@ -1,31 +1,6 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import { test } from 'node:test';
-import { runPipeline } from '../src/pipeline.js';
-
-/** Runs the pipeline on the given input lines and returns a reader for its output files. */
-function run(t, lines) {
-  const root = mkdtempSync(join(tmpdir(), 'intake-'));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
-  const text = lines.map((line) => (typeof line === 'string' ? line : JSON.stringify(line)));
-  writeFileSync(join(root, 'applications.jsonl'), text.join('\n') + '\n');
-  const outputDir = join(root, 'out');
-  runPipeline({ inputDir: root, outputDir });
-  return (file) => readFileSync(join(outputDir, file), 'utf8');
-}
-
-/** A usable application; pass fields to override. */
-function application(id, { applicant, ...fields } = {}) {
-  return {
-    application_id: id,
-    submitted_at: '2026-11-10T10:00:00+05:30',
-    applicant: { name: 'Asha Rao', email: 'asha@example.com', phone: '+917000000001', ...applicant },
-    requested_areas: ['WOOD'],
-    ...fields,
-  };
-}
+import { application, run } from './helpers.js';
 
 test('an unparseable or non-object line is a rejected line, and reading carries on', (t) => {
   const readOutput = run(t, ['{"application_id": ', '[1, 2]', 'null', '', application('APP-1')]);
