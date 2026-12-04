@@ -43,9 +43,7 @@ export function sampleFolders(t, samples) {
 
 /** Runs the offline pipeline on the given input lines and returns a reader for its output files. */
 export function run(t, lines, areas = {}) {
-  const { inputDir, outputDir, read } = folders(t, lines, areas);
-  runPipeline({ inputDir, outputDir });
-  return read;
+  return pipelineFolders(t, lines, areas).read;
 }
 
 /** Runs the offline pipeline on the given input lines and returns the input and output folders. */

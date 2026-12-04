@@ -14,6 +14,7 @@ function readArguments(args) {
       port: { type: 'string', default: '3000' },
     },
   });
+  if (!values.output) throw new Error('--output needs a folder');
   if (!/^\d+$/.test(values.port) || Number(values.port) > 65535) {
     throw new Error('--port must be a number up to 65535');
   }

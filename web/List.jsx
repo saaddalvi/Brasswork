@@ -38,7 +38,7 @@ function Filters({ filters, areas, onFilter }) {
         </select>
       </label>
       {checkbox('needs_review', 'Needs review')}
-      {checkbox('flagged', 'Has a fail or unclear result')}
+      {checkbox('fail_or_unclear', 'Has a fail or unclear result')}
     </form>
   );
 }
@@ -53,8 +53,8 @@ function RuleCounts({ fails, unclear }) {
   );
 }
 
-function Row({ application }) {
-  const { application_id: id, name, requested_areas, tags } = application;
+function Row({ listed }) {
+  const { application_id: id, name, requested_areas, tags } = listed;
   return (
     <tr>
       <td>
@@ -67,21 +67,17 @@ function Row({ application }) {
         <div className="typed cell">{requested_areas.join(', ')}</div>
       </td>
       <td>{tags.join(', ') || '—'}</td>
-      <td>{application.needs_review && <Badge tone="review">needs review</Badge>}</td>
+      <td>{listed.needs_review && <Badge tone="review">needs review</Badge>}</td>
       <td>
-        <RuleCounts fails={application.fails} unclear={application.unclear} />
+        <RuleCounts fails={listed.fails} unclear={listed.unclear} />
       </td>
     </tr>
   );
 }
 
-export function List({ filters, onFilter }) {
-  const { data, error } = useApi(`/api/applications?${new URLSearchParams(filters)}`);
-  if (error) return <p className="error">{error}</p>;
-  if (!data) return <p>Loading…</p>;
+function Results({ data }) {
   return (
     <>
-      <Filters filters={filters} areas={data.areas} onFilter={onFilter} />
       <p role="status">
         {data.applications.length} of {data.total} current applications
       </p>
@@ -97,12 +93,24 @@ export function List({ filters, onFilter }) {
             </tr>
           </thead>
           <tbody>
-            {data.applications.map((application) => (
-              <Row key={application.application_id} application={application} />
+            {data.applications.map((listed) => (
+              <Row key={listed.application_id} listed={listed} />
             ))}
           </tbody>
         </table>
       </div>
+    </>
+  );
+}
+
+export function List({ filters, onFilter }) {
+  const { data, error } = useApi(`/api/applications?${new URLSearchParams(filters)}`);
+  if (!data) return error ? <p className="error">{error}</p> : <p>Loading…</p>;
+  // The filters stay on screen beside an error, so that one that caused it can be changed.
+  return (
+    <>
+      <Filters filters={filters} areas={data.areas} onFilter={onFilter} />
+      {error ? <p className="error">{error}</p> : <Results data={data} />}
     </>
   );
 }

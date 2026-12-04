@@ -1,8 +1,11 @@
+import { createServer } from 'node:http';
 import express from 'express';
 import { OutputError, allAreas, detailOf, filterReview, readReview, summaryOf } from './review-data.js';
 
 const HOST = '127.0.0.1'; // this computer only: the output holds applicants' personal details
 const LOCAL_NAMES = [HOST, 'localhost'];
+// Ids, areas and searches are typed text sent in the address, which Node otherwise cuts off at 16 KB.
+const LONGEST_HEADERS = 1024 * 1024; // bytes
 
 /**
  * Refuses a request made under another host name, which is how a web page elsewhere could read the
@@ -19,8 +22,13 @@ function localOnly(request, response, next) {
   next();
 }
 
-function listApplications(entries, { q, area, needs_review, flagged }) {
-  const filters = { q, area, needsReview: needs_review === 'true', flagged: flagged === 'true' };
+function listApplications(entries, { q, area, needs_review, fail_or_unclear }) {
+  const filters = {
+    q,
+    area,
+    needsReview: needs_review === 'true',
+    failOrUnclear: fail_or_unclear === 'true',
+  };
   return {
     total: entries.length,
     areas: allAreas(entries),
@@ -65,8 +73,12 @@ export function createApp({ outputDir, webDir }) {
 
 /** Serves the app on `port` of this computer only. Resolves to the listening server. */
 export function startServer({ port, ...options }) {
-  const app = createApp(options);
+  const server = createServer({ maxHeaderSize: LONGEST_HEADERS }, createApp(options));
   return new Promise((resolve, reject) => {
-    const server = app.listen(port, HOST, (error) => (error ? reject(error) : resolve(server)));
+    server.once('error', reject);
+    server.listen(port, HOST, () => {
+      server.off('error', reject);
+      resolve(server);
+    });
   });
 }

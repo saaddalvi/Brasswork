@@ -24,6 +24,8 @@
 
 - Without `--offline`, the command now drafts with the model instead of stopping.
 - Needs Node 22.12 or later and `npm install`, for the review app's packages.
+- Application ids that differ only in an unpaired surrogate now count as the same reused id, since
+  the CSV files cannot tell them apart.
 
 ## 0.1.0 - 2026-12-04
 

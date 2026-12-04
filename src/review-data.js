@@ -16,7 +16,10 @@ const FILES = {
 export class OutputError extends Error {
   constructor(folder, problem) {
     const command = `npm run pipeline -- --input data --output "${folder}" --offline`;
-    super(`${problem} Write the output again with: ${command} (leave out --offline to draft with a model)`);
+    super(
+      `${problem} Write the output again with: ${command} ` +
+        '(name your data folder after --input if it is another; leave out --offline to draft with a model)',
+    );
   }
 }
 
@@ -39,9 +42,24 @@ function readFiles(folder) {
   return read;
 }
 
-// The CSV file cannot hold half a surrogate pair, which an id typed as an escape can contain, so ids
-// are matched in the form the file holds.
+// The CSV file cannot hold half a surrogate pair, which text typed as an escape can contain, so ids
+// and areas are matched in the form the file holds.
 const idText = (id) => String(id).toWellFormed();
+
+const areasOf = (application) => [...new Set(requestedAreas(application).map(idText))];
+
+const CHECKS_OF_OPEN_AREA = ['age', 'induction', 'availability'];
+
+/** Whether there are rows for every check of every area the application requests. */
+function hasEveryCheck(application, rows) {
+  const found = new Map(rows.map((row) => [JSON.stringify([row.area_id, row.check]), row.result]));
+  const resultOf = (area, check) => found.get(JSON.stringify([area, check]));
+  return areasOf(application).every((area) => {
+    const open = resultOf(area, 'area_open');
+    if (open !== 'pass') return open !== undefined;
+    return CHECKS_OF_OPEN_AREA.every((check) => resultOf(area, check) !== undefined);
+  });
+}
 
 /**
  * Every current application in an output folder, in the pipeline's order, each as
@@ -56,25 +74,29 @@ export function readReview(folder) {
     const id = idText(application?.application_id);
     const draft = drafts.get(id);
     if (!draft) throw new OutputError(folder, `drafts.jsonl in ${folder} has no draft for ${id}.`);
-    return { id, application, draft, ruleChecks: checks.get(id) ?? [] };
+    const ruleChecks = checks.get(id) ?? [];
+    if (!hasEveryCheck(application, ruleChecks)) {
+      throw new OutputError(folder, `rule_checks.csv in ${folder} lacks rule results for ${id}.`);
+    }
+    return { id, application, draft, ruleChecks };
   });
 }
 
 const DEEPEST = 8; // levels of lists and objects shown; the data dictionary's fields need three
 
 /** A copy of a typed value that can safely be sent and displayed, however deeply it is nested. */
-function shown(value, depth = 0) {
+function depthLimited(value, depth = 0) {
   if (typeof value !== 'object' || value === null) return value;
   if (depth === DEEPEST) return '(nested too deeply to show)';
-  if (Array.isArray(value)) return value.map((item) => shown(item, depth + 1));
+  if (Array.isArray(value)) return value.map((item) => depthLimited(item, depth + 1));
   return Object.fromEntries(
-    Object.entries(value).map(([key, item]) => [key, shown(item, depth + 1)]),
+    Object.entries(value).map(([key, item]) => [key, depthLimited(item, depth + 1)]),
   );
 }
 
 /** What the detail view shows of one application. */
 export function detailOf({ application, draft, ruleChecks }) {
-  return { application: shown(application), draft, rule_checks: ruleChecks };
+  return { application: depthLimited(application), draft, rule_checks: ruleChecks };
 }
 
 /** What the list shows of one application. */
@@ -83,7 +105,7 @@ export function summaryOf({ id, application, draft, ruleChecks }) {
   return {
     application_id: id,
     name: application.applicant.name,
-    requested_areas: requestedAreas(application),
+    requested_areas: areasOf(application),
     tags: draft.tags,
     needs_review: draft.needs_review,
     drafted_by: draft.drafted_by,
@@ -108,23 +130,39 @@ function searched({ application, draft }) {
   ].map(scalarText);
 }
 
+const SHORTEST_NUMBER = 7; // digits of a search that is compared with phone numbers
+
+/** The digits of a search that reads as a phone number, or ''. */
+function searchedNumber(text) {
+  const digits = /^[\d\s()+.-]+$/.test(text) ? text.replace(/\D/g, '') : '';
+  return digits.length >= SHORTEST_NUMBER ? digits : '';
+}
+
+/** Whether the application or its draft holds the text, or the phone number however spaced. */
+function mentions(entry, text) {
+  if (searched(entry).some((value) => value.includes(text))) return true;
+  const number = searchedNumber(text);
+  const phone = scalarText(entry.application.applicant.phone).replace(/\D/g, '');
+  return number !== '' && phone.includes(number);
+}
+
 /**
  * The entries that pass every filter given: `q`, text found in the application or its draft; `area`,
- * a requested area id; `needsReview`, only drafts that need review; `flagged`, only applications
- * with a fail or unclear rule result.
+ * a requested area id; `needsReview`, only drafts that need review; `failOrUnclear`, only
+ * applications with a fail or unclear rule result.
  */
-export function filterReview(entries, { q, area, needsReview, flagged }) {
+export function filterReview(entries, { q, area, needsReview, failOrUnclear }) {
   const text = normaliseText(q);
   return entries.filter(
     (entry) =>
-      (!text || searched(entry).some((value) => value.includes(text))) &&
-      (!area || requestedAreas(entry.application).includes(area)) &&
+      (!text || mentions(entry, text)) &&
+      (!area || areasOf(entry.application).includes(area)) &&
       (!needsReview || entry.draft.needs_review) &&
-      (!flagged || entry.ruleChecks.some((row) => row.result !== 'pass')),
+      (!failOrUnclear || entry.ruleChecks.some((row) => row.result !== 'pass')),
   );
 }
 
 /** Every area id the applications request, in order of the alphabet. */
 export function allAreas(entries) {
-  return [...new Set(entries.flatMap(({ application }) => requestedAreas(application)))].sort();
+  return [...new Set(entries.flatMap(({ application }) => areasOf(application)))].sort();
 }

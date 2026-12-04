@@ -39,4 +39,5 @@ test('the command refuses a port that is not a port number', async (t) => {
   const { inputDir } = pipelineFolders(t, [application('A1')]);
 
   await assert.rejects(serve(t, inputDir, ['--port', 'eighty']), /--port/);
+  await assert.rejects(serve(t, inputDir, ['--output=']), /--output/);
 });

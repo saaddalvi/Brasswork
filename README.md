@@ -169,13 +169,14 @@ It reads the `output` folder. To read another folder, or use another port:
 npm start -- --output other-folder --port 3001
 ```
 
-The list shows every current application and filters by text (name, id, email, phone, experience,
-project idea, availability notes, and the draft's summary and tags), requested area, *needs review*,
-and any fail or unclear rule result. Opening one shows the application as typed, its rule results and
+The list shows every current application and filters by text (name, id, email, phone however
+spaced, experience, project idea, availability notes, and the draft's summary and tags), requested
+area, *needs review*, and any fail or unclear rule result. Opening one shows the application as typed, its rule results and
 its draft, marked **DRAFT**. Applicant text is shown as plain text.
 
 If the folder lacks a file the app needs (`current_applications.jsonl`, `drafts.jsonl` or
-`rule_checks.csv`), the page says which and what to run. The files are read afresh on each request, so
+`rule_checks.csv`), or a draft or rule result is missing from one, the page says which and what to
+run. The files are read afresh on each request, so
 after a rerun reload the page; there is no need to restart. The app changes no file of the input or
 the output. Recording decisions is not built yet.
 

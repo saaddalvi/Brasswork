@@ -4,7 +4,7 @@ import { request } from 'node:http';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { startServer } from '../src/server.js';
-import { application, draftWith, pipelineFolders, reply as modelReply } from './helpers.js';
+import { application, draftWith, jsonLines, pipelineFolders, reply as modelReply } from './helpers.js';
 
 /** The app serving an output folder. Returns a function that gets a path and returns the reply. */
 async function serving(t, outputDir, options = {}) {
@@ -100,9 +100,9 @@ test('the list is filtered by requested area, review flag and rule results', asy
   assert.deepEqual(await found('area=METAL'), ['FAILS']);
   assert.deepEqual(await found('area=WOOD'), ['PASSES', 'UNCLEAR']);
   assert.deepEqual(await found('needs_review=true'), ['FAILS']);
-  assert.deepEqual(await found('flagged=true'), ['FAILS', 'UNCLEAR']);
-  assert.deepEqual(await found('flagged=true&area=WOOD'), ['UNCLEAR']);
-  assert.deepEqual(await found('flagged=true&area=WOOD&q=meera'), []);
+  assert.deepEqual(await found('fail_or_unclear=true'), ['FAILS', 'UNCLEAR']);
+  assert.deepEqual(await found('fail_or_unclear=true&area=WOOD'), ['UNCLEAR']);
+  assert.deepEqual(await found('fail_or_unclear=true&area=WOOD&q=meera'), []);
 
   const { body } = await get('/api/applications?area=METAL');
   assert.equal(body.total, 3);
@@ -239,7 +239,7 @@ test('using the app changes no file of the input or the output', async (t) => {
   const before = contents();
   const get = await serving(t, outputDir);
 
-  await get('/api/applications?q=asha&flagged=true');
+  await get('/api/applications?q=asha&fail_or_unclear=true');
   await get(applicationPath('A1'));
 
   assert.deepEqual(contents(), before);
@@ -289,4 +289,64 @@ test('a port already in use is an error, not a silent second server', async (t) 
   t.after(() => server.close());
 
   await assert.rejects(startServer({ outputDir, port: server.address().port }), /EADDRINUSE/);
+});
+
+test('ids that the output files cannot tell apart do not mix two applicants', async (t) => {
+  const line = (name, escape) =>
+    JSON.stringify(person('ID', name)).replace('"ID"', `"A\\${escape}"`);
+  const made = pipelineFolders(t, [line('Asha Rao', 'ud800'), line('Ravi Shah', 'ud801')]);
+  const get = await serving(t, made.outputDir);
+
+  const { body } = await get('/api/applications');
+
+  assert.deepEqual(body.applications.map((listed) => listed.name), ['Asha Rao']);
+  assert.match(made.read('rejected.csv'), /^2,.*already used on line 1 \(different content\)/m);
+  assert.equal((await get(applicationPath(body.applications[0].application_id))).body.rule_checks.length, 4);
+});
+
+test('a very long id, area or search can still be opened and filtered', async (t) => {
+  const id = 'क'.repeat(5_000);
+  const area = 'Z'.repeat(30_000);
+  const get = await appFor(t, [person(id, 'Asha Rao', { requested_areas: [area] })]);
+
+  assert.equal((await get(applicationPath(id))).status, 200);
+  assert.deepEqual(ids(await get(`/api/applications?area=${area}`)), [id]);
+  assert.deepEqual(ids(await get(`/api/applications?q=${area}`)), []);
+});
+
+test('an area that is not well-formed text can be filtered on', async (t) => {
+  const line = JSON.stringify(person('A1', 'Asha Rao', { requested_areas: ['AREA'] }));
+  const get = await appFor(t, [line.replace('"AREA"', '"X\\ud800"')]);
+
+  const { areas } = (await get('/api/applications')).body;
+
+  assert.deepEqual(ids(await get(`/api/applications?${new URLSearchParams({ area: areas[0] })}`)), ['A1']);
+});
+
+test('rule results that are missing are reported, never shown as passing', async (t) => {
+  const { outputDir, read } = pipelineFolders(t, [
+    person('A1', 'Asha Rao', { requested_areas: ['WOOD', 'METAL'] }),
+  ]);
+  const get = await serving(t, outputDir);
+  const rows = read('rule_checks.csv').trimEnd().split('\n');
+
+  // Cut after the header, within an area's checks, and between the two areas.
+  for (const kept of [1, 3, 5]) {
+    writeFileSync(join(outputDir, 'rule_checks.csv'), `${rows.slice(0, kept).join('\n')}\n`);
+    const { status, body } = await get('/api/applications');
+    assert.equal(status, 503, `${kept} lines kept`);
+    assert.match(body.error, /rule_checks\.csv .* A1/);
+  }
+});
+
+test('a phone number is found however it was spaced', async (t) => {
+  const get = await appFor(t, [
+    person('A1', 'Asha Rao', { applicant: { phone: '+91 70000-12345' } }),
+    person('A2', 'Ravi Shah', { experience: 'Made 12 boxes in 2345.' }),
+  ]);
+  const found = async (q) => ids(await get(`/api/applications?${new URLSearchParams({ q })}`));
+
+  assert.deepEqual(await found('7000012345'), ['A1']);
+  assert.deepEqual(await found('+91 (70000) 12345'), ['A1']);
+  assert.deepEqual(await found('12 boxes'), ['A2']);
 });

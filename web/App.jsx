@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Detail } from './Detail.jsx';
 import { List } from './List.jsx';
 
-const NO_FILTERS = { q: '', area: '', needs_review: false, flagged: false };
+const NO_FILTERS = { q: '', area: '', needs_review: false, fail_or_unclear: false };
 
 /** The part of the address after `#`, which says what is on screen. */
 function useHash() {
