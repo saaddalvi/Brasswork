@@ -80,7 +80,25 @@ the first lines of output.
 
 ## Model used
 
-None yet.
+The drafts committed in `output/` come from a local model. The choice is provisional until the
+evaluation script compares it with another local model and a hosted one.
+
+| Item       | Value                                      |
+| ---------- | ------------------------------------------ |
+| Model      | `qwen2.5:3b`, 3.1B parameters, Q4_K_M      |
+| Runtime    | Ollama 0.40.19                             |
+| Hardware   | Apple M5, 16 GB memory                     |
+| Settings   | temperature 0, JSON replies                |
+
+To run it:
+
+```sh
+ollama pull qwen2.5:3b
+LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=qwen2.5:3b LLM_API_KEY=ollama \
+  npm run pipeline -- --input data --output output
+```
+
+Its tags are weak in places; for example, 3D printing applications are often tagged as another craft.
 
 ## Review app
 

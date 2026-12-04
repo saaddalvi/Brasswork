@@ -10,6 +10,7 @@
   and code's review flags always stand.
 - A 60 second timeout, two retries, waiting when rate-limited, and the offline draft as a fallback
   marked for review.
+- `output/` from a run with a local model, `qwen2.5:3b`.
 
 ### Changed
 
