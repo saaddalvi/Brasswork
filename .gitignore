@@ -1,0 +1,13 @@
+# Secrets
+.env
+
+# Local only, not part of the repository
+Problem_Statement.pdf
+CLAUDE.md
+docs/agents/
+.scratch/
+
+# Installed and generated
+node_modules/
+dist/
+.DS_Store
