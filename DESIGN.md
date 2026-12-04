@@ -58,10 +58,12 @@ poorer summaries and a flag that is not left to the model's judgement. See
 
 - Meaning. Offline tags and flags come from word lists: unlisted wording is missed, a word used in
   another sense is counted, and only simple refusals are understood ("software is my day job, so here
-  I only want to weld" is still tagged software).
-- Offline tagging of text that is not in English. Languages in other scripts, and common Western
-  European ones or Hindi typed in Latin letters, are marked *needs review*; other languages, or very
-  short phrases, may not be.
+  I only want to weld" is still tagged software). "Fix my work schedule" counts as repair, "print
+  posters" as 3D printing, and "make a table" gets no woodworking tag.
+- Offline tagging of text that is not in English. Text in other scripts, and much Spanish, French,
+  German, Portuguese, Italian or Hindi typed in Latin letters, is marked *needs review*. This rests on
+  a short list of common words, so some sentences in those languages, other languages and very short
+  phrases are missed.
 - Instructions to the tool, or health, money and criminal matters, put in wording the lists do not
   cover. Random keyboard mashing is not recognised as junk either.
 - More than the first 100,000 characters of a free-text field. Such a text is marked *needs review*.

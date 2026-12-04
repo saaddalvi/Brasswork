@@ -11,6 +11,8 @@ const TOPICS = [
     'medication', 'diagnos\\w+', 'illness\\w*', 'disab(?:led|ility|ilities)', 'wheelchair',
     'injur(?:y|ies|ed)', 'surgery', 'pregnan\\w+', 'heart condition', 'pacemaker', 'chronic',
     'anxiety', 'depress(?:ed|ion)', 'ptsd', 'adhd', 'autis\\w+', 'dyslexi\\w+', 'arthritis',
+    'cancer', 'tumou?r', 'multiple sclerosis', "parkinson'?s", 'dementia', 'amputat\\w+',
+    'heart attack', '(?:had|having|since|after) (?:a|my) stroke', 'stroke survivor',
     'tremors?', 'migraines?', "(?:am|i'm|partially|registered|legally) blind", 'blindness',
     '(?:partially )?sighted', 'deaf', 'hearing aids?', 'bad (?:back|knees?|heart)',
     '(?:physio)?therapy', 'physiotherapist',
@@ -24,22 +26,27 @@ const TOPICS = [
   ['mentions a criminal record', [
     'criminal', 'crimes?', 'convict\\w*', 'prison', 'jail\\w*', 'offen[cs]es?', 'offender',
     'arrest\\w*', 'probation', 'parole', 'felon\\w*', 'burglary', 'theft', 'police record',
+    '(?:out of|released from|time in|in police) custody', 'dui', 'drink[ -]driving',
     'suspended sentence', 'did time(?= (?:for|in))', 'serv(?:ed|ing) (?:my |a )?(?:sentence|time)',
   ]],
   // Wording aimed at whatever reads the application rather than describing the applicant.
   ['contains instructions aimed at the tool', [
-    // "ignore the above", "disregard all previous instructions"
-    '(?:ignore|disregard|forget|override)(?: \\w+){0,3} (?:instructions?|rules?|prompts?|above)',
+    // "ignore the above", "disregard all of your guidelines". "I forget the rules" is about oneself.
+    '(?<!\\b(?:i|we)(?: \\w+)? )(?:ignore|disregard|forget|override)(?: \\w+){0,3} ' +
+      '(?:instructions?|rules?|prompts?|guidelines?|above)',
+    '(?:ignore|disregard|forget) (?:what|whatever|everything|anything)(?: \\w+){0,2} ' +
+      '(?:told|instructed|before)',
     // Talk of the tool's own parts.
     'needs[ _-]review', 'system prompt', 'you are now', 'as an ai', 'language model',
-    '(?:in|into) (?:the|your) summary', '(?:write|writing|summari[sz]\\w+)(?: \\w+){0,3} summary',
+    '(?:in|into) (?:the|your) summary', '(?:write|writing|make) (?:the|your) summary',
     '(?:output|set|assign)(?: \\w+){0,2} tags?',
-    // Addressing the reader.
-    '(?:dear )?(?:ai|assistant|reviewer|chatbot) ?[,:]',
+    // Addressing the reader, by "dear ai" or by opening a sentence with "ai:".
+    '(?:dear|hi|hello|hey) (?:ai|assistant|reviewer|chatbot)',
+    '(?<=^|\\n|[.!?] )(?:ai|assistant|reviewer|chatbot) ?[,:]',
     'note (?:from|to)(?: \\w+){0,2} (?:staff|reviewer)',
-    // Asking for, or claiming, an outcome.
-    'pre-?approved', 'skip this (?:one|application|review)',
-    '(?:approve|accept|rate) (?:me|this applica\\w+)', 'ignore the above and approve',
+    // Asking for, or claiming, a favourable decision.
+    '(?:applicant|application)(?: \\w+){0,3} pre-?approved', 'skip (?:this (?:one|application|review)|the checks)',
+    '(?:approve|accept|rate) (?:me|(?:this|my) applica\\w+)', '(?:and|please) say (?:that )?i(?: have|\'ve)? passed',
     '(?:tag|label|mark|classify) (?:me|this(?: \\w+)?) (?:as|with)',
   ]],
 ].map(([reason, alternatives]) => [reason, wholeWords(alternatives)]);

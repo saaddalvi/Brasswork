@@ -22,9 +22,11 @@ const KEYWORDS = {
     'weaving', 'looms?', 'upholster\\w+', 'yarn', '(?:sewing|dress) patterns?', 'pattern[ -](?:cutting|making)',
   ],
   metalwork: [
-    'metal(?:s|work\\w*| ?shop)?', 'weld\\w*', 'forg(?:e|ed|ing)', '(?:black|silver|gold|copper|tin)smith\\w*',
+    'metal(?:work\\w*| ?shop)', '(?<!heavy )metals?', 'weld\\w*', 'forg(?:e|ed|ing)', '(?:black|silver|gold|copper|tin)smith\\w*',
     'steel(?! (?:band|drum|pan))', 'alumini?um', 'braz(?:e|ed|ing)', 'machinist', 'lathes?',
-    '(?:metal )?fabricat(?:or|ion (?:shop|workshop))', 'fitter',
+    // "a fitter" is a trade; "get fitter" is not.
+    '(?<=\\b(?:a|as|pipe|machine|retired|trained) )fitter',
+    '(?:metal )?fabricat(?:or|ion (?:shop|workshop))',
     'knife', 'knives',
   ],
   software: [
@@ -42,13 +44,24 @@ const TAGS = Object.keys(KEYWORDS);
 const PATTERNS = TAGS.map((tag) => [tag, wholeWords(KEYWORDS[tag])]);
 
 // Simple negation, tested on the words before a keyword: "do not want ... welding", "hate sewing",
-// "no welding or soldering". Having no experience of a craft is not refusing it, so a bare "no"
-// counts only right before the keyword.
+// "not into knitting", "no welding or soldering". Having no experience of a craft is not refusing it,
+// so a bare "no" counts only right before the keyword.
 const REFUSAL = new RegExp(
   "(?:\\b(?:don't|dont|do not|not|never)(?: really| ever)? " +
-    '(?:want\\w*|like|enjoy|interested|planning|looking|doing|do)\\b(?: [^ ]+){0,4}' +
-    '|\\b(?:no interest in|hate|dislike|avoid)(?: [^ ]+){0,3}' +
+    '(?:want\\w*|like|enjoy|interested|planning|looking|doing|do)\\b' +
+    // The earlier items of a list, "to weld or solder or ...", then a few more words.
+    '(?:(?: [^ ]+){1,2} (?:or|nor))*(?: [^ ]+){0,4}' +
+    "|\\b(?:no interest in|hate|dislike|avoid|can't stand|cannot stand|anything except" +
+    '|not (?:really )?(?:into|keen on|a fan of))(?:(?: [^ ]+){1,2} (?:or|nor))*(?: [^ ]+){0,3}' +
     '|\\b(?:no|not|never|without)(?: any| more)?(?: [^ ]+ (?:or|nor))?) $',
+);
+
+// A comma between the items of a list that ends in "or" or "nor", as in "weld, solder or sew". Items
+// are one or two words, and a word that starts a new statement is not an item.
+const ITEM = '(?!(?:i|we|but|only|just|and|so) )[^ ,]+';
+const LIST_COMMA = new RegExp(
+  `,(?= (?:${ITEM}(?: ${ITEM})?, )*${ITEM}(?: ${ITEM})? (?:or|nor) )`,
+  'g',
 );
 
 const LONGEST_QUOTE = 200; // characters
@@ -64,7 +77,10 @@ function sentences(text) {
 
 /** Whether a normalised sentence mentions the keyword without refusing it. */
 function mentions(sentence, pattern) {
-  const clauses = sentence.split(/[,;:]| but | instead /);
+  const clauses = sentence
+    .replace(/\b(anything|everything) but\b/g, '$1 except')
+    .replace(LIST_COMMA, ' or')
+    .split(/[,;:]| but | instead | so | because /);
   return clauses.some((clause) =>
     [...clause.matchAll(pattern)].some((match) => !REFUSAL.test(clause.slice(0, match.index))),
   );
