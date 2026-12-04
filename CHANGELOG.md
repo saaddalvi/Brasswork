@@ -4,6 +4,10 @@
 
 ### Added
 
+- Review web app, started with `npm start`: a list of current applications filtered by text,
+  requested area, *needs review* and failed or unclear checks, and a view of each application with
+  its rule results and its draft, marked DRAFT. It reads `output/` or the folder named by
+  `--output`, says what to run if files are missing, and is served to this computer only.
 - Model drafting through any OpenAI-compatible chat completions API, set by `LLM_BASE_URL`,
   `LLM_MODEL` and `LLM_API_KEY`. Email addresses and phone numbers are masked before sending.
 - Checks on every model reply: unknown tags, unfound quotes and closed or unknown areas are dropped,
@@ -19,6 +23,9 @@
 ### Changed
 
 - Without `--offline`, the command now drafts with the model instead of stopping.
+- Needs Node 22.12 or later and `npm install`, for the review app's packages.
+- Application ids that differ only in an unpaired surrogate now count as the same reused id, since
+  the CSV files cannot tell them apart.
 
 ## 0.1.0 - 2026-12-04
 

@@ -62,12 +62,15 @@ export function readApplications(text) {
     if (reason) return reject(reason);
     const missing = missingFields(value);
     if (missing.length > 0) return reject(missing.join('; '));
-    const first = firstById.get(value.application_id);
+    // Half a surrogate pair, which can be typed as an escape, cannot be written to the CSV files, so
+    // ids are compared in the form those files hold.
+    const id = value.application_id.toWellFormed();
+    const first = firstById.get(id);
     if (first) {
       const comparison = compareContent(first.application, value);
       return reject(`application_id already used on line ${first.lineNumber} (${comparison})`);
     }
-    firstById.set(value.application_id, { application: value, lineNumber: index + 1 });
+    firstById.set(id, { application: value, lineNumber: index + 1 });
     lineOf.set(value, line);
   });
   const applications = [...firstById.values()].map((entry) => entry.application);

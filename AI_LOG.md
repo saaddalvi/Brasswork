@@ -74,3 +74,20 @@ crashed without naming the line. Saved results made under other sample ids passe
 and crashed the report. All the tests passed at the time. **Noticed by:** an AI review that ran the
 script on altered samples. **Changed to:** every sample is checked before any draft, and such saved
 results are left out and named.
+
+### 10. The app's CSV reader could not read a large field
+
+The first reader for `rule_checks.csv` used one regular expression, which ran out of stack on a very
+long quoted field. Area ids in that file are typed by applicants, so one application could have
+stopped the review app showing anything. **Noticed by:** the AI trying a 10-million-character field of
+its own before going on; the tests passed. **Changed to:** a plain scan from quote to quote, with a
+test.
+
+### 11. One applicant could be shown with another's draft
+
+The first review app matched applications, drafts and rule results by an id made safe for the CSV
+files. Two ids differing only in a broken Unicode character became the same one, so one applicant was
+shown with the other's draft and results. A cut-short `rule_checks.csv` also showed "all pass", and a
+very long id or area could not be opened. All the tests passed at the time. **Noticed by:** an AI
+review that ran its own odd applications through the pipeline and the app. **Changed to:** such ids
+count as reused, missing rule results are reported, and long addresses are accepted, with tests.
