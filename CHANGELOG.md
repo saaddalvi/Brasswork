@@ -33,6 +33,8 @@ The final version: model drafting, the evaluation and the review app.
 - Without `--offline`, the command now drafts with the model instead of stopping.
 - Needs Node 22.14 or later (not 23.0 to 23.5) and `npm install`, for the review app's packages.
   On older versions the SQLite package that holds decisions crashes Node.
+- `npm install` no longer needs Python or build tools: `.npmrc` stops npm running packages' install
+  scripts, since the packages ship ready-built.
 - The review app also needs `superseded.csv` in the output folder.
 - Application ids that differ only in an unpaired surrogate now count as the same reused id, since
   the CSV files cannot tell them apart.

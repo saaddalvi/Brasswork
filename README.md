@@ -7,7 +7,9 @@ person decides.
 ## Setup
 
 Requires Node 22.14 or later, other than 23.0 to 23.5: on older versions the database package that
-holds decisions crashes Node. No other software is needed for offline mode or the review app.
+holds decisions crashes Node. No other software is needed for offline mode or the review app: the
+packages ship ready-built, and [.npmrc](.npmrc) stops npm running their install scripts, which would
+otherwise ask for Python and build tools.
 
 ```sh
 git clone https://github.com/saaddalvi/Brasswork.git
