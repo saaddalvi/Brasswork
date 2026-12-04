@@ -277,7 +277,8 @@ test('a port already in use is an error, not a silent second server', async (t) 
   const server = await startServer({ outputDir, stateDir: stateDirFor(outputDir), port: 0 });
   t.after(() => server.close());
 
-  await assert.rejects(startServer({ outputDir, stateDir: stateDirFor(outputDir), port: server.address().port }), /EADDRINUSE/);
+  const taken = { outputDir, stateDir: stateDirFor(outputDir), port: server.address().port };
+  await assert.rejects(startServer(taken), /EADDRINUSE/);
 });
 
 test('ids that the output files cannot tell apart do not mix two applicants', async (t) => {

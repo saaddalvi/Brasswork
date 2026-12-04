@@ -86,17 +86,19 @@ function reviewApi(outputDir, store) {
     const entry = readReview(outputDir).find(({ id }) => id === request.query.id);
     if (!entry) return response.status(404).json({ error: NO_APPLICATION });
     // What was decided on the applications this one supersedes is shown, but decides nothing here.
-    const shown = new Set([entry.id, ...entry.earlierIds]);
+    const shown = new Set([entry.id, ...entry.supersededIds]);
     const decisions = store.all().filter(({ application_id }) => shown.has(application_id));
     response.json({ ...detailOf(entry), decisions });
   });
   api.get('/decisions.csv', (request, response) => {
     response.attachment('decisions.csv').send(decisionsCsv(store.all()));
   });
-  api.post('/decisions', jsonOnly, express.json({ limit: LONGEST_BODY }), recordDecision(outputDir, store));
+  const readJson = express.json({ limit: LONGEST_BODY });
+  api.post('/decisions', jsonOnly, readJson, recordDecision(outputDir, store));
   api.use((error, request, response, next) => {
     if (error instanceof OutputError) return response.status(503).json({ error: error.message });
-    if (error.type === 'entity.parse.failed' || error.type === 'entity.too.large') {
+    if (error.expose) {
+      // The request's body could not be read: not JSON, too long, or in an unknown encoding.
       return response.status(error.status).json({ error: `Nothing was recorded: ${error.message}` });
     }
     next(error);

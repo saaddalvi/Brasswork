@@ -167,7 +167,7 @@ It reads the `output` folder and keeps decisions in the `state` folder, both rel
 runs. To use other folders, or another port:
 
 ```sh
-npm start -- --output other-folder --state other-state --port 3001
+npm start -- --output other-folder --state state/other --port 3001
 ```
 
 The list shows every current application and filters by text (name, id, email, phone however
@@ -184,7 +184,8 @@ there is no need to restart. The app changes no file of the input or the output.
 ### Recording decisions
 
 At the foot of an application, choose *book an induction*, *ask for more information* or *decline*,
-give your name, and press **Record decision**. Declining needs a reason. Booking when a check has
+give your name, and press **Record decision**. Declining needs a reason. A name, reason or note must
+hold a letter or a digit to count. Booking when a check has
 failed shows the failed checks, and needs a tick that they were read and a note. The API refuses a
 decision that lacks any of these.
 
@@ -196,11 +197,12 @@ applications' decisions show on the current one, which stays undecided until a p
 **Export all decisions**, at the top of every page, downloads `decisions.csv` with the whole history:
 `application_id`, `decided_at` (UTC), `reviewer`, `decision` (`book_induction`,
 `ask_for_information` or `decline`), `reason`, `note` and `is_latest` (`true` on the latest entry of
-each application id). A field a spreadsheet could read as a formula is written with an apostrophe
-before it.
+each application id). Wherever a spreadsheet could read a formula, at the start of a field or after a
+semicolon, tab or line break within one, an apostrophe is written before it.
 
 History is kept by application id. Use a different `--state` folder for unrelated data, so that an id
-used in both does not show one person's history on another.
+used in both does not show one person's history on another. Keep it inside `state/`, such as
+`state/other`: other folders are not ignored by Git.
 
 ## More
 

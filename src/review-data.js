@@ -64,8 +64,8 @@ function hasEveryCheck(application, rows) {
 
 /**
  * Every current application in an output folder, in the pipeline's order, each as
- * `{ id, application, draft, ruleChecks, earlierIds }`, the last being the ids of the applications it
- * supersedes. The folder is read afresh, so a rerun shows at once.
+ * `{ id, application, draft, ruleChecks, supersededIds }`, the last being the ids of the applications
+ * it supersedes. The folder is read afresh, so a rerun shows at once.
  * Throws an `OutputError` if the folder cannot be shown.
  */
 export function readReview(folder) {
@@ -81,8 +81,8 @@ export function readReview(folder) {
     if (!hasEveryCheck(application, ruleChecks)) {
       throw new OutputError(folder, `rule_checks.csv in ${folder} lacks rule results for ${id}.`);
     }
-    const earlierIds = (superseded.get(id) ?? []).map((row) => row.application_id);
-    return { id, application, draft, ruleChecks, earlierIds };
+    const supersededIds = (superseded.get(id) ?? []).map((row) => row.application_id);
+    return { id, application, draft, ruleChecks, supersededIds };
   });
 }
 

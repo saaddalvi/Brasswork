@@ -86,8 +86,11 @@ const FINE = {
   inductions: [{ induction: 'IND-WOOD', completed_on: '2026-06-01' }],
 };
 
-const failure = (area_id, check) => ({ area_id, check });
-const BOTH_FAILURES = [failure('WOOD', 'induction'), failure('WOOD', 'availability')];
+const failure = (check, detail) => ({ area_id: 'WOOD', check, detail });
+const BOTH_FAILURES = [
+  failure('induction', 'no IND-WOOD on record'),
+  failure('availability', 'no availability given'),
+];
 
 test('booking over a failed check needs the failures shown and a note', async (t) => {
   // No induction on record and no availability: both checks fail.
@@ -267,4 +270,54 @@ test('no field of the export is read by a spreadsheet as a formula', async (t) =
       [`'${id}`, 'Priya', '', "'​=1"],
     ],
   );
+});
+
+test('a failure whose detail changed in a rerun must be shown again', async (t) => {
+  const aged = (date_of_birth) => [person('A1', 'Asha Rao', { ...FINE, applicant: { date_of_birth } })];
+  const made = pipelineFolders(t, aged('2012-01-01'));
+  const app = await serving(t, made.outputDir);
+  const seen_failures = (await app(applicationPath('A1'))).body.rule_checks.filter(
+    (row) => row.result === 'fail',
+  );
+  assert.equal(seen_failures.length, 1);
+  rerun(made, aged('2020-01-01'));
+
+  const { status } = await app.post(
+    '/api/decisions',
+    decision('A1', { decision: 'book_induction', note: 'Fine.', seen_failures }),
+  );
+
+  assert.equal(status, 409);
+});
+
+test('a name or reason with nothing to read in it is no name or reason', async (t) => {
+  const app = await serving(t, pipelineFolders(t, [person('A1', 'Asha Rao')]).outputDir);
+
+  for (const empty of ['\u0000', '\u0001\u001b', '\u2800', '\u3164', ' - . ']) {
+    for (const fields of [{ reviewer: empty }, { decision: 'decline', reason: empty }]) {
+      const { status } = await app.post('/api/decisions', decision('A1', fields));
+      assert.equal(status, 400, JSON.stringify(fields));
+    }
+  }
+});
+
+test('a request the app cannot read is answered without its inner workings', async (t) => {
+  const app = await serving(t, pipelineFolders(t, [person('A1', 'Asha Rao')]).outputDir);
+
+  const reply = await app.post('/api/decisions', '{}', 'application/json; charset=latin1');
+
+  assert.equal(reply.status, 415);
+  assert.match(reply.body.error, /Nothing was recorded/);
+});
+
+test('no cell is a formula to a spreadsheet that also splits at semicolons or lines', async (t) => {
+  const app = await serving(t, pipelineFolders(t, [person('A1', 'Asha Rao')]).outputDir);
+
+  await app.post(
+    '/api/decisions',
+    decision('A1', { reviewer: 'P;=1', reason: 'ok\n=2', note: 'a;\t@b; c; d-e' }),
+  );
+
+  const [row] = fromCsv((await exported(app)).body);
+  assert.deepEqual([row.reviewer, row.reason, row.note], ["P;'=1", "ok\n'=2", "a;\t'@b; c; d-e"]);
 });

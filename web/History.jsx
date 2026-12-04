@@ -1,4 +1,4 @@
-import { DECISIONS } from './decisionLabels.js';
+import { DECISION_LABELS } from './decisionLabels.js';
 
 function Entry({ entry, id }) {
   return (
@@ -7,14 +7,14 @@ function Entry({ entry, id }) {
       <td>
         <div className="typed cell">{entry.reviewer}</div>
       </td>
-      <td>{DECISIONS[entry.decision]}</td>
+      <td>{DECISION_LABELS[entry.decision]}</td>
       <td className="typed">{entry.reason}</td>
       <td className="typed">{entry.note}</td>
       <td>
         {entry.application_id === id ? (
           'this one'
         ) : (
-          <div className="typed cell">earlier: {entry.application_id}</div>
+          <div className="typed cell">superseded: {entry.application_id}</div>
         )}
       </td>
     </tr>
@@ -28,11 +28,11 @@ export function History({ entries, id }) {
   return (
     <>
       <p>
-        Decision on this application: <strong>{DECISIONS[latest?.decision] ?? 'Undecided'}</strong>
+        Decision on this application: <strong>{DECISION_LABELS[latest?.decision] ?? 'Undecided'}</strong>
       </p>
       {earlier && (
         <p className="note">
-          Decisions on this applicant’s earlier applications are shown. None carries over.
+          Decisions on this applicant’s superseded applications are shown. None carries over.
         </p>
       )}
       {entries.length > 0 && (

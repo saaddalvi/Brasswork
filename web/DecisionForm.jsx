@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { DECISIONS } from './decisionLabels.js';
+import { DECISION_LABELS } from './decisionLabels.js';
 import { post } from './useApi.js';
 
-const BLANK = { decision: '', reason: '', note: '', seen: '' };
+const BLANK = { decision: '', reason: '', note: '', tickedFor: '' };
 
 /** The failed checks, shown before a booking over them, and the tick that says they were read. */
 function Failures({ rows, ticked, onTick }) {
@@ -39,10 +39,10 @@ export function DecisionForm({ id, ruleChecks, reviewer, onReviewer, onChange })
   };
 
   const failed = ruleChecks.filter((row) => row.result === 'fail');
-  const failures = failed.map(({ area_id, check }) => ({ area_id, check }));
+  const failures = failed.map(({ area_id, check, detail }) => ({ area_id, check, detail }));
   const booksOverFail = fields.decision === 'book_induction' && failed.length > 0;
   // Ticked for these failures only: if a rerun changes them, they are to be read again.
-  const ticked = fields.seen === JSON.stringify(failures);
+  const ticked = fields.tickedFor === JSON.stringify(failures);
 
   async function record(event) {
     event.preventDefault();
@@ -69,7 +69,7 @@ export function DecisionForm({ id, ruleChecks, reviewer, onReviewer, onChange })
     <form className="decide" onSubmit={record}>
       <fieldset>
         <legend>Your decision</legend>
-        {Object.entries(DECISIONS).map(([value, label]) => (
+        {Object.entries(DECISION_LABELS).map(([value, label]) => (
           <label key={value}>
             <input
               type="radio"
@@ -85,7 +85,7 @@ export function DecisionForm({ id, ruleChecks, reviewer, onReviewer, onChange })
         <Failures
           rows={failed}
           ticked={ticked}
-          onTick={(tick) => set('seen', tick ? JSON.stringify(failures) : '')}
+          onTick={(tick) => set('tickedFor', tick ? JSON.stringify(failures) : '')}
         />
       )}
       <label>
