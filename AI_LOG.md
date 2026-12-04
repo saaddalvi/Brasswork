@@ -100,3 +100,12 @@ of control characters, and its README suggested a second decisions folder that G
 All the tests passed at the time. **Noticed by:** an AI review that drove the app with its own
 requests. **Changed to:** the failure's detail must match too, a name or reason needs a letter or a
 digit, and the example folder is inside `state/`, with tests for the first two.
+
+### 13. A Node version that was never tried
+
+The AI declared "Node 22.12 or later" in the README and `package.json` from what the packages claimed,
+and only ever ran the tests on Node 26. The database package crashes Node on 22.12, so the review app
+and its tests could not run on a version the README promised. **Noticed by:** the AI installing a
+fresh clone on Node 22.12.0 before the release; every test had passed on the newer version.
+**Changed to:** Node 22.14 or later, other than 23.0 to 23.5, checked by running the tests on 22.14.0
+and 23.6.0.

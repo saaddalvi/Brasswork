@@ -4,24 +4,10 @@ A tool for the staff of Brasswork Makerspace (fictional) who read applications t
 Code checks each application against the area rules, a language model drafts a short note, and a
 person decides.
 
-## Status
-
-Work in progress.
-
-| Part                                        | State     |
-| ------------------------------------------- | --------- |
-| Reading and validating applications         | Built     |
-| Finding superseded applications             | Built     |
-| Rule checks                                 | Built     |
-| Pipeline command with offline drafts        | Built     |
-| Model drafts                                | Built     |
-| Evaluation script                           | Built     |
-| Review web app: browsing applications       | Built     |
-| Review web app: recording decisions         | Built     |
-
 ## Setup
 
-Requires Node 22.12 or later.
+Requires Node 22.14 or later, other than 23.0 to 23.5: on older versions the database package that
+holds decisions crashes Node. No other software is needed for offline mode or the review app.
 
 ```sh
 git clone https://github.com/saaddalvi/Brasswork.git
@@ -29,6 +15,9 @@ cd Brasswork
 npm install
 npm test
 ```
+
+The repository's `output/` folder already holds a run with a model, so `npm start` shows the
+[review app](#review-app) straight after setup. Running the pipeline into `output` replaces it.
 
 ## Running the pipeline
 
@@ -100,15 +89,29 @@ change to the drafting code is not detected: run every model again after one.
 
 ## Model used
 
-The drafts committed in `output/` come from a local model, `qwen2.5:3b`.
+The drafts committed in `output/` come from a model run on this computer, `qwen2.5:3b`.
 
-| Item           | Value                                          |
-| -------------- | ---------------------------------------------- |
-| Model          | `qwen2.5:3b`, 3.1B parameters, Q4_K_M          |
-| Runtime        | Ollama 0.40.19                                 |
-| Hardware       | Apple M5, 16 GB memory                         |
-| Settings       | temperature 0, JSON replies                    |
-| Time per draft | median 6.94 s on the labelled sample           |
+| Item            | Value                                                                      |
+| --------------- | -------------------------------------------------------------------------- |
+| Model           | `qwen2.5:3b` from the Ollama library (id `357c53fb659c`), an instruct model |
+| Parameters      | 3.1 billion                                                                |
+| Quantisation    | Q4_K_M                                                                     |
+| Runtime         | Ollama 0.40.19, through its OpenAI-compatible API                          |
+| Hardware        | Apple M5 (10-core CPU, 8-core GPU), 16 GB memory; the model ran on the GPU |
+| Settings        | temperature 0, JSON replies                                                |
+| Time per draft  | median 6.94 s, slowest 13.51 s, on the labelled sample                     |
+| Whole run       | all 205 current applications in about 20 minutes, with no fallbacks        |
+
+To run it, with Ollama running:
+
+```sh
+ollama pull qwen2.5:3b
+LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=qwen2.5:3b LLM_API_KEY=ollama \
+  npm run pipeline -- --input data --output output
+```
+
+Its tags are weak: it often adds software, electronics or woodworking, and misses 3D printing,
+metalwork and repair. Read the original rather than trust a tag.
 
 ### Comparison
 
@@ -139,17 +142,6 @@ Copied from [output/eval.md](output/eval.md), which `npm run eval` wrote. The ot
 - **Offline lists.** Their high score should not be expected on other data. The sample is small, many
   of its sentences also appear in `applications.jsonl`, and the lists were written with an AI that
   had read that file.
-
-To run the local model:
-
-```sh
-ollama pull qwen2.5:3b
-LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=qwen2.5:3b LLM_API_KEY=ollama \
-  npm run pipeline -- --input data --output output
-```
-
-Its tags are weak: it often adds software, electronics or woodworking, and misses 3D printing,
-metalwork and repair. Read the original rather than trust a tag.
 
 ## Review app
 
