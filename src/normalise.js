@@ -9,12 +9,12 @@ export function normaliseText(value) {
   return value.normalize('NFKC').replace(INVISIBLE, '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
-/** A phone value as comparable text. A number typed without quotes counts as text. */
-export function phoneText(value) {
+/** Comparable text for a value that may have been typed as a number, such as a phone or an age. */
+export function scalarText(value) {
   return typeof value === 'number' ? String(value) : normaliseText(value);
 }
 
 /** The last 10 digits of a phone number. */
 export function normalisePhone(value) {
-  return phoneText(value).replace(/\D/g, '').slice(-10);
+  return scalarText(value).replace(/\D/g, '').slice(-10);
 }
