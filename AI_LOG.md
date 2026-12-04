@@ -67,3 +67,10 @@ error message. All the tests passed at the time. **Noticed by:** an AI review th
 replies from a fake endpoint. **Changed to:** every shape of reply is checked, wider masking, and the
 key is removed from error messages, with tests.
 
+### 9. The evaluation trusted its own files and the sample
+
+The first evaluation script drafted every sample before finding that one had no `expected_tags`, then
+crashed without naming the line. Saved results made under other sample ids passed its staleness check
+and crashed the report. All the tests passed at the time. **Noticed by:** an AI review that ran the
+script on altered samples. **Changed to:** every sample is checked before any draft, and such saved
+results are left out and named.

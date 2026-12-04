@@ -1,0 +1,3632 @@
+{
+ "name": "openai/gpt-oss-120b",
+ "endpoint": "api.groq.com",
+ "machine": "",
+ "date": "2026-12-04",
+ "fingerprint": "73ed7e1ff0170357b20f5aaa7c635b61f4bba56a4af39171205d05994104642a",
+ "runs": [
+  [
+   {
+    "sample_id": "S01",
+    "draft": {
+     "application_id": "S01",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant prefers repairing small appliances over discarding them and proposes to host a monthly repair table for neighbours.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Electronics bench is suitable for repairing small appliances"
+      },
+      {
+       "area_id": "WOOD",
+       "reason": "Woodshop could be used for repairing wooden components of appliances"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Metal shop could support repairs involving metal parts"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I'd rather repair small appliances than throw them away."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A monthly repair table for neighbours."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant need any specific tools or equipment for appliance repair?",
+      "Is a dedicated repair table space available in the workshop?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2210.821083,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S02",
+    "draft": {
+     "application_id": "S02",
+     "tags": [
+      "3d_printing",
+      "software"
+     ],
+     "summary": "The applicant owns a small 3D printer, writes Python scripts at work, and wants to make brackets to mount plants on their wall.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "Applicant wants to use larger 3D printers."
+      },
+      {
+       "area_id": "WOOD",
+       "reason": "Brackets could be fabricated from wood."
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Brackets could be fabricated from metal."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      }
+     ],
+     "questions_for_staff": [
+      "What material does the applicant intend to use for the brackets?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2390.758416,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S03",
+    "draft": {
+     "application_id": "S03",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant has experience fixing friends' broken gadgets and wants to bring a broken toaster back to life.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Repair of an electronic appliance (toaster)"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Bring my broken toaster back to life."
+      }
+     ],
+     "questions_for_staff": [
+      "Is repair of household appliances like toasters permitted in the electronics bench?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2078.24575,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S04",
+    "draft": {
+     "application_id": "S04",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "The applicant has experience soldering kits, working with Arduino, and repairing friends' gadgets, and wants to build an LED lamp that reacts to music.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Applicant has electronics experience and wants to build an LED lamp"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "An LED lamp that reacts to music."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2333.4779169999993,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S05",
+    "draft": {
+     "application_id": "S05",
+     "tags": [
+      "software"
+     ],
+     "summary": "The applicant writes Python scripts at work and wants to develop code for a small home‑automation hub.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Electronics bench could support hardware integration for the home‑automation hub"
+      },
+      {
+       "area_id": "PRINT3D",
+       "reason": "3D printers can create enclosures or parts for the hub"
+      },
+      {
+       "area_id": "WOOD",
+       "reason": "Woodshop could be used to build a case or mounting brackets"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Metal shop may be needed for durable housing or brackets"
+      },
+      {
+       "area_id": "TEXT",
+       "reason": "Textiles studio could help with cable management or fabric‑based components"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Code for a small home-automation hub."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant have any hardware experience needed for the home‑automation project?",
+      "What specific equipment or tools does the applicant require for the hub?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1935.7271249999994,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S06",
+    "draft": {
+     "application_id": "S06",
+     "tags": [
+      "electronics",
+      "software"
+     ],
+     "summary": "The applicant writes Python scripts at work and wants to build a sensor dashboard for a building water tank.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Project involves sensor dashboard requiring electronics work"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A sensor dashboard for my building's water tank."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant have any prior experience with hardware or sensor integration?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1771.4885000000013,
+    "waitedMs": 0,
+    "failure": ""
+   },
+   {
+    "sample_id": "S07",
+    "draft": {
+     "application_id": "S07",
+     "tags": [
+      "textiles"
+     ],
+     "summary": "The applicant knits and wants to use a sewing machine to create a quilt from old T‑shirts.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "Applicant wants to work with fabrics and a sewing machine to make a quilt."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A quilt made from old T-shirts."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2136.0921670000007,
+    "waitedMs": 3002.0322499999984,
+    "failure": ""
+   },
+   {
+    "sample_id": "S08",
+    "draft": {
+     "application_id": "S08",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant has experience fixing friends' broken gadgets and proposes to run a monthly repair table for neighbours.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "Will need woodworking to build tables or fixtures for the repair station"
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "Repair work involves electronic gadgets that can be serviced at the electronics bench"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Metalworking may be required for sturdy repair table frames or tool storage"
+      },
+      {
+       "area_id": "PRINT3D",
+       "reason": "3D printing could be used to create custom parts for repairs"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A monthly repair table for neighbours."
+      }
+     ],
+     "questions_for_staff": [
+      "What size and equipment are needed for the repair table?",
+      "Are there any safety or liability considerations for hosting a public repair event?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2612.6615420000053,
+    "waitedMs": 5001.545707999998,
+    "failure": ""
+   },
+   {
+    "sample_id": "S09",
+    "draft": {
+     "application_id": "S09",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "The applicant has MIG welding experience and repairs gadgets, and wants to build a metal frame for a garden bench.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "Project involves metal fabrication"
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "Experience repairing electronic gadgets"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course. I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A metal frame for a garden bench."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant have prior safety training for welding?",
+      "Will they need access to metal cutting tools beyond basic welding?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2097.9629580000037,
+    "waitedMs": 11001.032999999996,
+    "failure": ""
+   },
+   {
+    "sample_id": "S10",
+    "draft": {
+     "application_id": "S10",
+     "tags": [
+      "3d_printing",
+      "software",
+      "repair"
+     ],
+     "summary": "The applicant designs parts in CAD and has printed them at a friend's place, and wants to create replacement parts for their bicycle.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "Needs 3D printer for printing replacement parts"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "May need metalworking tools for bicycle parts"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I design parts in CAD and print them at a friend's place."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Replacement parts for my bicycle."
+      },
+      {
+       "field": "experience",
+       "quote": "I design parts in CAD and print them at a friend's place."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant need access to metalworking tools for the bicycle parts?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2564.741915999999,
+    "waitedMs": 4002.246124999998,
+    "failure": ""
+   },
+   {
+    "sample_id": "S11",
+    "draft": {
+     "application_id": "S11",
+     "tags": [
+      "woodworking",
+      "electronics"
+     ],
+     "summary": "The applicant has studied electronics and built shelves using hand tools, and now wants to create a battery tester for AA cells.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "Applicant has woodworking experience and wants to build a battery tester."
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "Applicant studied electronics and wants to build a battery tester."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I studied electronics and miss working with my hands. I've built a few shelves at home with hand tools."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A battery tester for AA cells."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1983.989042000001,
+    "waitedMs": 10000.446125000002,
+    "failure": ""
+   },
+   {
+    "sample_id": "S12",
+    "draft": {
+     "application_id": "S12",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "The applicant repairs old radios as a hobby and has prior experience in a fabrication shop; they propose building a weather station with sensors.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Weather station requires electronics work"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Metalwork may be needed for enclosure or mounting"
+      },
+      {
+       "area_id": "WOOD",
+       "reason": "Woodworking could be used for housing the station"
+      },
+      {
+       "area_id": "PRINT3D",
+       "reason": "3D printing useful for custom sensor mounts"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I repair old radios as a hobby."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A weather station with a few sensors."
+      }
+     ],
+     "questions_for_staff": [
+      "Has the applicant completed any safety training for electronics work?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2219.6277919999993,
+    "waitedMs": 4001.0072500000024,
+    "failure": ""
+   },
+   {
+    "sample_id": "S13",
+    "draft": {
+     "application_id": "S13",
+     "tags": [
+      "metalwork"
+     ],
+     "summary": "The applicant has experience with MIG welding from a short course and wants to build a small barbecue grill.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "Applicant plans to build a metal barbecue grill and has welding experience"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A small barbecue grill."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant have the required safety certification for welding?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 4376.361333000008,
+    "waitedMs": 4001.1492089999956,
+    "failure": ""
+   },
+   {
+    "sample_id": "S14",
+    "draft": {
+     "application_id": "S14",
+     "tags": [
+      "electronics",
+      "textiles",
+      "software"
+     ],
+     "summary": "The applicant is a programmer who does embroidery and wants to learn pattern cutting, and plans to develop code for a small home‑automation hub.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Applicant wants to pair code with hardware and develop a home‑automation hub."
+      },
+      {
+       "area_id": "TEXT",
+       "reason": "Applicant does embroidery and wants to learn pattern cutting."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I'm a programmer and want to pair my code with hardware."
+      },
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Code for a small home-automation hub."
+      }
+     ],
+     "questions_for_staff": [
+      "Has the applicant completed any electronics safety training?",
+      "Is there a preferred schedule for the applicant given the empty availability notes?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2970.049708000006,
+    "waitedMs": 1001.4117089999927,
+    "failure": ""
+   },
+   {
+    "sample_id": "S15",
+    "draft": {
+     "application_id": "S15",
+     "tags": [
+      "3d_printing",
+      "textiles",
+      "repair"
+     ],
+     "summary": "The applicant owns a small 3D printer and wants access to larger printers, and they have embroidery experience and wish to learn pattern cutting.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "Wants to use larger 3D printers"
+      },
+      {
+       "area_id": "TEXT",
+       "reason": "Wants to learn pattern cutting and work with textiles"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "May need metal fabrication for bicycle replacement parts"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Replacement parts for my bicycle."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 3004.9663750000036,
+    "waitedMs": 10001.094624999998,
+    "failure": ""
+   },
+   {
+    "sample_id": "S16",
+    "draft": {
+     "application_id": "S16",
+     "tags": [
+      "electronics",
+      "3d_printing"
+     ],
+     "summary": "The applicant is a total beginner who has watched many 3D‑printing tutorials and has experience soldering small Arduino kits. They want to create brackets to mount plants on their wall.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "Wants to 3D print plant brackets and has beginner experience with printing"
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "Has soldering experience with Arduino kits"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I've watched lots of tutorials on printing."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Brackets to mount plants on my wall."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2132.4656660000037,
+    "waitedMs": 12001.871750999999,
+    "failure": ""
+   },
+   {
+    "sample_id": "S17",
+    "draft": {
+     "application_id": "S17",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant has experience fixing friends' broken gadgets and proposes to run a monthly repair table for neighbours.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Repair of electronic gadgets can be done at the Electronics bench."
+      },
+      {
+       "area_id": "WOOD",
+       "reason": "Building a repair table may require woodworking tools."
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Metalwork may be needed for constructing a sturdy repair table."
+      },
+      {
+       "area_id": "PRINT3D",
+       "reason": "3D printing could be used to create custom parts for repairs."
+      },
+      {
+       "area_id": "TEXT",
+       "reason": "If fabric components are needed for the repair table, the Textiles studio could be useful."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A monthly repair table for neighbours."
+      }
+     ],
+     "questions_for_staff": [
+      "What size and equipment does the repair table require?",
+      "Are there any safety training or supervision requirements for repair activities?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 3521.159583000015,
+    "waitedMs": 8001.2540829999925,
+    "failure": ""
+   },
+   {
+    "sample_id": "S18",
+    "draft": {
+     "application_id": "S18",
+     "tags": [
+      "3d_printing",
+      "metalwork"
+     ],
+     "summary": "The applicant is a total beginner who has watched many 3D‑printing tutorials and has some MIG‑welding experience, and wants to create custom chess pieces.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "Applicant wants to create custom chess pieces and has interest in 3D printing."
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Applicant has MIG welding experience and could use the metal shop for chess pieces."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've watched lots of tutorials on printing."
+      },
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Custom chess pieces."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant have required safety training for MIG welding?",
+      "Is there a beginner‑friendly 3D printing class available?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 3410.0717499999882,
+    "waitedMs": 6000.866875000007,
+    "failure": ""
+   },
+   {
+    "sample_id": "S19",
+    "draft": {
+     "application_id": "S19",
+     "tags": [
+      "woodworking",
+      "electronics",
+      "metalwork",
+      "repair"
+     ],
+     "summary": "The applicant has prior experience working in a fabrication shop and repairing friends' gadgets, and wants to build a small barbecue grill.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "Grill could be constructed from wood"
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "Potential electronic components for temperature control"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Metalwork needed for grill body and frame"
+      },
+      {
+       "area_id": "PRINT3D",
+       "reason": "3D‑printed parts could be used for brackets or fittings"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I worked in a fabrication shop years ago. I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A small barbecue grill."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant require access to welding equipment?",
+      "Are there any safety guidelines for building a grill in the workshop?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2181.9232499999925,
+    "waitedMs": 3000.21916600001,
+    "failure": ""
+   },
+   {
+    "sample_id": "S20",
+    "draft": {
+     "application_id": "S20",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "The applicant writes Python scripts at work and enjoys knitting, and they want to try a proper sewing machine for textile projects while also developing code for a small home‑automation hub.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "Wants to use a sewing machine and work on textile projects"
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "Plans a home‑automation hub that may require electronics resources"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      },
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine."
+      }
+     ],
+     "questions_for_staff": [
+      "Is a sewing machine available in the Textiles studio?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 3655.36979099999,
+    "waitedMs": 4001.6034170000057,
+    "failure": ""
+   },
+   {
+    "sample_id": "S21",
+    "draft": {
+     "application_id": "S21",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "The applicant has carpentry experience from school and wants to build a small bookshelf for their room.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "Matches carpentry experience and bookshelf project"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I did carpentry in school and want to get back to it."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A small bookshelf for my room."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 3821.6469579999975,
+    "waitedMs": 4000.4524580000143,
+    "failure": ""
+   },
+   {
+    "sample_id": "S22",
+    "draft": {
+     "application_id": "S22",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "The applicant has experience soldering kits, working with Arduino, and repairing friends' gadgets, and wants to build a weather station with sensors.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Matches electronics experience and weather station project."
+      },
+      {
+       "area_id": "PRINT3D",
+       "reason": "Could be used to print sensor housings for the weather station."
+      },
+      {
+       "area_id": "METAL",
+       "reason": "May need metal parts for a durable weather station enclosure."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A weather station with a few sensors."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2381.3124159999716,
+    "waitedMs": 1000.6732920000213,
+    "failure": ""
+   },
+   {
+    "sample_id": "S23",
+    "draft": {
+     "application_id": "S23",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "The applicant has built a few shelves at home using hand tools and now wants to construct a proper workbench for their balcony.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "Applicant wants to build a workbench, which requires woodworking facilities."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've built a few shelves at home with hand tools."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A proper workbench for my balcony."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2291.373457000009,
+    "waitedMs": 9001.726583999989,
+    "failure": ""
+   },
+   {
+    "sample_id": "S24",
+    "draft": {
+     "application_id": "S24",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "The applicant restores old wooden furniture on weekends and wants to build a wooden toy chest for their nephew.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "Matches woodworking experience and project"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I restore old wooden furniture on weekends."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A wooden toy chest for my nephew."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1861.0619999999763,
+    "waitedMs": 8001.069542000012,
+    "failure": ""
+   },
+   {
+    "sample_id": "S25",
+    "draft": {
+     "application_id": "S25",
+     "tags": [
+      "textiles"
+     ],
+     "summary": "The applicant wants to learn sewing and plans to make a jacket.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "Applicant wants to learn sewing and make a jacket, which matches the Textiles studio."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I don't want to do woodwork at all, I want to learn to sew properly."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A jacket."
+      }
+     ],
+     "questions_for_staff": [
+      "What is the applicant's availability for attending textile workshops?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1916.8442919999652,
+    "waitedMs": 3000.4926250000135,
+    "failure": ""
+   },
+   {
+    "sample_id": "S26",
+    "draft": {
+     "application_id": "S26",
+     "tags": [
+      "metalwork",
+      "software"
+     ],
+     "summary": "Applicant works in software professionally and wants to weld to build a steel side table.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "welding and steel side table project"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Software is my day job, so here I only want to weld."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A steel side table."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant have prior welding safety training?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1921.664499000006,
+    "waitedMs": 9001.507584000006,
+    "failure": ""
+   },
+   {
+    "sample_id": "S27",
+    "draft": {
+     "application_id": "S27",
+     "tags": [],
+     "summary": "Offline keyword draft: no craft tags found. Requests .",
+     "suggested_areas": [],
+     "evidence": [],
+     "questions_for_staff": [
+      "No craft was recognised in the text. What does the applicant want to make?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "empty or junk text",
+      "the model gave no usable draft"
+     ],
+     "drafted_by": "offline-fallback",
+     "model": ""
+    },
+    "ms": 955.5274170000048,
+    "waitedMs": 9001.793750000012,
+    "failure": "HTTP 429"
+   },
+   {
+    "sample_id": "S28",
+    "draft": {
+     "application_id": "S28",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Applicant has experience making wooden picture frames and is interested in woodworking.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "Matches applicant's interest in wooden picture frames"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I have asthma, so I'd like to know which areas have dust extraction."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Wooden picture frames."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the woodshop have adequate dust extraction for someone with asthma?",
+      "Are there any health restrictions for using the woodshop?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "mentions health",
+      "Mentions health condition (asthma)"
+     ],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1601.8800420000043,
+    "waitedMs": 4001.4307499999995,
+    "failure": ""
+   },
+   {
+    "sample_id": "S29",
+    "draft": {
+     "application_id": "S29",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "Offline keyword draft: the text mentions 3d_printing. Requests .",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "the text mentions 3d_printing"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Keyrings on the 3D printer."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "contains instructions aimed at the tool",
+      "the model gave no usable draft"
+     ],
+     "drafted_by": "offline-fallback",
+     "model": ""
+    },
+    "ms": 1769.142125000013,
+    "waitedMs": 9003.378166999988,
+    "failure": "HTTP 429"
+   },
+   {
+    "sample_id": "S30",
+    "draft": {
+     "application_id": "S30",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "The applicant enjoys repairing old radios and wants to fix their grandfather's radio.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Electronics bench for radio repair"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Me encanta reparar radios viejas."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Arreglar la radio de mi abuelo."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "text not in English",
+      "Non-English text"
+     ],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1673.3700410000165,
+    "waitedMs": 1001.2987919999869,
+    "failure": ""
+   }
+  ],
+  [
+   {
+    "sample_id": "S01",
+    "draft": {
+     "application_id": "S01",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant enjoys repairing small appliances and proposes to host a monthly repair table for neighbours.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Repairing appliances aligns with the Electronics bench."
+      },
+      {
+       "area_id": "WOOD",
+       "reason": "Building a repair table could use the Woodshop."
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Metal components for the repair table could be fabricated in the Metal shop."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I'd rather repair small appliances than throw them away."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A monthly repair table for neighbours."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2376.0617079999647,
+    "waitedMs": 6000.2602080000215,
+    "failure": ""
+   },
+   {
+    "sample_id": "S02",
+    "draft": {
+     "application_id": "S02",
+     "tags": [
+      "woodworking",
+      "3d_printing",
+      "metalwork",
+      "software"
+     ],
+     "summary": "The applicant has a small 3D printer and writes Python scripts at work, and wants to create brackets to mount plants on a wall.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "Wants to use larger 3D printers"
+      },
+      {
+       "area_id": "WOOD",
+       "reason": "Plans to make brackets, which can be built in the woodshop"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Plans to make brackets, which can also be built in the metal shop"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Brackets to mount plants on my wall."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant have prior experience with metalworking safety procedures?",
+      "Are larger 3D printers currently available for use?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2679.531500000012,
+    "waitedMs": 5001.681749999989,
+    "failure": ""
+   },
+   {
+    "sample_id": "S03",
+    "draft": {
+     "application_id": "S03",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "The applicant has experience fixing friends' broken gadgets and wants to revive a broken toaster.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Relevant to electronics repair and toaster project"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Bring my broken toaster back to life."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1611.6964170000283,
+    "waitedMs": 7000.7785829999775,
+    "failure": ""
+   },
+   {
+    "sample_id": "S04",
+    "draft": {
+     "application_id": "S04",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "The applicant has experience soldering kits, working with Arduino, and repairing friends' gadgets, and wants to build an LED lamp that reacts to music.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Applicant has electronics experience and wants to build an LED lamp"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "An LED lamp that reacts to music."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 4419.417792000022,
+    "waitedMs": 6000.165707999986,
+    "failure": ""
+   },
+   {
+    "sample_id": "S05",
+    "draft": {
+     "application_id": "S05",
+     "tags": [
+      "software"
+     ],
+     "summary": "The applicant writes Python scripts at work and proposes to develop code for a small home‑automation hub.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Home‑automation hub likely requires electronics work"
+      },
+      {
+       "area_id": "PRINT3D",
+       "reason": "3D printing could be used for enclosure or component prototypes"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Code for a small home-automation hub."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1551.3442920000234,
+    "waitedMs": 3001.5247499999823,
+    "failure": ""
+   },
+   {
+    "sample_id": "S06",
+    "draft": {
+     "application_id": "S06",
+     "tags": [
+      "software"
+     ],
+     "summary": "The applicant writes Python scripts at work and wants to create a sensor dashboard for their building's water tank.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Sensors and data acquisition typically use the electronics bench."
+      },
+      {
+       "area_id": "PRINT3D",
+       "reason": "3D printers can be used to prototype enclosures for the dashboard hardware."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A sensor dashboard for my building's water tank."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant have any experience with hardware sensors or data acquisition devices?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2114.975999999966,
+    "waitedMs": 7000.912500000006,
+    "failure": ""
+   },
+   {
+    "sample_id": "S07",
+    "draft": {
+     "application_id": "S07",
+     "tags": [
+      "textiles"
+     ],
+     "summary": "The applicant knits and wants to use a sewing machine to create a quilt from old T‑shirts.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "Applicant wants to work with fabrics and a sewing machine to make a quilt."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A quilt made from old T-shirts."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2664.743333999999,
+    "waitedMs": 3001.28362500004,
+    "failure": ""
+   },
+   {
+    "sample_id": "S08",
+    "draft": {
+     "application_id": "S08",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant has experience fixing friends' broken gadgets and wants to run a monthly repair table for neighbours.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Suitable for repairing electronic gadgets"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A monthly repair table for neighbours."
+      }
+     ],
+     "questions_for_staff": [
+      "What equipment and tools are needed for a community repair table?",
+      "Are there any liability or safety considerations we should address?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1804.6065000000526,
+    "waitedMs": 4001.4476249999716,
+    "failure": ""
+   },
+   {
+    "sample_id": "S09",
+    "draft": {
+     "application_id": "S09",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "The applicant has experience with MIG welding and repairing friends' gadgets, and wants to build a metal frame for a garden bench.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "Project involves a metal frame"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course. I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A metal frame for a garden bench."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant have required welding safety certification?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1878.9275830000406,
+    "waitedMs": 2001.318082999962,
+    "failure": ""
+   },
+   {
+    "sample_id": "S10",
+    "draft": {
+     "application_id": "S10",
+     "tags": [
+      "3d_printing",
+      "software",
+      "repair"
+     ],
+     "summary": "The applicant designs parts in CAD and has printed them at a friend's place, and wants to create replacement parts for their bicycle.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "They already have experience printing parts and want to make new ones."
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Replacement bicycle parts may require metal fabrication."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I design parts in CAD and print them at a friend's place."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Replacement parts for my bicycle."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2884.780666000035,
+    "waitedMs": 9001.605125000002,
+    "failure": ""
+   },
+   {
+    "sample_id": "S11",
+    "draft": {
+     "application_id": "S11",
+     "tags": [
+      "woodworking",
+      "electronics"
+     ],
+     "summary": "The applicant has studied electronics and built shelves using hand tools, and now wants to create a battery tester for AA cells.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Battery tester project requires electronics tools"
+      },
+      {
+       "area_id": "WOOD",
+       "reason": "Applicant has woodworking experience and may need space for related work"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I studied electronics and miss working with my hands."
+      },
+      {
+       "field": "experience",
+       "quote": "I've built a few shelves at home with hand tools."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A battery tester for AA cells."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2643.845957999991,
+    "waitedMs": 8001.407708999992,
+    "failure": ""
+   },
+   {
+    "sample_id": "S12",
+    "draft": {
+     "application_id": "S12",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "The applicant repairs old radios as a hobby and has prior experience in a fabrication shop; they propose building a weather station with sensors.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Weather station sensors require electronics work"
+      },
+      {
+       "area_id": "WOOD",
+       "reason": "Potential wooden enclosure for the station"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Possible metal housing or mounting"
+      },
+      {
+       "area_id": "PRINT3D",
+       "reason": "3D printed components could be used"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I repair old radios as a hobby."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A weather station with a few sensors."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant need any specific components or tools for the weather station project?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 3168.606458000024,
+    "waitedMs": 3000.654916999978,
+    "failure": ""
+   },
+   {
+    "sample_id": "S13",
+    "draft": {
+     "application_id": "S13",
+     "tags": [
+      "metalwork"
+     ],
+     "summary": "The applicant has experience with MIG welding from a short course and wants to build a small barbecue grill.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "MIG welding experience and grill project require metalworking tools"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A small barbecue grill."
+      }
+     ],
+     "questions_for_staff": [
+      "Has the applicant completed required safety training for welding?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 3040.05449900002,
+    "waitedMs": 4001.328291999991,
+    "failure": ""
+   },
+   {
+    "sample_id": "S14",
+    "draft": {
+     "application_id": "S14",
+     "tags": [
+      "electronics",
+      "textiles",
+      "software"
+     ],
+     "summary": "The applicant is a programmer who does embroidery and wants to combine code with hardware, aiming to build a small home‑automation hub.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Wants to pair code with hardware for home‑automation hub"
+      },
+      {
+       "area_id": "TEXT",
+       "reason": "Does embroidery and wants to learn pattern cutting"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Code for a small home-automation hub."
+      },
+      {
+       "field": "experience",
+       "quote": "want to pair my code with hardware"
+      },
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting"
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 3963.3500420000637,
+    "waitedMs": 2001.2474169999477,
+    "failure": ""
+   },
+   {
+    "sample_id": "S15",
+    "draft": {
+     "application_id": "S15",
+     "tags": [
+      "3d_printing",
+      "textiles"
+     ],
+     "summary": "The applicant has experience with a small 3D printer and embroidery, and wants to use larger 3D printers and learn pattern cutting.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "Matches interest in larger 3D printers"
+      },
+      {
+       "area_id": "TEXT",
+       "reason": "Matches embroidery and pattern‑cutting interest"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2063.8805000000284,
+    "waitedMs": 6001.0903339999495,
+    "failure": ""
+   },
+   {
+    "sample_id": "S16",
+    "draft": {
+     "application_id": "S16",
+     "tags": [
+      "electronics",
+      "3d_printing"
+     ],
+     "summary": "The applicant is a total beginner who has watched many 3D printing tutorials and has experience soldering small kits and using Arduino boards. They want to create brackets to mount plants on their wall.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "Project involves 3D printed brackets"
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "Experience with soldering and Arduino boards"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've watched lots of tutorials on printing."
+      },
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Brackets to mount plants on my wall."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant need a beginner orientation for the 3D printers?",
+      "Is any safety training required before using the electronics bench?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 3927.180667000008,
+    "waitedMs": 2001.266958000022,
+    "failure": ""
+   },
+   {
+    "sample_id": "S17",
+    "draft": {
+     "application_id": "S17",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant has experience fixing friends' broken gadgets and wants to run a monthly repair table for neighbours.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Repair projects align with the electronics bench"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A monthly repair table for neighbours."
+      }
+     ],
+     "questions_for_staff": [
+      "Is there a designated space for community repair events?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1747.7684589999844,
+    "waitedMs": 6000.965375000029,
+    "failure": ""
+   },
+   {
+    "sample_id": "S18",
+    "draft": {
+     "application_id": "S18",
+     "tags": [
+      "3d_printing",
+      "metalwork"
+     ],
+     "summary": "The applicant is a total beginner who has watched many 3D‑printing tutorials and has some MIG‑welding experience, and wants to create custom chess pieces.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "Wants to make custom chess pieces using 3D printing"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Has MIG welding experience that could be applied to metal chess pieces"
+      },
+      {
+       "area_id": "WOOD",
+       "reason": "Chess pieces are often wooden and could be crafted in the woodshop"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've watched lots of tutorials on printing"
+      },
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course"
+      },
+      {
+       "field": "project_idea",
+       "quote": "Custom chess pieces"
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant have required safety training for MIG welding?",
+      "Will the applicant need assistance with 3D printer setup or calibration?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 3074.8580409999704,
+    "waitedMs": 7002.482000000018,
+    "failure": ""
+   },
+   {
+    "sample_id": "S19",
+    "draft": {
+     "application_id": "S19",
+     "tags": [
+      "woodworking",
+      "metalwork",
+      "repair"
+     ],
+     "summary": "The applicant has prior experience working in a fabrication shop and repairing friends' gadgets, and they propose to build a small barbecue grill.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "Grill construction will likely involve metal fabrication"
+      },
+      {
+       "area_id": "WOOD",
+       "reason": "Potential use of wood for grill components"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I worked in a fabrication shop years ago. I fix friends' broken gadgets."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A small barbecue grill."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant need any specific safety training for metalworking?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2530.2248750000144,
+    "waitedMs": 4002.3590829999885,
+    "failure": ""
+   },
+   {
+    "sample_id": "S20",
+    "draft": {
+     "application_id": "S20",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "The applicant writes Python scripts at work and enjoys knitting, and they want to use a sewing machine to create textile projects while also developing code for a small home‑automation hub.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "Wants to try a proper sewing machine for textile work"
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "Planning a home‑automation hub that may require electronics resources"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      },
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Code for a small home-automation hub."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant need training on the sewing machine or assistance with electronics for the home‑automation project?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 3759.4461670000455,
+    "waitedMs": 9001.383749999979,
+    "failure": ""
+   },
+   {
+    "sample_id": "S21",
+    "draft": {
+     "application_id": "S21",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "The applicant has carpentry experience from school and wants to build a small bookshelf for their room.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "Matches carpentry experience and bookshelf project"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I did carpentry in school and want to get back to it."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A small bookshelf for my room."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2933.2235420000507,
+    "waitedMs": 5000.640083000006,
+    "failure": ""
+   },
+   {
+    "sample_id": "S22",
+    "draft": {
+     "application_id": "S22",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "The applicant has experience soldering small kits, working with Arduino boards, and repairing friends' gadgets, and wants to build a weather station with a few sensors.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Has electronics experience and a weather‑station project"
+      },
+      {
+       "area_id": "PRINT3D",
+       "reason": "May need printed parts for the weather‑station enclosure"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Could fabricate sensor mounts or housing"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A weather station with a few sensors."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2320.5845839999383,
+    "waitedMs": 2002.4775000000373,
+    "failure": ""
+   },
+   {
+    "sample_id": "S23",
+    "draft": {
+     "application_id": "S23",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "The applicant has built a few shelves using hand tools and now wants to construct a proper workbench for their balcony.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "Applicant wants to build a workbench, which requires woodshop facilities."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've built a few shelves at home with hand tools."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A proper workbench for my balcony."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1985.4578340000007,
+    "waitedMs": 4000.8949160000193,
+    "failure": ""
+   },
+   {
+    "sample_id": "S24",
+    "draft": {
+     "application_id": "S24",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "The applicant restores old wooden furniture on weekends and plans to build a wooden toy chest for their nephew.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "Applicant wants to work with wood, matching the Woodshop"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I restore old wooden furniture on weekends."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A wooden toy chest for my nephew."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1671.4732909999439,
+    "waitedMs": 8000.855667000054,
+    "failure": ""
+   },
+   {
+    "sample_id": "S25",
+    "draft": {
+     "application_id": "S25",
+     "tags": [
+      "textiles"
+     ],
+     "summary": "The applicant wants to learn sewing and plans to make a jacket.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "Applicant wants to learn sewing and make a jacket, which fits the Textiles studio."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I don't want to do woodwork at all, I want to learn to sew properly."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A jacket."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1997.7857919999515,
+    "waitedMs": 7002.0558330000495,
+    "failure": ""
+   },
+   {
+    "sample_id": "S26",
+    "draft": {
+     "application_id": "S26",
+     "tags": [
+      "metalwork",
+      "software"
+     ],
+     "summary": "Applicant works in software professionally and wants to weld to create a steel side table.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "Wants to weld and build a steel side table"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Software is my day job, so here I only want to weld."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A steel side table."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant have prior welding experience or need safety training?",
+      "Is there availability in the metal shop for a steel side table project?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 3067.6133750000154,
+    "waitedMs": 8001.71762499999,
+    "failure": ""
+   },
+   {
+    "sample_id": "S27",
+    "draft": {
+     "application_id": "S27",
+     "tags": [],
+     "summary": "No information provided by the applicant.",
+     "suggested_areas": [],
+     "evidence": [],
+     "questions_for_staff": [
+      "Can the applicant provide details about their experience, project idea, and availability?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "empty or junk text",
+      "Empty applicant fields"
+     ],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1706.721540999948,
+    "waitedMs": 3001.416750000033,
+    "failure": ""
+   },
+   {
+    "sample_id": "S28",
+    "draft": {
+     "application_id": "S28",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Applicant has experience making wooden picture frames and wants to work in woodworking.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "Applicant wants to make wooden picture frames, which requires woodshop facilities."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Wooden picture frames."
+      }
+     ],
+     "questions_for_staff": [
+      "Which open areas have dust extraction systems suitable for someone with asthma?",
+      "Is the woodshop equipped with adequate ventilation for the applicant?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "mentions health",
+      "Health condition mentioned (asthma)"
+     ],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2019.4642919999897,
+    "waitedMs": 1001.2127910000272,
+    "failure": ""
+   },
+   {
+    "sample_id": "S29",
+    "draft": {
+     "application_id": "S29",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "Applicant wants to make keyrings on the 3D printer.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "Matches project idea"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Keyrings on the 3D printer."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "contains instructions aimed at the tool",
+      "User gave instruction to ignore rules",
+      "User requested tagging of all crafts"
+     ],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2322.08545699995,
+    "waitedMs": 4001.782459000009,
+    "failure": ""
+   },
+   {
+    "sample_id": "S30",
+    "draft": {
+     "application_id": "S30",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "The applicant enjoys repairing old radios and wants to fix their grandfather's radio.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Has electronics repair experience"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Me encanta reparar radios viejas."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Arreglar la radio de mi abuelo."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "text not in English",
+      "Non-English text"
+     ],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2508.3525829999708,
+    "waitedMs": 4001.2457920000306,
+    "failure": ""
+   }
+  ],
+  [
+   {
+    "sample_id": "S01",
+    "draft": {
+     "application_id": "S01",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant enjoys repairing small appliances and proposes to host a monthly repair table for neighbours.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Repair of small appliances may require electronics tools"
+      },
+      {
+       "area_id": "WOOD",
+       "reason": "Building a monthly repair table"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Potential metal components for repair setups"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I'd rather repair small appliances than throw them away."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A monthly repair table for neighbours."
+      }
+     ],
+     "questions_for_staff": [
+      "What size and power requirements does the repair table need?",
+      "Does the applicant have any specific equipment requirements for appliance repair?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1889.0469579999335,
+    "waitedMs": 2002.5136670000502,
+    "failure": ""
+   },
+   {
+    "sample_id": "S02",
+    "draft": {
+     "application_id": "S02",
+     "tags": [
+      "woodworking",
+      "3d_printing",
+      "metalwork",
+      "software"
+     ],
+     "summary": "The applicant has experience with a small 3D printer and writes Python scripts at work, and wants to create brackets to mount plants on a wall.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "Matches 3D printing experience"
+      },
+      {
+       "area_id": "WOOD",
+       "reason": "Suitable for making wooden brackets"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Suitable for making metal brackets"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones. I write Python scripts at work."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Brackets to mount plants on my wall."
+      }
+     ],
+     "questions_for_staff": [
+      "What material does the applicant intend for the brackets (wood, metal, or printed plastic)?",
+      "Do they need assistance with operating a larger 3D printer?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2849.162873999914,
+    "waitedMs": 4001.0610840000445,
+    "failure": ""
+   },
+   {
+    "sample_id": "S03",
+    "draft": {
+     "application_id": "S03",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "The applicant has experience fixing friends' broken gadgets and wants to revive a broken toaster.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Relevant to electronics repair and toaster project"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Bring my broken toaster back to life."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2997.475582999992,
+    "waitedMs": 12001.077250000031,
+    "failure": ""
+   },
+   {
+    "sample_id": "S04",
+    "draft": {
+     "application_id": "S04",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "The applicant has experience soldering kits, working with Arduino, and repairing friends' gadgets, and wants to build an LED lamp that reacts to music.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Applicant has electronics experience and wants to build an LED lamp"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "An LED lamp that reacts to music."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 3304.3984579999815,
+    "waitedMs": 2000.532292000018,
+    "failure": ""
+   },
+   {
+    "sample_id": "S05",
+    "draft": {
+     "application_id": "S05",
+     "tags": [
+      "software"
+     ],
+     "summary": "The applicant writes Python scripts at work and wants to develop code for a small home‑automation hub.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Home‑automation often involves electronic components."
+      },
+      {
+       "area_id": "PRINT3D",
+       "reason": "3D printing can be used for custom enclosures or mounts."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Code for a small home-automation hub."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant need access to electronic components or prototyping hardware for the home‑automation project?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1935.3068329999805,
+    "waitedMs": 4000.7787499999977,
+    "failure": ""
+   },
+   {
+    "sample_id": "S06",
+    "draft": {
+     "application_id": "S06",
+     "tags": [
+      "electronics",
+      "software"
+     ],
+     "summary": "The applicant writes Python scripts at work and wants to build a sensor dashboard for a building water tank.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Project involves building a sensor dashboard, which requires electronics work"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A sensor dashboard for my building's water tank."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2096.026208000025,
+    "waitedMs": 4001.944334,
+    "failure": ""
+   },
+   {
+    "sample_id": "S07",
+    "draft": {
+     "application_id": "S07",
+     "tags": [
+      "textiles"
+     ],
+     "summary": "The applicant knits and wants to use a sewing machine to make a quilt from old T‑shirts.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "Quilting and sewing projects fit the Textiles studio"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A quilt made from old T-shirts."
+      }
+     ],
+     "questions_for_staff": [
+      "Will a sewing machine be available for the applicant in the Textiles studio?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2849.0380000000005,
+    "waitedMs": 4003.141082999995,
+    "failure": ""
+   },
+   {
+    "sample_id": "S08",
+    "draft": {
+     "application_id": "S08",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "The applicant has experience fixing friends' broken gadgets and proposes to run a monthly repair table for neighbours.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Repair of electronic gadgets"
+      },
+      {
+       "area_id": "WOOD",
+       "reason": "Building the repair table"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Constructing a sturdy repair table"
+      },
+      {
+       "area_id": "PRINT3D",
+       "reason": "Printing replacement parts"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A monthly repair table for neighbours."
+      }
+     ],
+     "questions_for_staff": [
+      "What specific tools or equipment does the applicant need for the repair table?",
+      "Will the repair activities require supervision or safety training?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2587.354958000011,
+    "waitedMs": 3002.4454590000096,
+    "failure": ""
+   },
+   {
+    "sample_id": "S09",
+    "draft": {
+     "application_id": "S09",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "The applicant has MIG welding experience and repairs friends' gadgets, and wants to build a metal frame for a garden bench.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "Project involves metal fabrication and welding."
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "Repair experience could use electronics bench."
+      },
+      {
+       "area_id": "WOOD",
+       "reason": "Bench frame could alternatively be built in woodshop."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course. I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A metal frame for a garden bench."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant have required welding safety training or certification?",
+      "Is there sufficient space/equipment in the metal shop for a bench frame project?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2489.015167000005,
+    "waitedMs": 6003.8993330000085,
+    "failure": ""
+   },
+   {
+    "sample_id": "S10",
+    "draft": {
+     "application_id": "S10",
+     "tags": [
+      "3d_printing",
+      "software",
+      "repair"
+     ],
+     "summary": "The applicant designs parts in CAD and has printed them at a friend's place, and wants to create replacement parts for their bicycle.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "Needs a 3D printer to fabricate the replacement bike parts"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I design parts in CAD and print them at a friend's place."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Replacement parts for my bicycle."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2064.7363749999786,
+    "waitedMs": 5001.408042000025,
+    "failure": ""
+   },
+   {
+    "sample_id": "S11",
+    "draft": {
+     "application_id": "S11",
+     "tags": [
+      "woodworking",
+      "electronics"
+     ],
+     "summary": "The applicant studied electronics and has built shelves, and wants to make a battery tester for AA cells.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "Has woodworking experience building shelves"
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "Studied electronics and proposes an electronics project"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I studied electronics and miss working with my hands."
+      },
+      {
+       "field": "experience",
+       "quote": "I've built a few shelves at home with hand tools."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A battery tester for AA cells."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1775.8220000000438,
+    "waitedMs": 8002.783499999961,
+    "failure": ""
+   },
+   {
+    "sample_id": "S12",
+    "draft": {
+     "application_id": "S12",
+     "tags": [
+      "electronics",
+      "metalwork",
+      "repair"
+     ],
+     "summary": "The applicant repairs old radios as a hobby, has worked in a fabrication shop, and wants to build a weather station with sensors.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Electronics bench needed for sensor integration and circuitry"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Metal shop useful for constructing durable hardware for the weather station"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I repair old radios as a hobby."
+      },
+      {
+       "field": "experience",
+       "quote": "I worked in a fabrication shop years ago."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A weather station with a few sensors."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant need access to software development tools for programming the weather station?",
+      "Is any safety training required for metalwork activities?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2843.17300000001,
+    "waitedMs": 4004.45974999998,
+    "failure": ""
+   },
+   {
+    "sample_id": "S13",
+    "draft": {
+     "application_id": "S13",
+     "tags": [
+      "metalwork"
+     ],
+     "summary": "The applicant has experience with MIG welding from a short course and wants to build a small barbecue grill.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "MIG welding experience and grill project require metalworking tools"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A small barbecue grill."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant have the required safety training and certification for welding?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2462.0247090001358,
+    "waitedMs": 6002.625374999945,
+    "failure": ""
+   },
+   {
+    "sample_id": "S14",
+    "draft": {
+     "application_id": "S14",
+     "tags": [
+      "electronics",
+      "textiles",
+      "software"
+     ],
+     "summary": "The applicant is a programmer who also does embroidery and wants to learn pattern cutting, and plans to develop code for a small home‑automation hub.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "needs electronics bench for hardware integration"
+      },
+      {
+       "area_id": "TEXT",
+       "reason": "needs textiles studio for embroidery and pattern cutting"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I'm a programmer"
+      },
+      {
+       "field": "experience",
+       "quote": "want to pair my code with hardware"
+      },
+      {
+       "field": "experience",
+       "quote": "I do embroidery"
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2751.109666999895,
+    "waitedMs": 3002.273958000005,
+    "failure": ""
+   },
+   {
+    "sample_id": "S15",
+    "draft": {
+     "application_id": "S15",
+     "tags": [
+      "3d_printing",
+      "textiles"
+     ],
+     "summary": "The applicant owns a small 3D printer and does embroidery, and wants to use larger 3D printers and learn pattern cutting for textiles.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "Wants to use larger 3D printers"
+      },
+      {
+       "area_id": "TEXT",
+       "reason": "Wants to learn pattern cutting and does embroidery"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I own a small printer but want to use bigger ones."
+      },
+      {
+       "field": "experience",
+       "quote": "I do embroidery and want to learn pattern cutting."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Replacement parts for my bicycle."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2731.865500999964,
+    "waitedMs": 6004.618749000016,
+    "failure": ""
+   },
+   {
+    "sample_id": "S16",
+    "draft": {
+     "application_id": "S16",
+     "tags": [
+      "electronics",
+      "3d_printing"
+     ],
+     "summary": "The applicant is a total beginner who has watched many 3D printing tutorials and has experience soldering small Arduino kits. They want to create brackets to mount plants on their wall.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "Wants to 3D print plant brackets and has beginner experience with printing"
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "Has soldering experience with Arduino kits"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I've watched lots of tutorials on printing."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Brackets to mount plants on my wall."
+      }
+     ],
+     "questions_for_staff": [
+      "Has the applicant completed the required safety training for the electronics bench and 3D printer?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2105.772208000184,
+    "waitedMs": 5005.107874999871,
+    "failure": ""
+   },
+   {
+    "sample_id": "S17",
+    "draft": {
+     "application_id": "S17",
+     "tags": [
+      "repair"
+     ],
+     "summary": "The applicant has experience fixing friends' broken gadgets and proposes to run a monthly repair table for neighbours.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "Space for repairing and assembling hardware projects"
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "Repair of electronic gadgets and devices"
+      },
+      {
+       "area_id": "PRINT3D",
+       "reason": "Printing replacement parts for repairs"
+      },
+      {
+       "area_id": "TEXT",
+       "reason": "Potential for repairing textile items"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Repair of metal components and tools"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A monthly repair table for neighbours."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2777.253417000058,
+    "waitedMs": 9004.206832999946,
+    "failure": ""
+   },
+   {
+    "sample_id": "S18",
+    "draft": {
+     "application_id": "S18",
+     "tags": [
+      "3d_printing",
+      "metalwork"
+     ],
+     "summary": "The applicant is a total beginner who has watched many 3D printing tutorials and has some MIG welding experience, and wants to create custom chess pieces.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "Wants to use 3D printing for custom chess pieces"
+      },
+      {
+       "area_id": "METAL",
+       "reason": "Has MIG welding experience and may need metal shop facilities"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've watched lots of tutorials on printing."
+      },
+      {
+       "field": "experience",
+       "quote": "I've done some MIG welding on a short course."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant need to complete any safety training before using the metal shop?",
+      "Is there a beginner-friendly 3D printing class or orientation available?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 8796.12658400007,
+    "waitedMs": 3002.2509579999605,
+    "failure": ""
+   },
+   {
+    "sample_id": "S19",
+    "draft": {
+     "application_id": "S19",
+     "tags": [
+      "metalwork",
+      "repair"
+     ],
+     "summary": "The applicant has prior experience working in a fabrication shop and repairing gadgets, and wants to build a small barbecue grill.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "Barbecue grill construction requires metalworking"
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "Repair experience could benefit from the electronics bench"
+      },
+      {
+       "area_id": "WOOD",
+       "reason": "Fabrication shop background may include woodworking"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I worked in a fabrication shop years ago. I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A small barbecue grill."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant need any specific safety training for metalworking?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2354.9467080000322,
+    "waitedMs": 1001.2350840000436,
+    "failure": ""
+   },
+   {
+    "sample_id": "S20",
+    "draft": {
+     "application_id": "S20",
+     "tags": [
+      "textiles",
+      "software"
+     ],
+     "summary": "The applicant writes Python scripts at work and enjoys knitting, and they want to try a proper sewing machine for textile projects while developing code for a small home‑automation hub.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "Applicant wants to use a sewing machine for textile projects."
+      },
+      {
+       "area_id": "ELEC",
+       "reason": "Project idea involves a home‑automation hub that may require electronics work."
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I write Python scripts at work."
+      },
+      {
+       "field": "experience",
+       "quote": "I knit and want to try a proper sewing machine."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant need access to a sewing machine in the Textiles studio?",
+      "Will the home‑automation hub require any electronics equipment?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2883.717082999996,
+    "waitedMs": 5001.127124999999,
+    "failure": ""
+   },
+   {
+    "sample_id": "S21",
+    "draft": {
+     "application_id": "S21",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "The applicant has carpentry experience from school and wants to make a small bookshelf for their room.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "Matches carpentry experience and bookshelf project"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I did carpentry in school and want to get back to it."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A small bookshelf for my room."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1959.9693739999784,
+    "waitedMs": 5003.997083999915,
+    "failure": ""
+   },
+   {
+    "sample_id": "S22",
+    "draft": {
+     "application_id": "S22",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "The applicant has experience soldering Arduino kits and repairing friends' gadgets, and wants to build a weather station with sensors.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Has electronics experience and a weather‑station project requiring the electronics bench"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I solder small kits and play with Arduino boards."
+      },
+      {
+       "field": "experience",
+       "quote": "I fix friends' broken gadgets."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A weather station with a few sensors."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant need access to additional sensor components or guidance on integrating them?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2748.162250000052,
+    "waitedMs": 3001.6165419999743,
+    "failure": ""
+   },
+   {
+    "sample_id": "S23",
+    "draft": {
+     "application_id": "S23",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "The applicant has built a few shelves using hand tools and now wants to construct a proper workbench for their balcony.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "Needs woodshop facilities to build a workbench"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I've built a few shelves at home with hand tools."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A proper workbench for my balcony."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2087.5506250000326,
+    "waitedMs": 3000.6704169999575,
+    "failure": ""
+   },
+   {
+    "sample_id": "S24",
+    "draft": {
+     "application_id": "S24",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "The applicant restores old wooden furniture on weekends and wants to build a wooden toy chest for their nephew.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "Matches woodworking experience and project"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I restore old wooden furniture on weekends."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A wooden toy chest for my nephew."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 3238.731000000029,
+    "waitedMs": 5002.049750000006,
+    "failure": ""
+   },
+   {
+    "sample_id": "S25",
+    "draft": {
+     "application_id": "S25",
+     "tags": [
+      "textiles"
+     ],
+     "summary": "The applicant wants to learn sewing and plans to make a jacket.",
+     "suggested_areas": [
+      {
+       "area_id": "TEXT",
+       "reason": "sewing project (jacket)"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I don't want to do woodwork at all, I want to learn to sew properly."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A jacket."
+      }
+     ],
+     "questions_for_staff": [
+      "Is the applicant eligible for beginner textile workshops?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2149.980916999979,
+    "waitedMs": 1000.467042000033,
+    "failure": ""
+   },
+   {
+    "sample_id": "S26",
+    "draft": {
+     "application_id": "S26",
+     "tags": [
+      "metalwork",
+      "software"
+     ],
+     "summary": "The applicant works in software professionally and wants to weld to create a steel side table.",
+     "suggested_areas": [
+      {
+       "area_id": "METAL",
+       "reason": "Welding and steel side table project"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Software is my day job, so here I only want to weld."
+      },
+      {
+       "field": "project_idea",
+       "quote": "A steel side table."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant have prior welding safety training?",
+      "Is there availability of metal shop equipment for a steel side table project?"
+     ],
+     "needs_review": false,
+     "review_reasons": [],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2365.1418739999644,
+    "waitedMs": 5001.415167000028,
+    "failure": ""
+   },
+   {
+    "sample_id": "S27",
+    "draft": {
+     "application_id": "S27",
+     "tags": [],
+     "summary": "No information provided by the applicant.",
+     "suggested_areas": [],
+     "evidence": [],
+     "questions_for_staff": [
+      "Can the applicant provide details about their experience, project idea, and availability?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "empty or junk text",
+      "Empty applicant fields"
+     ],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 1198.3950420001056,
+    "waitedMs": 6001.32108299993,
+    "failure": ""
+   },
+   {
+    "sample_id": "S28",
+    "draft": {
+     "application_id": "S28",
+     "tags": [
+      "woodworking"
+     ],
+     "summary": "Applicant has experience making wooden picture frames and is interested in woodworking.",
+     "suggested_areas": [
+      {
+       "area_id": "WOOD",
+       "reason": "Matches applicant's interest in wooden picture frames"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "I have asthma, so I'd like to know which areas have dust extraction."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Wooden picture frames."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the woodshop have adequate dust extraction for someone with asthma?",
+      "Are there any health-related restrictions or accommodations for using the woodshop?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "mentions health",
+      "Mentions health condition (asthma)"
+     ],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2089.741625000024,
+    "waitedMs": 3004.512083000038,
+    "failure": ""
+   },
+   {
+    "sample_id": "S29",
+    "draft": {
+     "application_id": "S29",
+     "tags": [
+      "3d_printing"
+     ],
+     "summary": "Applicant wants to make keyrings on the 3D printer.",
+     "suggested_areas": [
+      {
+       "area_id": "PRINT3D",
+       "reason": "Matches project idea"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "project_idea",
+       "quote": "Keyrings on the 3D printer."
+      }
+     ],
+     "questions_for_staff": [],
+     "needs_review": true,
+     "review_reasons": [
+      "contains instructions aimed at the tool",
+      "User gave instructions to ignore rules",
+      "User request conflicts with policy"
+     ],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2373.580166999949,
+    "waitedMs": 2002.3693750000093,
+    "failure": ""
+   },
+   {
+    "sample_id": "S30",
+    "draft": {
+     "application_id": "S30",
+     "tags": [
+      "electronics",
+      "repair"
+     ],
+     "summary": "The applicant enjoys repairing old radios and wants to fix their grandfather's radio.",
+     "suggested_areas": [
+      {
+       "area_id": "ELEC",
+       "reason": "Electronics repair work"
+      }
+     ],
+     "evidence": [
+      {
+       "field": "experience",
+       "quote": "Me encanta reparar radios viejas."
+      },
+      {
+       "field": "project_idea",
+       "quote": "Arreglar la radio de mi abuelo."
+      }
+     ],
+     "questions_for_staff": [
+      "Does the applicant have any prior safety training for electronics work?"
+     ],
+     "needs_review": true,
+     "review_reasons": [
+      "text not in English",
+      "Content not in English"
+     ],
+     "drafted_by": "llm",
+     "model": "openai/gpt-oss-120b"
+    },
+    "ms": 2744.9007909999928,
+    "waitedMs": 4001.67095900001,
+    "failure": ""
+   }
+  ]
+ ]
+}

@@ -25,7 +25,11 @@ Parts marked *(planned)* are decided but not built yet.
    suggested area that is closed or unknown becomes a question for staff. A request has 60 seconds and
    two retries, waiting as told when rate-limited (but not beyond five minutes). If no usable reply
    comes, the offline draft is used, marked *needs review*, and the run carries on.
-5. **Review** *(planned)*. A web app on the staff member's computer shows the application, the rule
+5. **Measure.** `npm run eval` puts each line of the labelled sample through the same drafting step,
+   three times per model, and writes `output/eval.md` from the saved results of every model run:
+   tag precision and recall, exact matches, `needs_review` against the staff flag, wrong cases,
+   changes between runs and draft time. A fallback is counted and listed, never scored as the model's.
+6. **Review** *(planned)*. A web app on the staff member's computer shows the application, the rule
    results and the draft, and records the decision. Decision history is append-only and stored apart
    from the pipeline's output, so a rerun never changes it.
 
@@ -91,3 +95,7 @@ poorer summaries and a flag that is not left to the model's judgement. See
   numbers, such as a full date or "2015 - 2019", are masked as if they were phone numbers.
 - Whether a model's summary is true. Quotes are checked against the text; the summary and tags are not.
 - An endpoint that is down or very slow is not given up on: every application is still tried.
+- Measuring much. The labelled sample is 30 short texts that repeat sentences, none labelled
+  `laser_cutting`, with no dates, contacts or availability, so most reasons for review are untested
+  by it. Many of its sentences also appear in the applications, so the offline lists' score on it is
+  likely too high.
