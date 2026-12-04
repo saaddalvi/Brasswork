@@ -25,7 +25,11 @@ export function isText(value) {
   return typeof value === 'string' && value.trim() !== '';
 }
 
-/** The items of a list; anything that is not a list has none. */
+/**
+ * The items of a list. A model that sends one item without a list still has it checked rather than
+ * silently ignored.
+ */
 export function itemsOf(value) {
-  return Array.isArray(value) ? value : [];
+  if (Array.isArray(value)) return value;
+  return value === undefined || value === null || value === '' ? [] : [value];
 }

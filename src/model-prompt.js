@@ -22,6 +22,11 @@ Reply with one JSON object and nothing else, with these keys:
 const LONGEST_SENT = 2000; // characters of each free-text field
 const MOST_AREA_IDS = 20;
 
+/** The free-text fields the model is sent, under the names its evidence quotes them by. */
+export function freeTextFields({ experience, project_idea, availability }) {
+  return { experience, project_idea, 'availability.notes': availability?.notes };
+}
+
 /** A typed value with contact details masked. Anything that is not text becomes ''. */
 function masked(value) {
   return maskContacts(textOf(value));
@@ -33,27 +38,25 @@ function cutToSend(text) {
 }
 
 /**
- * The chat messages asking for a draft of one application, and whether a free-text field had to be
- * cut to fit. `config` is areas.json.
+ * The chat messages asking for a draft of one application, and whether anything typed had to be left
+ * out to fit. `config` is areas.json.
  */
 export function draftRequest(application, config) {
-  const fields = {
-    experience: masked(application.experience),
-    project_idea: masked(application.project_idea),
-    'availability.notes': masked(application.availability?.notes),
-  };
+  const fields = Object.entries(freeTextFields(application)).map(([name, value]) => [
+    name,
+    masked(value),
+  ]);
+  const areaIds = requestedAreas(application).map(masked); // these were typed too
   const data = {
-    ...Object.fromEntries(Object.entries(fields).map(([name, text]) => [name, cutToSend(text)])),
-    // These were typed too.
-    requested_area_ids: requestedAreas(application)
-      .slice(0, MOST_AREA_IDS)
-      .map((id) => cutToSend(masked(id))),
+    ...Object.fromEntries(fields.map(([name, text]) => [name, cutToSend(text)])),
+    requested_area_ids: areaIds.slice(0, MOST_AREA_IDS).map(cutToSend),
     areas: config.areas.map(({ area_id, name, status }) => ({ area_id, name, status })),
   };
   const messages = [
     { role: 'system', content: INSTRUCTIONS },
     { role: 'user', content: JSON.stringify(data) },
   ];
-  const cut = Object.values(fields).some((text) => text.length > LONGEST_SENT);
+  const typed = [...fields.map(([, text]) => text), ...areaIds];
+  const cut = areaIds.length > MOST_AREA_IDS || typed.some((text) => text.length > LONGEST_SENT);
   return { messages, cut };
 }

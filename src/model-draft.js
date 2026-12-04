@@ -1,4 +1,4 @@
-import { draftRequest } from './model-prompt.js';
+import { draftRequest, freeTextFields } from './model-prompt.js';
 import { isText, itemsOf, parseReply } from './model-reply.js';
 import { offlineDraft } from './offline-draft.js';
 import { closedAreaQuestion } from './questions.js';
@@ -23,7 +23,8 @@ function checkAreas(offered, areas) {
   const suggested = new Map(); // area_id -> suggestion
   const questions = new Set();
   for (const item of offered) {
-    const id = typeof item?.area_id === 'string' ? item.area_id.trim() : '';
+    const named = typeof item === 'string' ? item : item?.area_id;
+    const id = typeof named === 'string' ? named.trim() : '';
     const area = areas.find((candidate) => candidate.area_id === id);
     if (!area) {
       // The id is not repeated: it is whatever the model wrote.
@@ -33,7 +34,7 @@ function checkAreas(offered, areas) {
     } else if (area.status !== 'open') {
       questions.add(closedAreaQuestion('The model suggested', area));
     } else if (!suggested.has(id)) {
-      suggested.set(id, { area_id: id, reason: isText(item.reason) ? item.reason.trim() : '' });
+      suggested.set(id, { area_id: id, reason: isText(item?.reason) ? item.reason.trim() : '' });
     }
   }
   return { suggested: [...suggested.values()], questions: [...questions] };
@@ -41,22 +42,21 @@ function checkAreas(offered, areas) {
 
 /** The draft made from a model's reply. Code's reasons for review come first and always stand. */
 function toDraft(reply, application, config, { cut }, modelName) {
+  // Quotes are checked against what was typed, not the masked and cut copy that was sent.
   const fields = new Map(
-    [
-      ['experience', application.experience],
-      ['project_idea', application.project_idea],
-      ['availability.notes', application.availability?.notes],
-    ].filter(([, value]) => typeof value === 'string'),
+    Object.entries(freeTextFields(application)).filter(([, value]) => typeof value === 'string'),
   );
   const { evidence, dropped } = checkEvidence(itemsOf(reply.evidence), fields);
   const areas = checkAreas(itemsOf(reply.suggested_areas), config.areas);
 
   const reasons = reviewReasons(application, config.as_of);
-  if (cut) reasons.push('text too long for the model to read in full');
+  if (cut) reasons.push('too much for the model to read in full');
   if (dropped) reasons.push('an evidence quote was not found in its field');
   if (reply.needs_review) {
     const given = itemsOf(reply.review_reasons).filter(isText);
-    reasons.push(...(given.length > 0 ? given : ['the model asked for a person to read the original']));
+    if (given.length === 0) given.push('the model asked for a person to read the original');
+    // Not spread into push: a very long list would overflow the stack.
+    for (const reason of given) reasons.push(reason);
   }
 
   return {

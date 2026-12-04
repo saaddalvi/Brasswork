@@ -74,7 +74,8 @@ node --env-file=.env src/cli.js --input data --output output
 Each request has 60 seconds and is retried twice. A rate-limited request waits as long as the
 endpoint asks, up to five minutes. An application the model gives no usable draft for gets the
 offline draft instead, with `drafted_by` `offline-fallback` and `needs_review` true; the run says why
-and carries on. An endpoint that never answers costs up to three minutes per application, so check
+and carries on. Requests ask for temperature 0 and a JSON reply; an endpoint that refuses a request
+with those settings is sent it again without them. An endpoint that never answers costs up to three minutes per application, so check
 the first lines of output.
 
 ## Model used

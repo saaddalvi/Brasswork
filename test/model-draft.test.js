@@ -134,12 +134,12 @@ test('a field of the wrong type is sent as empty text, and a huge one does not s
 
 /** The model's draft of one application with the given fields, for a reply with the given fields. */
 async function draftOf(t, answer, fields = {}) {
-  const application_ = application('APP-1', {
+  const knitter = application('APP-1', {
     experience: 'I knit.',
     project_idea: 'A warm scarf.',
     ...fields,
   });
-  const { drafts } = await draftWith(t, () => reply(answer), [application_]);
+  const { drafts } = await draftWith(t, () => reply(answer), [knitter]);
   return drafts[0];
 }
 
@@ -180,7 +180,7 @@ test('a suggested area that is unknown or closed is dropped and becomes a questi
       { area_id: 'LASER', reason: 'signs' },
       { area_id: 'KILN call 7000123456', reason: 'pots' },
       { area_id: 'TEXT', reason: 'again' },
-      'WOOD',
+      42,
     ],
     questions_for_staff: ['Which yarn?', 3, ''],
   });
@@ -224,7 +224,7 @@ test('a field cut before sending needs review, since the model did not read all 
   const draft = await draftOf(t, {}, { experience: 'I knit and sew. '.repeat(10) + 'x '.repeat(1000) });
 
   assert.equal(draft.needs_review, true);
-  assert.ok(draft.review_reasons.includes('text too long for the model to read in full'));
+  assert.ok(draft.review_reasons.includes('too much for the model to read in full'));
 });
 
 const KNITTER = application('APP-1', { experience: 'I knit.', project_idea: 'A warm scarf.' });
@@ -329,16 +329,14 @@ test('an endpoint that refuses the optional settings is asked again without them
     KNITTER,
     application('APP-2', { applicant: { name: 'Bo' } }),
   ]);
+  const asked = ['model', 'messages', 'temperature', 'response_format'];
 
   assert.deepEqual(drafts.map((draft) => draft.drafted_by), ['llm', 'llm']);
   assert.deepEqual(waits, []); // not counted as a retry
   assert.deepEqual(
     requests.map((request) => Object.keys(request.body)),
-    [
-      ['model', 'messages', 'temperature', 'response_format'],
-      ['model', 'messages'],
-      ['model', 'messages'], // remembered for the rest of the run
-    ],
+    // Asked for again each time: one refusal may not be about the settings.
+    [asked, ['model', 'messages'], asked, ['model', 'messages']],
   );
 });
 
@@ -349,4 +347,48 @@ test('a reply wrapped in a code fence, or after visible thinking, is still read'
 
     assert.deepEqual(drafts[0].tags, ['textiles']);
   }
+});
+
+test('evidence and suggestions that are not in a list are checked all the same', async (t) => {
+  const unfound = await draftOf(t, { evidence: { field: 'experience', quote: 'invented' } });
+  assert.deepEqual([unfound.evidence, unfound.needs_review], [[], true]);
+  assert.equal((await draftOf(t, { evidence: 'I knit.' })).needs_review, true);
+
+  const single = await draftOf(t, { suggested_areas: { area_id: 'LASER', reason: 'signs' } });
+  assert.match(single.questions_for_staff[0], /Laser cutter \(LASER\), which is closed/);
+
+  const bare = await draftOf(t, { suggested_areas: ['TEXT', 'LASER'] });
+  assert.deepEqual(bare.suggested_areas, [{ area_id: 'TEXT', reason: '' }]);
+  assert.match(bare.questions_for_staff[0], /\(LASER\)/);
+});
+
+test('an enormous list from the model does not stop the run', async (t) => {
+  const review_reasons = Array.from({ length: 300_000 }, () => 'again');
+  const draft = await draftOf(t, { needs_review: true, review_reasons });
+
+  assert.deepEqual(draft.review_reasons, ['again']);
+});
+
+test('unusual addresses and widely spaced numbers are masked whole', async (t) => {
+  const sent = await sentFor(t, {
+    experience: "Write to o'brien@example.com, jo#smith@example.com or (me@example.com).",
+    project_idea: 'Call 98765  -  43210 or 98765 -- 43210.',
+  });
+
+  assert.equal(sent.experience, 'Write to [email], [email] or ([email]).');
+  assert.equal(sent.project_idea, 'Call [phone] or [phone].');
+});
+
+test('more requested areas than are sent needs review', async (t) => {
+  const requested_areas = Array.from({ length: 21 }, (_, index) => `AREA-${index}`);
+  const draft = await draftOf(t, {}, { requested_areas });
+
+  assert.deepEqual(draft.review_reasons, ['too much for the model to read in full']);
+});
+
+test('a key that cannot be sent is not repeated in the failure', async (t) => {
+  const settings = { apiKey: 'secret-1\nsecret-2' };
+  const { failures } = await draftWith(t, () => reply(), [KNITTER], { settings });
+
+  assert.doesNotMatch(failures[0].reason, /secret/);
 });

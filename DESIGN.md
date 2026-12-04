@@ -38,7 +38,8 @@ Parts marked *(planned)* are decided but not built yet.
 | Requested area ids and the area list    | Needed to suggest areas                           |
 
 Email addresses and phone numbers inside any of that text are masked, and each free-text field is
-then cut at 2,000 characters; a draft of a cut field is marked *needs review*. The application id,
+then cut at 2,000 characters, and at most 20 requested areas are listed; a draft of anything left out
+is marked *needs review*. The application id,
 names, contact fields, date of birth, guardian details, time zone, availability windows and
 inductions are not sent. Of the area list only ids, names and whether each is open are sent.
 
@@ -86,7 +87,7 @@ poorer summaries and a flag that is not left to the model's judgement. See
 - Availability described only in notes. It is left unclear.
 - Names or other identifying details typed inside free text still reach the model; only email
   addresses and phone numbers are masked. An address spelled out ("name at example dot com") or a
-  number written in words or with other separators is missed. Other long numbers, such as a full
-  date or "2015 - 2019", are masked as if they were phone numbers.
+  number written in words, or broken up by other characters or long gaps, is missed. Other long
+  numbers, such as a full date or "2015 - 2019", are masked as if they were phone numbers.
 - Whether a model's summary is true. Quotes are checked against the text; the summary and tags are not.
 - An endpoint that is down or very slow is not given up on: every application is still tried.
