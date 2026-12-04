@@ -13,8 +13,8 @@
 - `output/` from a run with a local model, `qwen2.5:3b`.
 - `npm run eval`, which measures the drafting step on the labelled sample and writes
   `output/eval.md` from the saved results of every model run, with fallbacks counted apart.
-- Results for two local models and one hosted model, and for the offline drafter. `qwen2.5:3b` stays
-  the local model.
+- Results for two local models and two hosted models, and for the offline drafter. `qwen2.5:3b`
+  stays the local model.
 
 ### Changed
 
