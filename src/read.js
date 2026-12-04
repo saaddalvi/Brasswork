@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { normaliseText, phoneText } from './normalise.js';
+import { normaliseText, scalarText } from './normalise.js';
 
 function isObject(value) {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -17,7 +17,7 @@ function parseLine(line) {
 }
 
 function hasContact({ email, phone }) {
-  return normaliseText(email) !== '' || phoneText(phone) !== '';
+  return normaliseText(email) !== '' || scalarText(phone) !== '';
 }
 
 function missingFields(application) {
