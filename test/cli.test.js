@@ -1,25 +1,33 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { fakeEndpoint, jsonLines, reply } from './helpers.js';
 
 const CLI = fileURLToPath(new URL('../src/cli.js', import.meta.url));
 const DATA = fileURLToPath(new URL('../data', import.meta.url));
 
-/** Runs the command in a fresh folder, with no model settings in the environment unless given. */
-function cli(t, args, env = {}) {
+/**
+ * Runs the command in a fresh folder, with no model settings in the environment unless given. It
+ * does not block, so that a fake endpoint in this process can answer it.
+ */
+async function cli(t, args, env = {}) {
   const cwd = mkdtempSync(join(tmpdir(), 'intake-cli-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  const done = spawnSync(process.execPath, [CLI, ...args], {
-    cwd,
-    env: { PATH: process.env.PATH, ...env },
-    encoding: 'utf8',
+  const options = { cwd, env: { PATH: process.env.PATH, ...env }, encoding: 'utf8' };
+  const done = await new Promise((resolve) => {
+    execFile(process.execPath, [CLI, ...args], options, (error, stdout, stderr) =>
+      resolve({ status: error ? error.code : 0, stdout, stderr }),
+    );
   });
   return { ...done, out: join(cwd, 'out') };
 }
+
+/** The three model settings, pointing at an endpoint. */
+const settingsFor = ({ baseUrl }) => ({ LLM_BASE_URL: baseUrl, LLM_MODEL: 'm', LLM_API_KEY: 'k' });
 
 const FILES = [
   'current_applications.jsonl',
@@ -29,10 +37,10 @@ const FILES = [
   'superseded.csv',
 ];
 
-test('offline, the command writes every file from the supplied data without changing it', (t) => {
+test('offline, the command writes every file from the supplied data without changing it', async (t) => {
   const input = () => readdirSync(DATA).map((file) => readFileSync(join(DATA, file), 'base64'));
   const before = input();
-  const done = cli(t, ['--input', DATA, '--output', 'out', '--offline']);
+  const done = await cli(t, ['--input', DATA, '--output', 'out', '--offline']);
 
   assert.equal(done.status, 0, done.stderr);
   assert.deepEqual(readdirSync(done.out).sort(), FILES);
@@ -47,30 +55,47 @@ test('offline, the command writes every file from the supplied data without chan
   assert.match(done.stdout, new RegExp(`${lines('drafts.jsonl').length} drafts`));
 });
 
-test('without --offline, missing model settings stop the command before it writes', (t) => {
-  const done = cli(t, ['--input', DATA, '--output', 'out'], { LLM_BASE_URL: 'http://localhost' });
+test('offline, no request is made even when the model settings are there', async (t) => {
+  const endpoint = await fakeEndpoint(t, () => reply());
+  const args = ['--input', DATA, '--output', 'out', '--offline'];
+  const done = await cli(t, args, settingsFor(endpoint));
+
+  assert.equal(done.status, 0, done.stderr);
+  assert.equal(endpoint.requests.length, 0);
+});
+
+test('without --offline, missing model settings stop the command before it writes', async (t) => {
+  const done = await cli(t, ['--input', DATA, '--output', 'out'], { LLM_BASE_URL: 'http://localhost' });
 
   assert.equal(done.status, 1);
   assert.match(done.stderr, /Set LLM_MODEL and LLM_API_KEY, or run with --offline/);
   assert.equal(existsSync(done.out), false);
 });
 
-test('without --offline, it says that model drafting is not built yet', (t) => {
-  const env = { LLM_BASE_URL: 'http://localhost', LLM_MODEL: 'm', LLM_API_KEY: 'k' };
-  const done = cli(t, ['--input', DATA, '--output', 'out'], env);
+test('with the model settings, the command writes a model draft for every current application', async (t) => {
+  const endpoint = await fakeEndpoint(t, (n) => (n === 1 ? { status: 429, headers: { 'retry-after': '3600' } } : reply()));
+  const done = await cli(t, ['--input', DATA, '--output', 'out'], settingsFor(endpoint));
 
-  assert.equal(done.status, 1);
-  assert.match(done.stderr, /Model drafting is not built yet/);
-  assert.equal(existsSync(done.out), false);
+  assert.equal(done.status, 0, done.stderr);
+  assert.deepEqual(readdirSync(done.out).sort(), FILES);
+  const drafts = jsonLines(readFileSync(join(done.out, 'drafts.jsonl'), 'utf8'));
+  assert.equal(drafts.length, endpoint.requests.length);
+  assert.deepEqual(
+    drafts.map((draft) => draft.drafted_by),
+    ['offline-fallback', ...drafts.slice(1).map(() => 'llm')],
+  );
+  assert.match(done.stderr, new RegExp(`${drafts[0].application_id}: .*HTTP 429`));
+  assert.match(done.stderr, new RegExp(`Drafted ${drafts.length} of ${drafts.length}`));
+  assert.match(done.stdout, /1 of them offline because the model gave no usable draft/);
 });
 
-test('bad arguments or an unreadable input folder give a message, not a stack trace', (t) => {
+test('bad arguments or an unreadable input folder give a message, not a stack trace', async (t) => {
   for (const [args, message] of [
     [[], /--input and --output are required/],
     [['--input', DATA, '--output', 'out', '--ofline'], /Unknown option '--ofline'/],
     [['--input', 'nowhere', '--output', 'out', '--offline'], /applications\.jsonl/],
   ]) {
-    const done = cli(t, args);
+    const done = await cli(t, args);
     assert.equal(done.status, 1);
     assert.match(done.stderr, message);
     assert.doesNotMatch(done.stderr, /\n\s+at /);

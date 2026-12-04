@@ -14,7 +14,7 @@ Work in progress.
 | Finding superseded applications             | Built     |
 | Rule checks                                 | Built     |
 | Pipeline command with offline drafts        | Built     |
-| Model drafts                                | Not built |
+| Model drafts                                | Built     |
 | Evaluation script                           | Not built |
 | Review web app                              | Not built |
 
@@ -30,8 +30,16 @@ npm test
 
 ## Running the pipeline
 
+Offline, with no network calls and no settings:
+
 ```sh
 npm run pipeline -- --input data --output output --offline
+```
+
+With a model, after setting the three variables in [Model settings](#model-settings):
+
+```sh
+npm run pipeline -- --input data --output output
 ```
 
 | File in the output folder    | Contents                                                      |
@@ -42,15 +50,32 @@ npm run pipeline -- --input data --output output --offline
 | `drafts.jsonl`               | One draft per current application                             |
 | `current_applications.jsonl` | The current applications' input lines, for the review app     |
 
-With `--offline` the drafts come from keyword lists and a template, with no network calls and no key.
-Without it the command needs the model settings below, and for now stops, because model drafting is
-not built yet. The input files are never changed.
+With `--offline` the drafts come from keyword lists and a template. Without it a model writes them,
+one application at a time, and the run reports its progress. The input files are never changed.
 
 ## Model settings
 
-Model drafting is not built yet. It will read `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` from the
-environment, for any OpenAI-compatible chat completions API. `.env.example` lists the names. Never
+Model drafting reads three environment variables, for any OpenAI-compatible chat completions API.
+Without `--offline`, the run stops and names any that is missing. `.env.example` lists them. Never
 commit a key.
+
+| Variable       | Meaning                                                    |
+| -------------- | ---------------------------------------------------------- |
+| `LLM_BASE_URL` | The API's base, such as `http://localhost:11434/v1`        |
+| `LLM_MODEL`    | The model's name there                                     |
+| `LLM_API_KEY`  | The key; for a local runtime that needs none, any text     |
+
+Set them in the shell, or put them in `.env` (not committed) and let Node load it:
+
+```sh
+node --env-file=.env src/cli.js --input data --output output
+```
+
+Each request has 60 seconds and is retried twice. A rate-limited request waits as long as the
+endpoint asks, up to five minutes. An application the model gives no usable draft for gets the
+offline draft instead, with `drafted_by` `offline-fallback` and `needs_review` true; the run says why
+and carries on. An endpoint that never answers costs up to three minutes per application, so check
+the first lines of output.
 
 ## Model used
 

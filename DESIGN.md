@@ -19,15 +19,17 @@ Parts marked *(planned)* are decided but not built yet.
    it with no network calls. Tags come from general keyword lists for each craft, skipping a mention
    the applicant refuses ("I don't want to weld"), and each tag quotes the sentence it came from. Open
    areas whose names fit a tag are suggested; a closed one that fits becomes a question for staff. The
-   summary is a template that repeats no applicant text. *(planned)* Otherwise a model writes the
-   draft, and its output is validated: unknown tags are dropped, and an evidence quote must be an exact
-   substring of the field it names. If the model keeps failing, the offline draft is used, marked
-   *needs review*.
+   summary is a template that repeats no applicant text. Otherwise a model writes the draft, one
+   application at a time, and code checks what comes back: unknown tags are dropped; an evidence quote
+   that is not an exact substring of the field it names is dropped and raises *needs review*; a
+   suggested area that is closed or unknown becomes a question for staff. A request has 60 seconds and
+   two retries, waiting as told when rate-limited (but not beyond five minutes). If no usable reply
+   comes, the offline draft is used, marked *needs review*, and the run carries on.
 5. **Review** *(planned)*. A web app on the staff member's computer shows the application, the rule
    results and the draft, and records the decision. Decision history is append-only and stored apart
    from the pipeline's output, so a rerun never changes it.
 
-## What is sent to the model, and why *(planned)*
+## What is sent to the model, and why
 
 | Sent                                    | Why                                               |
 | --------------------------------------- | ------------------------------------------------- |
@@ -35,12 +37,16 @@ Parts marked *(planned)* are decided but not built yet.
 | Availability notes                      | Free text that code cannot interpret              |
 | Requested area ids and the area list    | Needed to suggest areas                           |
 
-Emails and phone numbers inside that text are masked, and long text is cut. Names, contact fields,
-date of birth, guardian details and inductions are not sent.
+Email addresses and phone numbers inside any of that text are masked, and each free-text field is
+then cut at 2,000 characters; a draft of a cut field is marked *needs review*. The application id,
+names, contact fields, date of birth, guardian details, time zone, availability windows and
+inductions are not sent. Of the area list only ids, names and whether each is open are sent.
 
 Applicant text is untrusted: the data contains instructions aimed at the tool, such as requests to
 clear flags or to copy phone numbers into the summary. For this reason `needs_review` is raised if
-either the code or the model raises it, so planted text cannot clear a flag set by code. The cost is
+either the code or the model raises it, so planted text cannot clear a flag set by code. A planted
+instruction can still colour the model's summary, tags or questions, which is one reason they are only
+a draft. The cost is
 poorer summaries and a flag that is not left to the model's judgement. See
 [ADR 0001](docs/adr/0001-model-sees-no-identity-and-clears-no-flag.md).
 
@@ -52,7 +58,8 @@ poorer summaries and a flag that is not left to the model's judgement. See
 - Reading the original wherever a draft says *needs review*: empty or junk text, health, money,
   criminal record, instructions to the tool, non-English text or contradictory data (a stated age that
   does not match the date of birth, or an induction dated in the future or before birth). Code finds
-  these with word lists and simple tests on the text and dates; *(planned)* a model may add to them.
+  these with word lists and simple tests on the text and dates, and the model may add to them. A
+  failed rule check alone does not raise it.
 
 ## What it does not handle
 
@@ -77,5 +84,9 @@ poorer summaries and a flag that is not left to the model's judgement. See
 - Time zones given as abbreviations such as "BST". They are ambiguous, so availability is unclear.
 - Clock changes after the week of `as_of`: availability is converted using that week's offsets.
 - Availability described only in notes. It is left unclear.
-- Names or other identifying details typed inside free text still reach the model *(planned)*; only
-  emails and phone numbers are masked.
+- Names or other identifying details typed inside free text still reach the model; only email
+  addresses and phone numbers are masked. An address spelled out ("name at example dot com") or a
+  number written in words or with other separators is missed. Other long numbers, such as a full
+  date or "2015 - 2019", are masked as if they were phone numbers.
+- Whether a model's summary is true. Quotes are checked against the text; the summary and tags are not.
+- An endpoint that is down or very slow is not given up on: every application is still tried.
