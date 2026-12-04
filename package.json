@@ -9,6 +9,7 @@
   },
   "scripts": {
     "pipeline": "node src/cli.js",
+    "eval": "node src/eval-cli.js",
     "test": "node --test"
   }
 }

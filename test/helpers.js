@@ -21,6 +21,25 @@ function folders(t, lines, areas) {
   return { inputDir: root, outputDir, read };
 }
 
+/**
+ * A temporary data folder holding the given labelled samples and the supplied areas file, and an
+ * output folder for an evaluation. `read` reads a file from the output folder.
+ */
+export function sampleFolders(t, samples) {
+  const root = mkdtempSync(join(tmpdir(), 'intake-eval-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const write = (lines) =>
+    writeFileSync(
+      join(root, 'labelled_sample.jsonl'),
+      lines.map((line) => `${JSON.stringify(line)}\n`).join(''),
+    );
+  write(samples);
+  writeFileSync(join(root, 'areas.json'), JSON.stringify(AREAS));
+  const outputDir = join(root, 'out');
+  const read = (file) => readFileSync(join(outputDir, file), 'utf8');
+  return { dataDir: root, outputDir, read, writeSamples: write };
+}
+
 /** Runs the offline pipeline on the given input lines and returns a reader for its output files. */
 export function run(t, lines, areas = {}) {
   const { inputDir, outputDir, read } = folders(t, lines, areas);

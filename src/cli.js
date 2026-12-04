@@ -1,8 +1,8 @@
 import { parseArgs } from 'node:util';
 import { runPipeline, runPipelineWithModel } from './pipeline.js';
+import { modelSettings } from './settings.js';
 
 const USAGE = 'Usage: npm run pipeline -- --input <data folder> --output <output folder> [--offline]';
-const SETTINGS = ['LLM_BASE_URL', 'LLM_MODEL', 'LLM_API_KEY'];
 
 function readArguments(args) {
   const { values } = parseArgs({
@@ -15,15 +15,6 @@ function readArguments(args) {
   });
   if (!values.input || !values.output) throw new Error('--input and --output are required');
   return values;
-}
-
-/** The model's settings from the environment. Throws, naming them, if any is missing. */
-function modelSettings(env) {
-  const missing = SETTINGS.filter((name) => !env[name]);
-  if (missing.length > 0) {
-    throw new Error(`Set ${missing.join(' and ')}, or run with --offline`);
-  }
-  return { baseUrl: env.LLM_BASE_URL, model: env.LLM_MODEL, apiKey: env.LLM_API_KEY };
 }
 
 const PROGRESS_EVERY = 10; // drafts
