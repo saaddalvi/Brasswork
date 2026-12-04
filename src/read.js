@@ -42,13 +42,17 @@ function compareContent(first, repeat) {
   }
 }
 
-/** Splits the input text into usable applications and rejected lines. */
+/**
+ * Splits the input text into usable applications and rejected lines. `lineOf` maps each usable
+ * application to the text it was read from.
+ */
 export function readApplications(text) {
   const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/);
   if (lines.at(-1) === '') lines.pop();
 
   const firstById = new Map(); // application_id -> its first usable line
   const rejected = [];
+  const lineOf = new Map();
   lines.forEach((line, index) => {
     const { value, reason } = parseLine(line);
     const reject = (why) => {
@@ -64,7 +68,8 @@ export function readApplications(text) {
       return reject(`application_id already used on line ${first.lineNumber} (${comparison})`);
     }
     firstById.set(value.application_id, { application: value, lineNumber: index + 1 });
+    lineOf.set(value, line);
   });
   const applications = [...firstById.values()].map((entry) => entry.application);
-  return { applications, rejected };
+  return { applications, rejected, lineOf };
 }

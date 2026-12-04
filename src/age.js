@@ -6,7 +6,7 @@ const OLDEST = 120; // an age above this means a mistyped date of birth
 const NOT_A_NAME = new Set(['n/a', 'na', 'nil', 'none', 'null', 'unknown']);
 
 /** Completed years from the date of birth to `asOf`, or null if the date of birth is unusable. */
-function ageFromBirth(dateOfBirth, asOf) {
+export function ageFromBirth(dateOfBirth, asOf) {
   if (!isCalendarDate(dateOfBirth) || dateOfBirth > asOf) return null;
   const years = Number(asOf.slice(0, 4)) - Number(dateOfBirth.slice(0, 4));
   const beforeBirthday = asOf.slice(5) < dateOfBirth.slice(5); // compares MM-DD
@@ -19,7 +19,7 @@ function isGiven(value) {
 }
 
 /** The stated age as a whole number, or null if it cannot be read as one. */
-function wholeNumber(value) {
+export function wholeNumber(value) {
   const text = scalarText(value);
   return /^\d+$/.test(text) ? Number(text) : null;
 }

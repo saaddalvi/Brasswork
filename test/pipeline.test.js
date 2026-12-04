@@ -205,3 +205,13 @@ test('placeholders typed in place of a contact never match', (t) => {
 
   assert.equal(readOutput('superseded.csv'), 'application_id,replaced_by\n');
 });
+
+test('current applications are copied for the app exactly as they were typed', (t) => {
+  const named = (name) => ({ applicant: { name } });
+  const deep = '['.repeat(100000) + ']'.repeat(100000);
+  const nested = JSON.stringify(application('APP-2', named('Kim'))).replace('{', `{"extra":${deep},`);
+  const other = JSON.stringify(application('APP-3', named('Lee'))).replaceAll(',', ', ');
+  const readOutput = run(t, [application('APP-1', named('Kim')), `${nested}\r`, 'junk', other]);
+
+  assert.equal(readOutput('current_applications.jsonl'), `${nested}\n${other}\n`);
+});

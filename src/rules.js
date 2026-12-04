@@ -18,7 +18,7 @@ function areaIdText(id) {
 }
 
 /** The area ids an application asks for, as text, each once. */
-function requestedAreas({ requested_areas }) {
+export function requestedAreas({ requested_areas }) {
   return [...new Set(requested_areas.map(areaIdText).filter((id) => id !== ''))];
 }
 
