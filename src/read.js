@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { normaliseText } from './normalise.js';
+import { normaliseText, phoneText } from './normalise.js';
 
 function isObject(value) {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -17,7 +17,7 @@ function parseLine(line) {
 }
 
 function hasContact({ email, phone }) {
-  return normaliseText(email) !== '' || normaliseText(phone) !== '' || typeof phone === 'number';
+  return normaliseText(email) !== '' || phoneText(phone) !== '';
 }
 
 function missingFields(application) {
@@ -33,12 +33,21 @@ function missingFields(application) {
   return missing;
 }
 
+function compareContent(first, repeat) {
+  try {
+    return isDeepStrictEqual(first, repeat) ? 'identical content' : 'different content';
+  } catch (error) {
+    if (error instanceof RangeError) return 'too deeply nested to compare'; // stack overflow
+    throw error;
+  }
+}
+
 /** Splits the input text into usable applications and rejected lines. */
 export function readApplications(text) {
   const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/);
   if (lines.at(-1) === '') lines.pop();
 
-  const used = new Map(); // application_id -> { application, lineNumber } of its first usable line
+  const firstById = new Map(); // application_id -> its first usable line
   const rejected = [];
   lines.forEach((line, index) => {
     const { value, reason } = parseLine(line);
@@ -49,13 +58,13 @@ export function readApplications(text) {
     if (reason) return reject(reason);
     const missing = missingFields(value);
     if (missing.length > 0) return reject(missing.join('; '));
-    const first = used.get(value.application_id);
+    const first = firstById.get(value.application_id);
     if (first) {
-      const same = isDeepStrictEqual(first.application, value) ? 'identical' : 'different';
-      return reject(`application_id already used on line ${first.lineNumber} (${same} content)`);
+      const comparison = compareContent(first.application, value);
+      return reject(`application_id already used on line ${first.lineNumber} (${comparison})`);
     }
-    used.set(value.application_id, { application: value, lineNumber: index + 1 });
+    firstById.set(value.application_id, { application: value, lineNumber: index + 1 });
   });
-  const applications = [...used.values()].map((entry) => entry.application);
+  const applications = [...firstById.values()].map((entry) => entry.application);
   return { applications, rejected };
 }

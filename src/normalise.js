@@ -9,8 +9,12 @@ export function normaliseText(value) {
   return value.normalize('NFKC').replace(INVISIBLE, '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
-/** The last 10 digits of a phone number, whether it was typed as text or a number. */
+/** A phone value as comparable text. A number typed without quotes counts as text. */
+export function phoneText(value) {
+  return typeof value === 'number' ? String(value) : normaliseText(value);
+}
+
+/** The last 10 digits of a phone number. */
 export function normalisePhone(value) {
-  const text = typeof value === 'number' ? String(value) : normaliseText(value);
-  return text.replace(/\D/g, '').slice(-10);
+  return phoneText(value).replace(/\D/g, '').slice(-10);
 }
