@@ -91,3 +91,12 @@ shown with the other's draft and results. A cut-short `rule_checks.csv` also sho
 very long id or area could not be opened. All the tests passed at the time. **Noticed by:** an AI
 review that ran its own odd applications through the pipeline and the app. **Changed to:** such ids
 count as reused, missing rule results are reported, and long addresses are accepted, with tests.
+
+### 12. A changed failure booked without being shown
+
+The first decision recording counted a failed check as shown if its area and name matched, so after a
+rerun an age failure for a 14 year old stood for one saying 6. It also accepted a reviewer name made
+of control characters, and its README suggested a second decisions folder that Git would not ignore.
+All the tests passed at the time. **Noticed by:** an AI review that drove the app with its own
+requests. **Changed to:** the failure's detail must match too, a name or reason needs a letter or a
+digit, and the example folder is inside `state/`, with tests for the first two.

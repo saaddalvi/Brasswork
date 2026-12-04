@@ -17,7 +17,7 @@ Work in progress.
 | Model drafts                                | Built     |
 | Evaluation script                           | Built     |
 | Review web app: browsing applications       | Built     |
-| Review web app: recording decisions         | Not built |
+| Review web app: recording decisions         | Built     |
 
 ## Setup
 
@@ -163,22 +163,46 @@ This builds the web app and serves it with its API from one process at
 <http://127.0.0.1:3000>. It listens to this computer only, because the output holds applicants'
 personal details. Ctrl+C stops it.
 
-It reads the `output` folder. To read another folder, or use another port:
+It reads the `output` folder and keeps decisions in the `state` folder, both relative to where it
+runs. To use other folders, or another port:
 
 ```sh
-npm start -- --output other-folder --port 3001
+npm start -- --output other-folder --state state/other --port 3001
 ```
 
 The list shows every current application and filters by text (name, id, email, phone however
 spaced, experience, project idea, availability notes, and the draft's summary and tags), requested
-area, *needs review*, and any fail or unclear rule result. Opening one shows the application as typed, its rule results and
-its draft, marked **DRAFT**. Applicant text is shown as plain text.
+area, decision state (including undecided), *needs review*, and any fail or unclear rule result.
+Opening one shows the application as typed, its rule results, its draft, marked **DRAFT**, and its
+decisions. Applicant text is shown as plain text.
 
-If the folder lacks a file the app needs (`current_applications.jsonl`, `drafts.jsonl` or
-`rule_checks.csv`), or a draft or rule result is missing from one, the page says which and what to
-run. The files are read afresh on each request, so
-after a rerun reload the page; there is no need to restart. The app changes no file of the input or
-the output. Recording decisions is not built yet.
+If the folder lacks a file the app needs (`current_applications.jsonl`, `drafts.jsonl`,
+`rule_checks.csv` or `superseded.csv`), or a draft or rule result is missing from one, the page says
+which and what to run. The files are read afresh on each request, so after a rerun reload the page;
+there is no need to restart. The app changes no file of the input or the output.
+
+### Recording decisions
+
+At the foot of an application, choose *book an induction*, *ask for more information* or *decline*,
+give your name, and press **Record decision**. Declining needs a reason. A name, reason or note must
+hold a letter or a digit to count. Booking when a check has
+failed shows the failed checks, and needs a tick that they were read and a note. The API refuses a
+decision that lacks any of these.
+
+Every decision is added to a history in `state/decisions.db` (SQLite, not committed); nothing in the
+app changes or removes one. The latest entry is the application's decision. The pipeline never
+touches this folder, so rerunning it keeps the history. If an applicant applies again, their earlier
+applications' decisions show on the current one, which stays undecided until a person decides.
+
+**Export all decisions**, at the top of every page, downloads `decisions.csv` with the whole history:
+`application_id`, `decided_at` (UTC), `reviewer`, `decision` (`book_induction`,
+`ask_for_information` or `decline`), `reason`, `note` and `is_latest` (`true` on the latest entry of
+each application id). Wherever a spreadsheet could read a formula, at the start of a field or after a
+semicolon, tab or line break within one, an apostrophe is written before it.
+
+History is kept by application id. Use a different `--state` folder for unrelated data, so that an id
+used in both does not show one person's history on another. Keep it inside `state/`, such as
+`state/other`: other folders are not ignored by Git.
 
 ## More
 

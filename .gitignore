@@ -7,6 +7,9 @@ CLAUDE.md
 docs/agents/
 .scratch/
 
+# The staff's decisions, with applicants' personal details
+state/
+
 # Installed and generated
 node_modules/
 dist/

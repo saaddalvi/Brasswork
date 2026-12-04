@@ -4,6 +4,12 @@
 
 ### Added
 
+- Recording decisions in the review app: book an induction, ask for more information or decline,
+  with a reviewer name, a reason to decline, and a note to book over a failed check, all required by
+  the API. History is append-only, kept in `state/` (`--state` names another folder), and shows a
+  superseded application's entries on the current one without carrying a decision forward.
+- A decision state filter on the list, including undecided.
+- Export of the whole history to `decisions.csv`, guarded against spreadsheet formulas.
 - Review web app, started with `npm start`: a list of current applications filtered by text,
   requested area, *needs review* and failed or unclear checks, and a view of each application with
   its rule results and its draft, marked DRAFT. It reads `output/` or the folder named by
@@ -24,6 +30,7 @@
 
 - Without `--offline`, the command now drafts with the model instead of stopping.
 - Needs Node 22.12 or later and `npm install`, for the review app's packages.
+- The review app also needs `superseded.csv` in the output folder.
 - Application ids that differ only in an unpaired surrogate now count as the same reused id, since
   the CSV files cannot tell them apart.
 

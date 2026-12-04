@@ -1,4 +1,5 @@
 import { Badge } from './Badge.jsx';
+import { DECISION_STATES } from './decisionLabels.js';
 import { useApi } from './useApi.js';
 
 function Filters({ filters, areas, onFilter }) {
@@ -37,6 +38,17 @@ function Filters({ filters, areas, onFilter }) {
           ))}
         </select>
       </label>
+      <label>
+        Decision
+        <select value={filters.decision} onChange={(event) => set('decision', event.target.value)}>
+          <option value="">Any</option>
+          {Object.entries(DECISION_STATES).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </label>
       {checkbox('needs_review', 'Needs review')}
       {checkbox('fail_or_unclear', 'Has a fail or unclear result')}
     </form>
@@ -71,6 +83,7 @@ function Row({ listed }) {
       <td>
         <RuleCounts fails={listed.fails} unclear={listed.unclear} />
       </td>
+      <td>{DECISION_STATES[listed.decision_state]}</td>
     </tr>
   );
 }
@@ -90,6 +103,7 @@ function Results({ data }) {
               <th>Draft tags</th>
               <th>Draft flag</th>
               <th>Rule results</th>
+              <th>Decision</th>
             </tr>
           </thead>
           <tbody>

@@ -10,6 +10,7 @@ const FILES = {
   applications: ['current_applications.jsonl', jsonLines],
   drafts: ['drafts.jsonl', jsonLines],
   ruleChecks: ['rule_checks.csv', fromCsv],
+  superseded: ['superseded.csv', fromCsv],
 };
 
 /** The output folder cannot be shown. The message says what is wrong and what to run. */
@@ -63,13 +64,15 @@ function hasEveryCheck(application, rows) {
 
 /**
  * Every current application in an output folder, in the pipeline's order, each as
- * `{ id, application, draft, ruleChecks }`. The folder is read afresh, so a rerun shows at once.
+ * `{ id, application, draft, ruleChecks, supersededIds }`, the last being the ids of the applications
+ * it supersedes. The folder is read afresh, so a rerun shows at once.
  * Throws an `OutputError` if the folder cannot be shown.
  */
 export function readReview(folder) {
   const files = readFiles(folder);
   const drafts = new Map(files.drafts.map((draft) => [idText(draft?.application_id), draft]));
   const checks = Map.groupBy(files.ruleChecks, (row) => row.application_id);
+  const superseded = Map.groupBy(files.superseded, (row) => row.replaced_by);
   return files.applications.map((application) => {
     const id = idText(application?.application_id);
     const draft = drafts.get(id);
@@ -78,7 +81,8 @@ export function readReview(folder) {
     if (!hasEveryCheck(application, ruleChecks)) {
       throw new OutputError(folder, `rule_checks.csv in ${folder} lacks rule results for ${id}.`);
     }
-    return { id, application, draft, ruleChecks };
+    const supersededIds = (superseded.get(id) ?? []).map((row) => row.application_id);
+    return { id, application, draft, ruleChecks, supersededIds };
   });
 }
 
@@ -100,7 +104,7 @@ export function detailOf({ application, draft, ruleChecks }) {
 }
 
 /** What the list shows of one application. */
-export function summaryOf({ id, application, draft, ruleChecks }) {
+export function summaryOf({ id, application, draft, ruleChecks, decisionState }) {
   const count = (outcome) => ruleChecks.filter((row) => row.result === outcome).length;
   return {
     application_id: id,
@@ -109,6 +113,7 @@ export function summaryOf({ id, application, draft, ruleChecks }) {
     tags: draft.tags,
     needs_review: draft.needs_review,
     drafted_by: draft.drafted_by,
+    decision_state: decisionState,
     fails: count('fail'),
     unclear: count('unclear'),
   };
@@ -148,15 +153,16 @@ function mentions(entry, text) {
 
 /**
  * The entries that pass every filter given: `q`, text found in the application or its draft; `area`,
- * a requested area id; `needsReview`, only drafts that need review; `failOrUnclear`, only
- * applications with a fail or unclear rule result.
+ * a requested area id; `decision`, a decision state; `needsReview`, only drafts that need review;
+ * `failOrUnclear`, only applications with a fail or unclear rule result.
  */
-export function filterReview(entries, { q, area, needsReview, failOrUnclear }) {
+export function filterReview(entries, { q, area, decision, needsReview, failOrUnclear }) {
   const text = normaliseText(q);
   return entries.filter(
     (entry) =>
       (!text || mentions(entry, text)) &&
       (!area || areasOf(entry.application).includes(area)) &&
+      (!decision || entry.decisionState === decision) &&
       (!needsReview || entry.draft.needs_review) &&
       (!failOrUnclear || entry.ruleChecks.some((row) => row.result !== 'pass')),
   );

@@ -177,6 +177,53 @@ dd ul {
   letter-spacing: 0.1em;
 }
 
+.decide {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 40rem;
+  margin-top: 1rem;
+}
+
+.decide label {
+  display: grid;
+}
+
+.decide input,
+.decide textarea,
+.decide button {
+  font: inherit;
+}
+
+.decide textarea {
+  min-height: 4rem;
+}
+
+.decide fieldset {
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.decide fieldset label,
+.failures label {
+  display: block;
+}
+
+.decide [type='radio'],
+.decide [type='checkbox'] {
+  margin-right: 0.4rem;
+}
+
+.decide button {
+  justify-self: start;
+  padding: 0.3rem 1rem;
+}
+
+.failures {
+  padding: 0 1rem 0.75rem;
+  border: 1px solid light-dark(#a3231b, #ff8f85);
+  border-radius: 0.5rem;
+}
+
 .error {
   padding: 1rem;
   border: 1px solid currentcolor;
