@@ -18,9 +18,40 @@ const RUNS = 3;
 const OFFLINE = 'offline keyword lists';
 const THIS_MACHINE = ['localhost', '127.0.0.1', '[::1]'];
 
+/** What stops a line of the labelled sample being scored, or ''. `ids` are those already read. */
+function faultIn(sample, ids) {
+  if (typeof sample !== 'object' || sample === null) return 'not a JSON object';
+  if (typeof sample.sample_id !== 'string' || ids.has(sample.sample_id)) {
+    return 'sample_id is missing or repeated';
+  }
+  if (!Array.isArray(sample.expected_tags)) return 'expected_tags is not a list';
+  if (typeof sample.expected_needs_review !== 'boolean') {
+    return 'expected_needs_review is not true or false';
+  }
+  return '';
+}
+
+/**
+ * The labelled samples. Throws, naming the line, if one cannot be scored: unlike the pipeline, a
+ * measurement with a sample missing is not worth making.
+ */
 function readSamples(dataDir) {
-  const text = readFileSync(join(dataDir, 'labelled_sample.jsonl'), 'utf8');
-  return text.split('\n').filter((line) => line.trim() !== '').map((line) => JSON.parse(line));
+  const text = readFileSync(join(dataDir, 'labelled_sample.jsonl'), 'utf8').replace(/^\uFEFF/, '');
+  const ids = new Set();
+  const samples = [];
+  text.split('\n').forEach((line, index) => {
+    if (line.trim() === '') return;
+    let sample = null; // stays so if the line is not JSON
+    try {
+      sample = JSON.parse(line);
+    } catch {}
+    const fault = faultIn(sample, ids);
+    if (fault) throw new Error(`labelled_sample.jsonl line ${index + 1}: ${fault}`);
+    ids.add(sample.sample_id);
+    samples.push(sample);
+  });
+  if (samples.length === 0) throw new Error('labelled_sample.jsonl has no samples');
+  return samples;
 }
 
 /** A sample as the drafting step takes an application. A sample has only the two text fields. */
@@ -28,7 +59,10 @@ function toApplication({ sample_id, experience, project_idea }) {
   return { application_id: sample_id, applicant: {}, requested_areas: [], experience, project_idea };
 }
 
-/** Changes when the samples, the area list or the prompt do, so old results are not compared. */
+/**
+ * Changes when the samples' text, the area list or the prompt do, so old results are not compared.
+ * A change to the drafting code does not change it: every model must then be run again.
+ */
 function fingerprintOf(samples, config) {
   const asked = samples.map((sample) => draftRequest(toApplication(sample), config).messages);
   return createHash('sha256').update(JSON.stringify([config.as_of, asked])).digest('hex');
@@ -86,7 +120,8 @@ function readSaved(folder, fingerprint, samples) {
   const leftOut = [];
   for (const file of readdirSync(folder).filter((name) => name.endsWith('.json')).sort()) {
     const saved = JSON.parse(readFileSync(join(folder, file), 'utf8'));
-    if (saved.fingerprint !== fingerprint) {
+    const knownIds = saved.runs.flat().every((result) => byId.has(result.sample_id));
+    if (saved.fingerprint !== fingerprint || !knownIds) {
       leftOut.push(`eval/${file}`);
       continue;
     }
@@ -139,8 +174,7 @@ export async function runEval({
     runs,
   };
   writeFileSync(join(folder, fileFor(model)), `${JSON.stringify(saved, null, 1)}\n`);
-  const everything = readSaved(folder, fingerprint, samples);
-  writeFileSync(join(outputDir, 'eval.md'), evalReport(everything));
+  writeFileSync(join(outputDir, 'eval.md'), evalReport(readSaved(folder, fingerprint, samples)));
   const results = runs.flat();
   return { drafts: results.length, fallbacks: results.filter(isFallback).length };
 }

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -204,4 +204,37 @@ test('without a model the keyword drafter is measured, with no network', async (
     lines,
     '| textiles | 3 | 0 | 0 | 1.00 (3/3) | 1.00 (3/3) |',
   );
+});
+
+test('saved results under other sample ids are left out, not a crash', async (t) => {
+  const first = await evaluate(t, woodForAll);
+  first.writeSamples(SAMPLES.map((each) => ({ ...each, sample_id: `new-${each.sample_id}` })));
+  const { report } = await evaluate(t, () => reply(), { folders: first, model: { model: 'new' } });
+
+  assert.ok(!report.includes('## test-model'), report);
+  assert.match(report, /Left out: eval\/test-model\.json /);
+});
+
+test('a sample that cannot be scored stops the run before any draft, naming its line', async (t) => {
+  const good = SAMPLES[0];
+  const bad = [
+    [[good, { ...SAMPLES[1], expected_tags: undefined }], /line 2: .*expected_tags/],
+    [[good, { ...SAMPLES[1], expected_needs_review: 'no' }], /line 2: .*expected_needs_review/],
+    [[good, { ...SAMPLES[1], sample_id: 'A' }], /line 2: .*sample_id/],
+    [[good, null], /line 2: .*not a JSON object/],
+    [[], /no samples/],
+  ];
+  for (const [samples, message] of bad) {
+    const at = sampleFolders(t, samples);
+    await assert.rejects(runEval({ ...at, model: null }), message);
+    assert.ok(!existsSync(at.outputDir));
+  }
+});
+
+test('a byte order mark at the start of the samples is ignored', async (t) => {
+  const at = sampleFolders(t, SAMPLES);
+  const file = join(at.dataDir, 'labelled_sample.jsonl');
+  writeFileSync(file, `﻿${readFileSync(file, 'utf8')}`);
+
+  assert.deepEqual(await runEval({ ...at, model: null }), { drafts: 9, fallbacks: 0 });
 });

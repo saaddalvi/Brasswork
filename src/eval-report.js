@@ -12,14 +12,18 @@ function table(header, rows) {
   return [line(header), line(header.map(() => '---')), ...rows.map(line)].join('\n');
 }
 
+/** The precision and the recall of one tag's counts. */
+function precisionRecall({ correct, added, missed }) {
+  return [ratio(correct, correct + added), ratio(correct, correct + missed)];
+}
+
 function tagTable({ tags, allTags }) {
-  const rows = [...tags, allTags].map(({ tag, correct, added, missed }) => [
-    tag,
-    correct,
-    added,
-    missed,
-    ratio(correct, correct + added),
-    ratio(correct, correct + missed),
+  const rows = [...tags, allTags].map((count) => [
+    count.tag,
+    count.correct,
+    count.added,
+    count.missed,
+    ...precisionRecall(count),
   ]);
   return table(['Tag', 'Correct', 'Wrongly added', 'Missed', 'Precision', 'Recall'], rows);
 }
@@ -81,12 +85,12 @@ function failingRows(runs) {
     for (const { run, result } of runsWhere(runs, id, wrong)) {
       const { sample, draft } = result;
       const drafted = JSON.stringify([draft.tags, draft.needs_review]);
-      if (!rows.has(drafted)) rows.set(drafted, { sample, draft, found: [] });
-      rows.get(drafted).found.push(run);
+      if (!rows.has(drafted)) rows.set(drafted, { sample, draft, inRuns: [] });
+      rows.get(drafted).inRuns.push(run);
     }
-    return [...rows.values()].map(({ sample, draft, found }) => [
+    return [...rows.values()].map(({ sample, draft, inRuns }) => [
       cell(id),
-      found.join(', '),
+      inRuns.join(', '),
       tagList(sample.expected_tags),
       tagList(draft.tags),
       yesNo(sample.expected_needs_review),
@@ -104,14 +108,12 @@ function failingPart(runs) {
 
 function runTable(runs) {
   const rows = runs.map((results, index) => {
-    const figures = score(results.filter((result) => !isFallback(result)));
-    const { correct, added, missed } = figures.allTags;
+    const figures = score(results);
     return [
       index + 1,
       figures.scored,
       results.length - figures.scored,
-      ratio(correct, correct + added),
-      ratio(correct, correct + missed),
+      ...precisionRecall(figures.allTags),
       ratio(figures.exact, figures.scored),
       ratio(figures.flagsRight, figures.scored),
       medianTime(results),
@@ -125,7 +127,7 @@ function runTable(runs) {
 }
 
 /** How many of the samples drafted at least twice did not get the same `value` every time. */
-function differing(runs, what, value) {
+function variationLine(runs, what, value) {
   const compared = sampleIds(runs)
     .map((id) => ({ id, found: runsWhere(runs, id, (result) => !isFallback(result)) }))
     .filter(({ found }) => found.length > 1);
@@ -186,15 +188,13 @@ function whereLine({ endpoint, machine, date }) {
 function comparisonTable(evaluations) {
   const rows = evaluations.map(({ name, endpoint, runs }) => {
     const results = runs.flat();
-    const figures = score(results.filter((result) => !isFallback(result)));
-    const { correct, added, missed } = figures.allTags;
+    const figures = score(results);
     return [
       cell(name),
       cell(endpoint || '–'),
       `${figures.scored} of ${results.length}`,
       results.length - figures.scored,
-      ratio(correct, correct + added),
-      ratio(correct, correct + missed),
+      ...precisionRecall(figures.allTags),
       ratio(figures.exact, figures.scored),
       ratio(figures.flagsRight, figures.scored),
       figures.flags.staffOnly,
@@ -217,7 +217,8 @@ function introduction(evaluations, leftOut) {
       'with each model, and the figures count every draft. A sample has only its experience and ' +
       'project idea. Offline fallbacks are never counted as a model\'s drafts. needs_review is the ' +
       'flag in the draft, raised by code or model. "Flags missed" counts drafts without it where ' +
-      'staff raised it. Draft time includes failed attempts but not the waits between them.',
+      'staff raised it. Draft time includes failed attempts but not the waits between them. After ' +
+      'the drafting code changes, every model must be run again.',
   ];
   if (leftOut.length > 0) {
     parts.push(
@@ -230,7 +231,7 @@ function introduction(evaluations, leftOut) {
 
 function modelPart(evaluation) {
   const { name, runs } = evaluation;
-  const figures = score(runs.flat().filter((result) => !isFallback(result)));
+  const figures = score(runs.flat());
   return [
     `## ${cell(name)}`,
     whereLine(evaluation),
@@ -244,8 +245,8 @@ function modelPart(evaluation) {
     failingPart(runs),
     '### Variation between runs',
     runTable(runs),
-    differing(runs, 'tags', (draft) => draft.tags.join()),
-    differing(runs, 'needs_review', (draft) => draft.needs_review),
+    variationLine(runs, 'tags', (draft) => draft.tags.join()),
+    variationLine(runs, 'needs_review', (draft) => draft.needs_review),
     '### Draft time',
     ...timePart(runs),
   ].join('\n\n');

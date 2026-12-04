@@ -1,10 +1,12 @@
+import { isFallbackDraft } from './model-draft.js';
 import { TAGS } from './tags.js';
 
 // Comparing drafts with a staff member's labels. A "result" is one attempt at one sample:
 // `{ sample, draft, ms, waitedMs, failure }`, where `sample` is a line of labelled_sample.jsonl.
+// Saved results hold `sample_id` in place of `sample`.
 
-/** A fallback is the offline draft standing in for the model, so it says nothing about the model. */
-export const isFallback = ({ draft }) => draft.drafted_by === 'offline-fallback';
+/** A fallback says nothing about the model, so it is never scored as the model's draft. */
+export const isFallback = ({ draft }) => isFallbackDraft(draft);
 
 const sameTags = ({ sample, draft }) =>
   draft.tags.length === new Set(sample.expected_tags).size &&
@@ -27,8 +29,9 @@ function countTag(tag, results) {
   return count;
 }
 
-/** The figures for a set of results. Fallbacks must be taken out first. */
-export function score(results) {
+/** The figures for a set of results, fallbacks left out. */
+export function score(all) {
+  const results = all.filter((result) => !isFallback(result));
   const tags = TAGS.map((tag) => countTag(tag, results));
   const total = (key) => tags.reduce((sum, count) => sum + count[key], 0);
   const flags = { both: 0, staffOnly: 0, draftOnly: 0, neither: 0 };

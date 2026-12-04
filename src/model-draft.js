@@ -73,6 +73,9 @@ function toDraft(reply, application, config, { cut }, modelName) {
   };
 }
 
+/** A fallback is the offline draft standing in for the model's. */
+export const isFallbackDraft = (draft) => draft.drafted_by === 'offline-fallback';
+
 /** The offline draft, used when the model gave none. A person must then read the original. */
 function fallbackDraft(application, config) {
   const draft = offlineDraft(application, config);
