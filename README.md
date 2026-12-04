@@ -111,24 +111,29 @@ The drafts committed in `output/` come from a local model, `qwen2.5:3b`.
 ### Comparison
 
 Copied from [output/eval.md](output/eval.md), which `npm run eval` wrote. The other local model is
-`llama3.2:3b` (3.2B parameters, Q4_K_M, same runtime and hardware). The hosted model is
-`openai/gpt-oss-120b` on Groq's free tier.
+`llama3.2:3b` (3.2B parameters, Q4_K_M, same runtime and hardware). The hosted models are
+`openai/gpt-oss-120b` on Groq's free tier and `gemini-3.5-flash-lite` on Google's Gemini API.
 
-| Model                 | Where | Drafts scored | Fallbacks | Tag precision | Tag recall | Exact tag match | needs_review agreement | Median draft time |
-| --------------------- | ----- | ------------- | --------- | ------------- | ---------- | --------------- | ---------------------- | ----------------- |
-| `qwen2.5:3b`          | local | 90 of 90      | 0         | 0.61          | 0.71       | 0.43            | 0.97                   | 6.94 s            |
-| `llama3.2:3b`         | local | 84 of 90      | 6         | 0.40          | 0.82       | 0.14            | 0.93                   | 6.75 s            |
-| `openai/gpt-oss-120b` | Groq  | 88 of 90      | 2         | 0.81          | 0.98       | 0.75            | 1.00                   | 2.37 s            |
-| offline keyword lists | local | 90 of 90      | 0         | 0.91          | 0.98       | 0.83            | 1.00                   | 0.00 s            |
+| Model                   | Where  | Drafts scored | Fallbacks | Tag precision | Tag recall | Exact tag match | needs_review agreement | Median draft time |
+| ----------------------- | ------ | ------------- | --------- | ------------- | ---------- | --------------- | ---------------------- | ----------------- |
+| `qwen2.5:3b`            | local  | 90 of 90      | 0         | 0.61          | 0.71       | 0.43            | 0.97                   | 6.94 s            |
+| `llama3.2:3b`           | local  | 84 of 90      | 6         | 0.40          | 0.82       | 0.14            | 0.93                   | 6.75 s            |
+| `openai/gpt-oss-120b`   | Groq   | 88 of 90      | 2         | 0.81          | 0.98       | 0.75            | 1.00                   | 2.37 s            |
+| `gemini-3.5-flash-lite` | Gemini | 88 of 90      | 2         | 0.72          | 0.98       | 0.43            | 1.00                   | 4.06 s            |
+| offline keyword lists   | local  | 90 of 90      | 0         | 0.91          | 0.98       | 0.83            | 1.00                   | 0.00 s            |
 
 - **Local choice.** `qwen2.5:3b` was picked over `llama3.2:3b` for higher precision, far more exact
   matches and no fallbacks, at a similar speed. It misses more tags: `llama3.2:3b` has the higher
   recall, but gets it by adding many wrong ones. `llama3.2:3b` timed out on the same two samples in
   every run.
-- **Hosted.** The hosted model is clearly better than both local ones and faster, but applicant text
-  leaves the computer. Its free tier is rate-limited: waiting is not counted in draft time, and two
-  drafts fell back after three refusals. A full pipeline run on it would be much slower than the
-  draft time suggests.
+- **Hosted.** Both hosted models find more of the tags than the local ones and are faster, but
+  applicant text leaves the computer. `openai/gpt-oss-120b` has the higher precision and exact match;
+  `gemini-3.5-flash-lite` often adds electronics or software and matches exactly no more often than
+  `qwen2.5:3b`. Each had two fallbacks: Groq refused for its rate limit (HTTP 429), Gemini was
+  unavailable (HTTP 503). Waiting between attempts is not counted in draft time.
+- **Rate limits.** The Gemini run was limited to 15 requests a minute, so it was made by a script
+  outside the repository that called the same evaluation and paused between drafts. `npm run eval`
+  does not pace requests.
 - **Offline lists.** Their high score should not be expected on other data. The sample is small, many
   of its sentences also appear in `applications.jsonl`, and the lists were written with an AI that
   had read that file.
