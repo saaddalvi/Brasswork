@@ -76,14 +76,22 @@ function Row({ listed }) {
         </div>
       </td>
       <td>
-        <div className="typed cell">{requested_areas.join(', ')}</div>
+        <div className="cell">
+          {requested_areas.map((area, index) => (
+            <span key={index} className="chip typed">
+              {area}
+            </span>
+          ))}
+        </div>
       </td>
       <td>{tags.join(', ') || '—'}</td>
       <td>{listed.needs_review && <Badge tone="review">needs review</Badge>}</td>
       <td>
         <RuleCounts fails={listed.fails} unclear={listed.unclear} />
       </td>
-      <td>{DECISION_STATES[listed.decision_state]}</td>
+      <td className={listed.decision_state === 'undecided' ? 'state' : 'state decided'}>
+        {DECISION_STATES[listed.decision_state]}
+      </td>
     </tr>
   );
 }
@@ -91,10 +99,10 @@ function Row({ listed }) {
 function Results({ data }) {
   return (
     <>
-      <p role="status">
+      <p role="status" className="count">
         {data.applications.length} of {data.total} current applications
       </p>
-      <div className="table">
+      <div className="table results">
         <table>
           <thead>
             <tr>

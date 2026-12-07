@@ -1,59 +1,189 @@
+/* A workshop job sheet: a teal bench with a brass edge, white sheets, and hazard tape on the draft. */
 :root {
   color-scheme: light dark;
-  --line: light-dark(#d8d4cc, #3d3a35);
-  --soft: light-dark(#6b665d, #a8a298);
-  --panel: light-dark(#f7f5f0, #24221f);
-  --draft: light-dark(#8a5a00, #e3ac45);
-  font: 15px/1.5 system-ui, sans-serif;
+  --bg: light-dark(#e8eeec, #0e1718);
+  --sheet: light-dark(#ffffff, #162324);
+  --raised: light-dark(#f2f6f5, #1d2d2e);
+  --ink: light-dark(#13211f, #e7efec);
+  --soft: light-dark(#54655f, #93a8a2);
+  --line: light-dark(#d2ddd9, #2b3e3f);
+  --bar: light-dark(#11393b, #12292b);
+  --brass: light-dark(#b9871c, #d9a93f);
+  --link: light-dark(#0b666a, #6fd0cc);
+  --pass: light-dark(#176539, #7bd69b);
+  --fail: light-dark(#ab2318, #ff958a);
+  --warn: light-dark(#855400, #eeb64a);
+  --display: 'Avenir Next Condensed', 'Bahnschrift', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  font: 15px/1.5 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  accent-color: var(--link);
 }
 
 body {
-  max-width: 76rem;
-  margin: 0 auto;
-  padding: 1rem 1.5rem 4rem;
+  margin: 0;
+}
+
+header,
+main {
+  padding-inline: max(1.25rem, (100% - 80rem) / 2);
 }
 
 header {
-  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.1rem;
+  border-bottom: 5px solid var(--brass);
+  background: var(--bar);
+  color: #f1f6f4;
 }
 
 header h1 {
   margin: 0;
-  font-size: 1.3rem;
+  font: 700 1.9rem/1.1 var(--display);
 }
 
-header p,
+header p {
+  margin: 0;
+  color: #b5cbc6;
+}
+
+header a {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #5c8783;
+  border-radius: 0.4rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+header a:hover {
+  border-color: #d9a93f;
+  background: #ffffff14;
+}
+
+main {
+  padding-block: 1.5rem 4rem;
+}
+
+h2,
+h3 {
+  font-family: var(--display);
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 2.2rem;
+}
+
+h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+}
+
+h4 {
+  margin: 1.1rem 0 0.25rem;
+  color: var(--soft);
+}
+
+h4 + p,
+h4 + ul {
+  margin-top: 0;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 2px;
+}
+
 .note,
 .blank,
 small {
   color: var(--soft);
 }
 
+.sheet,
+.filters,
+.results {
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--sheet);
+}
+
+.sheet {
+  padding: 1.25rem 1.4rem;
+}
+
+input:not([type='checkbox'], [type='radio']),
+select,
+textarea {
+  box-sizing: border-box;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--raised);
+  color: inherit;
+  font: inherit;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem 1.5rem;
+  gap: 0.75rem 1rem;
   align-items: end;
-  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.filters label {
+  color: var(--soft);
 }
 
 .filters label:has([type='search']),
 .filters label:has(select) {
   display: grid;
+  gap: 0.2rem;
+}
+
+.filters :is([type='search'], select) {
+  height: 2.5rem;
+  color: var(--ink);
 }
 
 .filters [type='search'] {
-  width: 20rem;
+  width: 22rem;
   max-width: 100%;
 }
 
-.filters input,
-.filters select {
-  font: inherit;
+/* The two yes-or-no filters are switches that light up when on. */
+.filters label:has([type='checkbox']) {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  box-sizing: border-box;
+  height: 2.5rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  cursor: pointer;
 }
 
-.filters [type='checkbox'] {
-  margin-right: 0.4rem;
+.filters label:has([type='checkbox']:checked) {
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 18%, transparent);
+  color: var(--ink);
+}
+
+.count {
+  margin: 1.25rem 0 0.5rem;
+  color: var(--soft);
 }
 
 table {
@@ -63,10 +193,37 @@ table {
 
 th,
 td {
-  padding: 0.4rem 0.6rem;
+  padding: 0.6rem 0.75rem;
   border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
+}
+
+th {
+  color: var(--soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.results th {
+  background: var(--raised);
+}
+
+.results tbody tr:hover {
+  background: color-mix(in srgb, var(--brass) 9%, transparent);
+}
+
+.results td a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.results td a:hover {
+  text-decoration: underline;
 }
 
 small {
@@ -94,38 +251,72 @@ small {
   font-style: italic;
 }
 
+.chip,
 .badge {
   display: inline-block;
-  margin-right: 0.3rem;
-  padding: 0 0.45rem;
-  border: 1px solid currentcolor;
-  border-radius: 0.3rem;
+  margin: 0 0.3rem 0.2rem 0;
+  padding: 0.05rem 0.55rem;
   font-size: 0.85rem;
   white-space: nowrap;
 }
 
+.chip {
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  background: var(--raised);
+  font-family: var(--display);
+  font-weight: 600;
+}
+
+.badge {
+  border-radius: 1rem;
+  background: color-mix(in srgb, currentcolor 14%, transparent);
+  font-weight: 600;
+}
+
 .pass {
-  color: light-dark(#1d6b32, #74c98a);
+  color: var(--pass);
 }
 
 .fail {
-  color: light-dark(#a3231b, #ff8f85);
+  color: var(--fail);
 }
 
 .unclear,
 .review {
-  color: var(--draft);
+  color: var(--warn);
+}
+
+/* A decision a person has recorded stands out from the ones still waiting. */
+.state {
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.state.decided {
+  color: var(--link);
+  font-weight: 700;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 0.75rem;
 }
 
 .columns {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr));
-  gap: 2rem;
+  gap: 1.25rem;
   align-items: start;
 }
 
 .columns > * {
   min-width: 0;
+}
+
+.columns > div {
+  display: grid;
+  gap: 1.25rem;
 }
 
 dl {
@@ -137,7 +328,11 @@ dl > div {
   display: flex;
   flex-wrap: wrap;
   gap: 0 0.75rem;
-  padding: 0.25rem 0;
+  padding: 0.35rem 0;
+}
+
+.sheet > dl > div + div {
+  border-top: 1px solid var(--line);
 }
 
 dt {
@@ -161,67 +356,140 @@ dd ul {
   padding-left: 1.1rem;
 }
 
+/* Inside a list, such as the availability windows, the labels and values are short. */
+li dl > div {
+  padding: 0;
+}
+
+li dt {
+  width: 3rem;
+}
+
+li dd {
+  flex-basis: 5rem;
+}
+
 .draft {
-  margin-top: 2rem;
-  padding: 0 1.25rem 0.5rem;
-  border: 2px dashed var(--draft);
-  border-radius: 0.5rem;
-  background: var(--panel);
+  overflow: hidden;
+  padding: 0 1.4rem 0.75rem;
+  border: 2px dashed var(--warn);
+  border-radius: 0.6rem;
+  background: var(--sheet);
+}
+
+.draft::before {
+  content: '';
+  display: block;
+  height: 0.6rem;
+  margin: 0 -1.4rem 1.1rem;
+  background: repeating-linear-gradient(-45deg, var(--brass) 0 0.7rem, #17201f 0.7rem 1.4rem);
 }
 
 .stamp {
-  margin-right: 0.5rem;
-  padding: 0.1rem 0.5rem;
-  background: var(--draft);
-  color: Canvas;
-  letter-spacing: 0.1em;
+  display: inline-block;
+  margin-right: 0.6rem;
+  padding: 0 0.55rem;
+  border: 3px double var(--warn);
+  color: var(--warn);
+  letter-spacing: 0.12em;
+  transform: rotate(-3deg);
+}
+
+.review-reasons {
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+}
+
+.review-reasons ul {
+  margin: 0.25rem 0 0;
+}
+
+/* The person's decision: a solid sheet, apart from the dashed draft. */
+.decision {
+  margin-top: 1.25rem;
+  border-top: 5px solid var(--link);
 }
 
 .decide {
   display: grid;
-  gap: 0.75rem;
-  max-width: 40rem;
+  gap: 0.9rem;
+  max-width: 46rem;
   margin-top: 1rem;
 }
 
-.decide label {
+.decide > label {
   display: grid;
-}
-
-.decide input,
-.decide textarea,
-.decide button {
-  font: inherit;
+  gap: 0.2rem;
 }
 
 .decide textarea {
-  min-height: 4rem;
+  min-height: 4.5rem;
 }
 
 .decide fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.decide legend {
+  margin-bottom: 0.4rem;
+  padding: 0;
+}
+
+.decide fieldset label {
+  display: flex;
+  flex: 1 1 12rem;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.75rem 0.9rem;
   border: 1px solid var(--line);
   border-radius: 0.5rem;
+  background: var(--raised);
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.decide fieldset label,
-.failures label {
-  display: block;
-}
-
-.decide [type='radio'],
-.decide [type='checkbox'] {
-  margin-right: 0.4rem;
+.decide fieldset label:has(:checked) {
+  border-color: var(--link);
+  background: color-mix(in srgb, var(--link) 16%, transparent);
+  box-shadow: inset 0 0 0 1px var(--link);
 }
 
 .decide button {
   justify-self: start;
-  padding: 0.3rem 1rem;
+  padding: 0.6rem 1.4rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: light-dark(#0b666a, #6fd0cc);
+  color: light-dark(#ffffff, #08201f);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.decide button:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 .failures {
   padding: 0 1rem 0.75rem;
-  border: 1px solid light-dark(#a3231b, #ff8f85);
+  border: 1px solid var(--fail);
   border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--fail) 8%, transparent);
+}
+
+.failures label {
+  display: block;
+}
+
+.failures [type='checkbox'] {
+  margin-right: 0.4rem;
 }
 
 .error {
@@ -229,5 +497,5 @@ dd ul {
   border: 1px solid currentcolor;
   border-radius: 0.5rem;
   overflow-wrap: anywhere;
-  color: light-dark(#a3231b, #ff8f85);
+  color: var(--fail);
 }

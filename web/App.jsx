@@ -24,13 +24,13 @@ export function App() {
   return (
     <>
       <header>
-        <h1>Brasswork intake review</h1>
-        <p>
-          The tool drafts; a person decides.{' '}
-          <a href="/api/decisions.csv" download>
-            Export all decisions (decisions.csv)
-          </a>
-        </p>
+        <div>
+          <h1>Brasswork intake review</h1>
+          <p>The tool drafts; a person decides.</p>
+        </div>
+        <a href="/api/decisions.csv" download>
+          Export all decisions (decisions.csv)
+        </a>
       </header>
       <main>
         {id === null ? (
