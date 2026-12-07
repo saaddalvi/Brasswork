@@ -1,13 +1,6 @@
 # Changelog
 
-## Unreleased
-
-### Changed
-
-- Restyled the review app: a header bar, each section on its own panel, area and result labels,
-  hazard stripes on the draft and large decision choices, in light and dark.
-
-## 1.0.0 - 2026-12-04
+## 1.0.0 - 2026-12-07
 
 The final version: model drafting, the evaluation and the review app.
 
@@ -37,6 +30,8 @@ The final version: model drafting, the evaluation and the review app.
 
 ### Changed
 
+- Restyled the review app: a header bar, each section on its own panel, area and result labels,
+  hazard stripes on the draft and large decision choices, in light and dark.
 - Without `--offline`, the command now drafts with the model instead of stopping.
 - Needs Node 22.14 or later (not 23.0 to 23.5) and `npm install`, for the review app's packages.
   On older versions the SQLite package that holds decisions crashes Node.
