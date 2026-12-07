@@ -2,7 +2,7 @@ import { Badge } from './Badge.jsx';
 
 export function RuleResults({ rows }) {
   return (
-    <section>
+    <section className="sheet">
       <h3>Rule results</h3>
       <p className="note">Checked by code on the pipeline's as-of date.</p>
       <div className="table">

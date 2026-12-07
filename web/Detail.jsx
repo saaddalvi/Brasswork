@@ -15,7 +15,7 @@ function Application({ id, reviewer, onReviewer }) {
     <>
       <h2 className="typed">{data.application.applicant.name}</h2>
       <div className="columns">
-        <section>
+        <section className="sheet">
           <h3>Application, as typed</h3>
           <Value value={data.application} />
         </section>
@@ -24,7 +24,7 @@ function Application({ id, reviewer, onReviewer }) {
           <Draft draft={data.draft} />
         </div>
       </div>
-      <section>
+      <section className="sheet decision">
         <h3>Decision</h3>
         <History entries={data.decisions} id={id} />
         <DecisionForm
@@ -42,9 +42,9 @@ function Application({ id, reviewer, onReviewer }) {
 export function Detail({ id, reviewer, onReviewer }) {
   return (
     <>
-      <p>
-        <a href="#/">← All applications</a>
-      </p>
+      <a className="back" href="#/">
+        ← All applications
+      </a>
       {/* A new id starts afresh, so one applicant's details never show under another's address. */}
       <Application key={id} id={id} reviewer={reviewer} onReviewer={onReviewer} />
     </>
