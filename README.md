@@ -147,6 +147,8 @@ Copied from [output/eval.md](output/eval.md), which `npm run eval` wrote. The ot
 
 ## Review app
 
+[Screen recording of the review app in use](video/Brasswork-video-3min.mp4) (3 minutes, with sound).
+
 After a pipeline run, offline or with a model:
 
 ```sh

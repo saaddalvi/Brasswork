@@ -23,6 +23,7 @@ The final version: model drafting, the evaluation and the review app.
 - A 60 second timeout, two retries, waiting when rate-limited, and the offline draft as a fallback
   marked for review.
 - `output/` from a run with a local model, `qwen2.5:3b`.
+- A screen recording of the review app in use, in `video/`.
 - `npm run eval`, which measures the drafting step on the labelled sample and writes
   `output/eval.md` from the saved results of every model run, with fallbacks counted apart.
 - Results for two local models and two hosted models, and for the offline drafter. `qwen2.5:3b`
